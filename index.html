@@ -20,6 +20,12 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.92);backdrop-f
 .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:18px}
 h1{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:900}h1 .hl{color:var(--accent)}
 .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:20px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero-photo{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5);transform:rotate(1.5deg)}
+.hero-photo img{width:100%;height:520px;object-fit:cover;object-position:top;display:block}
+.hero-photo figcaption{position:absolute;left:16px;bottom:16px;right:16px;background:rgba(11,15,26,.86);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.hero-photo figcaption b{display:block;font-size:17px}.hero-photo figcaption span{color:var(--muted);font-size:13px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-photo img{height:420px}}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
 .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px}.stats b{font-size:26px;display:block}.stats span{color:var(--muted);font-size:13px}
 section{padding:70px 0}h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:10px}
@@ -51,12 +57,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <header><div class="wrap nav"><a class="logo" href="#">SHOHAN<span>UZZAMAN</span></a>
 <nav><a href="#services">সার্ভিস</a><a href="#work">Sample</a><a href="#ads">Ad Video</a><a href="#pricing">দাম</a><a href="#process">প্রসেস</a></nav>
 <a class="btn" href="https://wa.me/8801323579979">WhatsApp</a></div></header>
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="wrap hero-grid"><div>
 <span class="badge">📍 Mirpur, Dhaka • Web Developer &amp; Video Editor</span>
 <h1>আপনার ব্যবসার জন্য<br><span class="hl">Reel Ad + Order নেওয়ার</span><br>Landing Page</h1>
 <p>আমি Shohanuzzaman। ছোট ব্যবসার জন্য Facebook Reel, COD order-এর landing page আর Page setup বানাই — customer দেখবে, বিশ্বাস করবে, সরাসরি আপনার WhatsApp-এ order করবে। কথা নয়, নিচে কাজের sample দেখুন।</p>
 <div class="hero-cta"><a class="btn" href="https://wa.me/8801323579979">WhatsApp-এ কথা বলুন</a><a class="btn ghost" href="#work">Sample দেখুন ↓</a></div>
-<div class="stats"><div><b>5</b><span>Website sample</span></div><div><b>4</b><span>Ad video sample</span></div><div><b>24 ঘণ্টা</b><span>প্রথম sample delivery</span></div><div><b>COD</b><span>WhatsApp order system</span></div></div>
+</div><figure class="hero-photo"><img src="./omi.jpg" alt="Shohanuzzaman — Web Developer ও Video Editor"><figcaption><b>Shohanuzzaman</b><span>Web Developer • Video Editor • Mirpur, Dhaka</span></figcaption></figure></div><div class="wrap"><div class="stats"><div><b>5</b><span>Website sample</span></div><div><b>4</b><span>Ad video sample</span></div><div><b>24 ঘণ্টা</b><span>প্রথম sample delivery</span></div><div><b>COD</b><span>WhatsApp order system</span></div></div>
 </div></div>
 <section id="services"><div class="wrap"><h2>আমি যা বানাই</h2><p class="sub">এক জায়গায় video আর website — দুটোই আপনার বিক্রির জন্য।</p>
 <div class="grid">
@@ -75,10 +81,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </div></div></section>
 <section id="ads"><div class="wrap"><h2>Ad Video Sample</h2><p class="sub">আপনার product দিয়েও এমন ad হবে — প্রথমটা sample আগে দেখাব।</p>
 <div class="videos">
-<figure><video controls preload="none" src="./ad-honey.mp4"></video><figcaption>🍯 মধুর ad — COD CTA</figcaption></figure>
-<figure><video controls preload="none" src="./ad-clothing.mp4"></video><figcaption>👗 Clothing ad</figcaption></figure>
-<figure><video controls preload="none" src="./ad-restaurant.mp4"></video><figcaption>🍽️ Restaurant ad</figcaption></figure>
-<figure><video controls preload="none" src="./ad-skincare.mp4"></video><figcaption>🧴 Skincare ad</figcaption></figure>
+<figure><video controls preload="none" poster="./poster-honey.jpg" src="./ad-honey.mp4"></video><figcaption>🍯 মধুর ad — COD CTA</figcaption></figure>
+<figure><video controls preload="none" poster="./poster-clothing.jpg" src="./ad-clothing.mp4"></video><figcaption>👗 Clothing ad</figcaption></figure>
+<figure><video controls preload="none" poster="./poster-restaurant.jpg" src="./ad-restaurant.mp4"></video><figcaption>🍽️ Restaurant ad</figcaption></figure>
+<figure><video controls preload="none" poster="./poster-skincare.jpg" src="./ad-skincare.mp4"></video><figcaption>🧴 Skincare ad</figcaption></figure>
 </div></div></section>
 <section id="pricing"><div class="wrap"><h2>দাম</h2><p class="sub">লুকানো খরচ নেই, scope লিখিতভাবে ঠিক হবে।</p>
 <div class="price-card"><h3>নতুন ব্যবসার প্রথম মাস</h3><div class="amount">৳4,999</div>
