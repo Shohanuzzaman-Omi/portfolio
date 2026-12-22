@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Demo sample. Price grounding (22 Dec 2026 search): Dhaka burger ৳220-320, chowmein/meatbox ৳299+, pasta ৳349+, biryani ৳399+, couple combo ৳599+, family ৳1699+ — foodpanda.com.bd/restaurant/j5sx/digital-radhuni ; facebook.com Shawarma King / Spice Bite Dhaka menus. Replace all demo data before real use. -->
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ডেমো</title>
+<meta name="description" content="বিরিয়ানি, বার্গার, কম্বো অফার — ঢাকায় হোম ডেলিভারি, ক্যাশ অন ডেলিভারি ও বিকাশ।">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#fff8f0;color:#2b1608;line-height:1.55;padding-bottom:78px}
+a{color:inherit}.wrap{max-width:1080px;margin:auto;padding:0 16px}
+.demo{background:#2b1608;color:#ffd9a8;text-align:center;padding:9px 14px;font-size:13px;font-weight:700}
+header{position:sticky;top:0;background:rgba(255,248,240,.96);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid #f0ddc8}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.logo{font-size:24px;font-weight:900;color:#c2410c}.logo span{color:#166534}
+.call{background:#166534;color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:800;font-size:14px}
+.hero{background:radial-gradient(circle at 85% 20%,#fdba74,transparent 38%),linear-gradient(135deg,#7c2d12,#c2410c 55%,#ea580c);color:#fff;padding:44px 0 38px}
+.hero h1{font-size:clamp(32px,8vw,56px);line-height:1.15;margin:8px 0}.hero p{max-width:620px;opacity:.95}
+.pill{display:inline-block;background:#fff;color:#9a3412;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.btn{display:inline-block;background:#facc15;color:#431407;border:0;padding:13px 20px;border-radius:12px;font-weight:900;text-decoration:none;cursor:pointer;font-size:16px}
+.btn2{background:#22c55e;color:#fff}.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.badge{background:#fff;border:1px solid #f0ddc8;border-radius:14px;padding:13px;font-weight:700;font-size:14px}.badge b{display:block;color:#c2410c;font-size:17px}
+h2{font-size:clamp(24px,5vw,34px);margin:34px 0 6px}.sub{color:#7c5a44;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid #f0ddc8;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:110px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:900;letter-spacing:.5px}
+.t1{background:linear-gradient(135deg,#b45309,#f59e0b)}.t2{background:linear-gradient(135deg,#7c2d12,#dc2626)}.t3{background:linear-gradient(135deg,#166534,#84cc16)}.t4{background:linear-gradient(135deg,#9a3412,#fb923c)}
+.body{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}.body h3{margin:0;font-size:17px}.desc{font-size:13px;color:#7c5a44;flex:1}
+.price{font-size:20px;font-weight:900;color:#c2410c}.old{color:#a8a29e;text-decoration:line-through;font-size:14px;font-weight:600}
+.add{background:#c2410c;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;width:100%}
+.combo{background:linear-gradient(135deg,#431407,#7c2d12);color:#fff;border-radius:20px;padding:20px;margin:12px 0}.combo .price{color:#facc15}.combo .add{background:#facc15;color:#431407}
+.panel{background:#fff;border:1px solid #f0ddc8;border-radius:20px;padding:18px;margin:16px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #ead9c6}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #e7cdb2;background:#fff8f0;font-weight:900;cursor:pointer}
+label{font-weight:800;font-size:14px;display:block;margin:13px 0 5px}input,textarea,select{width:100%;padding:12px;border:1.5px solid #e7cdb2;border-radius:11px;font:inherit;background:#fff}
+.err{color:#b91c1c;font-size:13px;font-weight:700;min-height:18px}.total{font-size:21px;font-weight:900}
+.review{background:#fff;border-left:5px solid #f59e0b;border-radius:12px;padding:15px;margin:10px 0}.tag{background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:800}
+details{background:#fff;border:1px solid #f0ddc8;border-radius:12px;padding:14px;margin:9px 0}summary{font-weight:900;cursor:pointer}
+footer{background:#2b1608;color:#e7cdb2;padding:28px 0;margin-top:36px;font-size:14px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:9px}.sticky a{flex:1;text-align:center;text-decoration:none;padding:15px;border-radius:14px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.sticky .o{background:#c2410c;color:#fff}.sticky .w{background:#16a34a;color:#fff}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.badges{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sticky{left:auto;right:22px;width:430px}}
+</style></head><body>
+<div class="demo">ডেমো স্যাম্পল ওয়েবসাইট — এটি আসল রেস্টুরেন্ট নয়, অর্ডার নেওয়া হচ্ছে না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
+<header><div class="wrap nav"><div class="logo">স্বাদ<span>ঘর</span></div><a class="call" href="#order">অর্ডার করুন</a></div></header>
+
+<section class="hero"><div class="wrap">
+<span class="pill">ঢাকার ভেতরে ডেলিভারি মাত্র ৳৬০</span>
+<h1>গরম বিরিয়ানি, বার্গার আর কম্বো — দরজায় পৌঁছে যাবে।</h1>
+<p>অর্ডারের পর রান্না শুরু, তাই খাবার যায় গরম। ক্যাশ অন ডেলিভারি অথবা বিকাশে পেমেন্ট — যেটা সুবিধা।</p>
+<a class="btn" href="#menu">মেনু দেখুন</a> <a class="btn btn2" id="waHero" target="_blank" rel="noopener">WhatsApp-এ অর্ডার</a>
+</div></section>
+
+<div class="wrap">
+<div class="badges">
+<div class="badge"><b>৪৫–৬০ মিনিট</b>ঢাকায় আনুমানিক ডেলিভারি</div>
+<div class="badge"><b>ক্যাশ অন ডেলিভারি</b>খাবার হাতে পেয়ে টাকা দিন</div>
+<div class="badge"><b>বিকাশ পেমেন্ট</b>আগে পেমেন্টের সুবিধাও আছে</div>
+<div class="badge"><b>প্রতিদিন সকাল ১১টা–রাত ১১টা</b>অর্ডার নেওয়া হয় (ডেমো সময়)</div>
+</div>
+
+<h2 id="menu">আজকের মেনু</h2><p class="sub">পছন্দের খাবারে “কার্টে যোগ করুন” চাপুন — নিচে মোট হিসাব নিজে নিজে তৈরি হবে।</p>
+<div class="grid" id="menuGrid"></div>
+
+<h2>কম্বো অফার</h2><p class="sub">পরিবার বা বন্ধুদের জন্য সাশ্রয়ী প্যাকেজ।</p>
+<div id="combos"></div>
+
+<div class="two">
+<section class="panel" id="order"><h2 style="margin-top:0">আপনার কার্ট</h2><div id="cart"><p>কার্ট খালি। মেনু থেকে খাবার যোগ করুন।</p></div>
+<label>ডেলিভারি এলাকা</label>
+<select id="area"><option value="60">ঢাকার ভেতরে — ৳৬০</option><option value="120">ঢাকার বাইরে — ৳১২০</option></select>
+<div class="row"><span>খাবারের দাম</span><b id="subtotal">৳০</b></div>
+<div class="row"><span>ডেলিভারি চার্জ</span><b id="delivery">৳৬০</b></div>
+<div class="row total"><span>সর্বমোট</span><span id="grand">৳৬০</span></div>
+<p style="font-size:13px;color:#7c5a44">পেমেন্ট: খাবার হাতে পেয়ে ক্যাশ (COD) অথবা বিকাশে অগ্রিম — অর্ডারের পর কল করে নিশ্চিত করা হবে।</p>
+</section>
+
+<form class="panel" id="form" novalidate><h2 style="margin-top:0">অর্ডারের তথ্য</h2>
+<label>আপনার নাম *</label><input id="name" placeholder="যেমন: রাহিম উদ্দিন" autocomplete="name">
+<label>মোবাইল নম্বর *</label><input id="phone" placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel">
+<label>ঠিকানা *</label><textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, ঢাকা"></textarea>
+<label>পেমেন্টের মাধ্যম</label><select id="pay"><option>ক্যাশ অন ডেলিভারি (COD)</option><option>বিকাশ</option></select>
+<label>বিশেষ নির্দেশনা (ঐচ্ছিক)</label><input id="note" placeholder="যেমন: ঝাল কম, পেঁয়াজ ছাড়া">
+<div class="err" id="err"></div>
+<button class="btn" style="width:100%" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
+<p style="font-size:13px;color:#7c5a44">বোতাম চাপলে অর্ডারের বিবরণসহ WhatsApp খুলবে — শুধু Send চাপলেই হবে। ডেমোতে নম্বরটি প্লেসহোল্ডার (8801XXXXXXXXX)।</p>
+</form></div>
+
+<h2>ক্রেতারা যা বলেন</h2><p class="sub">নিচের মতামতগুলো নমুনা — আসল ব্যবসায় প্রকৃত ক্রেতার অনুমতি নিয়ে রিভিউ বসাতে হবে।</p>
+<div class="review"><span class="tag">ডেমো রিভিউ</span> <b>★★★★★</b><p>“কাচ্চিটা গরম ছিল, মাংস নরম। ডেলিভারি পেতে প্রায় ৫০ মিনিট লেগেছে।” — মিরপুরের একজন ক্রেতা (নমুনা)</p></div>
+<div class="review"><span class="tag">ডেমো রিভিউ</span> <b>★★★★☆</b><p>“কাপল কম্বোটা দুজনের জন্য যথেষ্ট। ক্যাশ অন ডেলিভারি থাকায় সুবিধা হয়েছে।” — উত্তরা থেকে (নমুনা)</p></div>
+
+<h2>সাধারণ প্রশ্ন</h2>
+<details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকার ভেতরে ৳৬০, ঢাকার বাইরে ৳১২০ (ডেমো হার)।</p></details>
+<details><summary>কতক্ষণে খাবার পাবো?</summary><p>ঢাকার ভেতরে সাধারণত ৪৫–৬০ মিনিট; বৃষ্টি বা যানজটে বেশি লাগতে পারে।</p></details>
+<details><summary>পেমেন্ট কীভাবে করবো?</summary><p>খাবার হাতে পেয়ে ক্যাশ (COD) অথবা বিকাশে অগ্রিম পেমেন্ট করা যাবে।</p></details>
+<details><summary>অর্ডার বাতিল করা যাবে?</summary><p>রান্না শুরু হওয়ার আগে কল/WhatsApp-এ জানালে বাতিল করা যাবে।</p></details>
+</div>
+
+<footer><div class="wrap"><b>স্বাদঘর (ডেমো ব্র্যান্ড)</b><br>মিরপুর, ঢাকা (নমুনা ঠিকানা) · প্রতিদিন সকাল ১১টা–রাত ১১টা<br>এটি একটি ডেমো স্যাম্পল — আসল অর্ডার, দাম বা সার্ভিসের প্রতিশ্রুতি নয়।</div></footer>
+
+<div class="sticky"><a class="o" href="#order">কার্ট ও অর্ডার <span id="stickyTotal"></span></a><a class="w" id="waSticky" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const WA='8801XXXXXXXXX';
+const items=[
+{id:1,n:'চিকেন বিরিয়ানি',d:'বাসমতি চাল, মুরগির লেগ পিস, সালাদ ও বোরহানি',p:320,o:380,c:'t1',s:'বিরিয়ানি'},
+{id:2,n:'মাটন কাচ্চি বিরিয়ানি',d:'খাসির মাংস, আলু, জাফরানি চাল — শুক্রবারের স্পেশাল',p:450,o:520,c:'t2',s:'কাচ্চি'},
+{id:3,n:'চিকেন চিজ বার্গার',d:'ক্রিস্পি চিকেন প্যাটি, চিজ, স্পেশাল সস',p:280,o:330,c:'t4',s:'বার্গার'},
+{id:4,n:'বিফ চিজ বার্গার',d:'জুসি বিফ প্যাটি, চিজ, ক্যারামেলাইজড পেঁয়াজ',p:320,o:380,c:'t2',s:'বার্গার'},
+{id:5,n:'চিকেন পাস্তা',d:'ক্রিমি হোয়াইট সস, মাশরুম ও চিজ',p:349,o:399,c:'t3',s:'পাস্তা'},
+{id:6,n:'চিকেন চাউমিন',d:'সবজি ও মুরগি দিয়ে ওক-ফ্রাইড নুডলস',p:299,o:349,c:'t1',s:'চাউমিন'},
+{id:7,n:'BBQ মিটবক্স',d:'ফ্রাইস, সসেজ, চিকেন ও BBQ সসের লোডেড বক্স',p:299,o:359,c:'t4',s:'মিটবক্স'},
+{id:8,n:'ক্রিস্পি চিকেন উইংস (৬ পিস)',d:'ঝাল-মিষ্টি গ্লেজসহ মুচমুচে উইংস',p:249,o:299,c:'t3',s:'উইংস'}];
+const combos=[
+{id:101,n:'স্টুডেন্ট কম্বো',d:'চিকেন বার্গার + ফ্রেঞ্চ ফ্রাই + কোমল পানীয়',p:349,o:449},
+{id:102,n:'কাপল কম্বো',d:'২টি চিকেন চিজ বার্গার + লার্জ ওয়েজেস + ২টি পানীয়',p:599,o:799},
+{id:103,n:'ফ্যামিলি কম্বো',d:'৪টি বার্গার + ১২ পিস উইংস + লার্জ ফ্রাই + ৪টি পানীয়',p:1699,o:1999}];
+const all=[...items,...combos],cart={};
+const bn=n=>'৳'+n.toLocaleString('bn-BD');
+document.getElementById('menuGrid').innerHTML=items.map(i=>`<article class="card"><div class="thumb ${i.c}">${i.s}</div><div class="body"><h3>${i.n}</h3><p class="desc">${i.d}</p><div><span class="price">${bn(i.p)}</span> <span class="old">${bn(i.o)}</span></div><button class="add" onclick="add(${i.id})">কার্টে যোগ করুন</button></div></article>`).join('');
+document.getElementById('combos').innerHTML=combos.map(i=>`<article class="combo"><h3 style="margin:0">${i.n}</h3><p>${i.d}</p><div><span class="price">${bn(i.p)}</span> <span class="old">${bn(i.o)}</span></div><button class="add" style="margin-top:10px" onclick="add(${i.id})">কম্বোটি কার্টে যোগ করুন</button></article>`).join('');
+function add(id){cart[id]=(cart[id]||0)+1;render()}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
+function totals(){let s=0;for(const id in cart)s+=all.find(x=>x.id==id).p*cart[id];const del=+document.getElementById('area').value;return{s,del,g:s? s+del:del}}
+function render(){const box=document.getElementById('cart'),ids=Object.keys(cart);
+box.innerHTML=ids.length?ids.map(id=>{const i=all.find(x=>x.id==id);return `<div class="row"><span>${i.n}<br><small>${bn(i.p)} × ${cart[id]}</small></span><span class="qty"><button onclick="chg(${id},-1)">−</button> ${cart[id]} <button onclick="chg(${id},1)">+</button></span><b>${bn(i.p*cart[id])}</b></div>`}).join(''):'<p>কার্ট খালি। মেনু থেকে খাবার যোগ করুন।</p>';
+const t=totals();document.getElementById('subtotal').textContent=bn(t.s);document.getElementById('delivery').textContent=bn(t.del);document.getElementById('grand').textContent=bn(t.g);
+document.getElementById('stickyTotal').textContent=t.s?'· '+bn(t.g):'';waLinks()}
+function orderText(){const t=totals(),lines=Object.keys(cart).map(id=>{const i=all.find(x=>x.id==id);return `• ${i.n} × ${cart[id]} = ${bn(i.p*cart[id])}`});
+return ['আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:',...lines,`ডেলিভারি চার্জ: ${bn(t.del)}`,`সর্বমোট: ${bn(t.g)}`].join('\n')}
+function waLinks(){const u=`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`;document.getElementById('waHero').href=u;document.getElementById('waSticky').href=u}
+document.getElementById('area').addEventListener('change',render);
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
+const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.replace(/[\s-]/g,''),addr=document.getElementById('address').value.trim();
+if(!Object.keys(cart).length)return err.textContent='আগে মেনু থেকে অন্তত একটি খাবার কার্টে যোগ করুন।';
+if(name.length<3)return err.textContent='অনুগ্রহ করে আপনার নাম লিখুন।';
+if(!/^01[3-9]\d{8}$/.test(phone))return err.textContent='সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।';
+if(addr.length<10)return err.textContent='ডেলিভারির জন্য পূর্ণ ঠিকানা লিখুন।';
+err.textContent='';const msg=orderText()+`\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}\nপেমেন্ট: ${document.getElementById('pay').value}`+(document.getElementById('note').value.trim()?`\nনোট: ${document.getElementById('note').value.trim()}`:'');
+window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')});
+render();
+</script></body></html>

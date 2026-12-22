@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রঙিন ফ্যাশন — নতুন কালেকশন</title>
+<meta name="description" content="প্রিমিয়াম পোশাকের নতুন কালেকশন। সারা দেশে ক্যাশ অন ডেলিভারি।">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#18181b;--accent:#be123c;--accent2:#f43f5e;--bg:#fafaf9;--muted:#71717a;--line:#e7e5e4;--green:#15803d}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+.demo{background:#111827;color:#fda4af;text-align:center;padding:9px 14px;font-size:14px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:rgba(250,250,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 18px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-.02em}.logo span{color:var(--accent)}
+.cart{position:relative;background:var(--ink);color:#fff;border:0;font:inherit;font-weight:700;padding:9px 17px;border-radius:999px;cursor:pointer}
+.cart b{background:var(--accent2);border-radius:999px;padding:0 8px;margin-left:5px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.hero{margin:22px 0 8px;border-radius:28px;overflow:hidden;background:radial-gradient(circle at 85% 15%,rgba(244,63,94,.55),transparent 45%),radial-gradient(circle at 10% 90%,rgba(251,191,36,.4),transparent 45%),linear-gradient(135deg,#27272a,#4c0519 70%);color:#fff;padding:44px 26px;position:relative}
+.hero .badge{display:inline-block;border:1px solid rgba(255,255,255,.45);padding:4px 13px;border-radius:999px;font-size:14px;font-weight:700}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.18;margin:15px 0;max-width:620px}
+h1 em{font-style:normal;color:#fda4af}
+.hero p{color:#e4e4e7;max-width:520px;font-size:17px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 27px;font-size:17px;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 10px 24px rgba(190,18,60,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.hero .btn{margin-top:23px}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 4px}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:center}
+.trust svg{width:32px;height:32px;stroke:var(--accent)}
+.trust b{display:block}.trust span{font-size:14px;color:var(--muted)}
+section{padding:40px 0 6px}
+h2{font-size:clamp(26px,5vw,38px);text-align:center;line-height:1.3}
+.sub{text-align:center;color:var(--muted);margin:8px auto 24px;max-width:560px}
+.filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;padding:8px 19px;border-radius:999px;cursor:pointer}
+.filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.09)}
+.thumb{aspect-ratio:4/4.4;display:flex;align-items:center;justify-content:center;position:relative}
+.thumb svg{width:58%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.2))}
+.off{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:3px 11px;border-radius:999px}
+.info{padding:15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.info h3{font-size:17px;line-height:1.4}
+.cat{font-size:13px;color:var(--muted)}
+.price{font-size:20px;font-weight:900;color:var(--accent)}
+.price s{font-size:15px;color:#a1a1aa;font-weight:600}
+.sizes{display:flex;gap:7px;margin:7px 0 3px;flex-wrap:wrap}
+.sizes button{font:inherit;font-size:14px;font-weight:800;min-width:42px;padding:6px 0;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer}
+.sizes button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.size-err{color:#dc2626;font-size:13px;display:none}
+.add{margin-top:auto;width:100%;padding:12px;font-size:16px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:40;max-width:92vw;text-align:center;box-shadow:0 16px 36px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.sizechart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:420px;text-align:center}
+th,td{padding:11px;border-bottom:1px solid var(--line)}
+th{background:#fff1f2;color:var(--accent)}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:11px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:800;padding:17px 19px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-a{display:none;padding:0 19px 17px;color:#52525b}
+.faq-item.open .faq-a{display:block}
+footer{margin-top:48px;background:var(--ink);color:#fff;padding:34px 18px 26px;text-align:center}
+footer p{color:#a1a1aa;font-size:14px;margin-top:7px}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:11px 16px;display:flex;align-items:center;gap:13px}
+.sticky .p{flex:1}.sticky .p b{font-size:18px;display:block;line-height:1.25}.sticky .p span{font-size:13px;color:var(--muted)}
+.sticky .btn{padding:13px 24px;white-space:nowrap}
+@media(min-width:760px){.hero{padding:64px 52px}.trust{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr);gap:20px}.sticky{display:none}body{padding-bottom:0}.toast{bottom:30px}}
+</style>
+</head>
+<body>
+<div class="demo">এটি ডেমো স্যাম্পল — ক্লায়েন্টকে দেখানোর জন্য তৈরি, আসল অর্ডার নেওয়া হয় না</div>
+<header><div class="nav"><div class="logo">রঙিন<span> ফ্যাশন</span></div><button class="cart" id="cartBtn" type="button">কার্ট<b id="cartCount">০</b></button></div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="badge">ঈদ কালেকশন ২০২৬</span>
+    <h1>নতুন সিজনের <em>স্টাইল</em> এখন আপনার দরজায়</h1>
+    <p>প্রিমিয়াম ফ্যাব্রিক, নিখুঁত ফিটিং আর সাশ্রয়ী দাম। সারা দেশে ক্যাশ অন ডেলিভারি — পছন্দ না হলে সহজ এক্সচেঞ্জ।</p>
+    <a class="btn btn-primary" href="#shop">কালেকশন দেখুন</a>
+  </div>
+
+  <div class="trust">
+    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>সারা দেশে ডেলিভারি</b><span>২–৩ কর্মদিবসে</span></div>
+    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><b>ক্যাশ অন ডেলিভারি</b><span>পণ্য হাতে পেয়ে টাকা</span></div>
+    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><b>সহজ এক্সচেঞ্জ</b><span>সাইজ সমস্যায় ৭ দিন</span></div>
+    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>কোয়ালিটি চেক</b><span>প্রতিটি পণ্য যাচাই করা</span></div>
+  </div>
+
+  <section id="shop">
+    <h2>জনপ্রিয় পণ্যসমূহ</h2>
+    <p class="sub">পছন্দের পণ্যে সাইজ সিলেক্ট করে কার্টে যোগ করুন — এটি ডেমো, আসল অর্ডার হবে না।</p>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all" type="button">সব</button>
+      <button data-filter="men" type="button">ছেলেদের</button>
+      <button data-filter="women" type="button">মেয়েদের</button>
+      <button data-filter="kids" type="button">বাচ্চাদের</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>সাইজ চার্ট</h2>
+    <p class="sub">সঠিক সাইজ বেছে নিতে মাপ মিলিয়ে নিন (ইঞ্চিতে)।</p>
+    <div class="sizechart"><table>
+      <tr><th>সাইজ</th><th>বুক</th><th>লম্বা</th><th>কাঁধ</th></tr>
+      <tr><td><b>M</b></td><td>৩৮</td><td>২৭</td><td>১৭</td></tr>
+      <tr><td><b>L</b></td><td>৪০</td><td>২৮</td><td>১৮</td></tr>
+      <tr><td><b>XL</b></td><td>৪২</td><td>২৯</td><td>১৯</td></tr>
+      <tr><td><b>XXL</b></td><td>৪৪</td><td>৩০</td><td>২০</td></tr>
+    </table></div>
+  </section>
+
+<style>
+.market{margin-top:8px}.market .mgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+.market .mcard{background:#fff;border:1px solid var(--line,#e7e5e4);border-radius:18px;padding:19px;text-align:left}
+.market .mcard h3{margin:0 0 8px;font-size:19px}.market .mcard p,.market .mcard li{color:#52525b;font-size:15.5px}
+.market .mcard ul{margin:6px 0 0 19px}.market .stars{color:#f59e0b;letter-spacing:2px;font-size:18px}
+.market .demo-note{background:#fffbeb;border:1px dashed #f59e0b;border-radius:14px;padding:13px 16px;color:#92400e;font-size:14.5px;margin-top:16px;text-align:left}
+.market .wa-btn{display:inline-block;margin-top:14px;background:#16a34a;color:#fff;font-weight:800;border-radius:999px;padding:13px 24px;text-decoration:none}
+@media(min-width:760px){.market .mgrid{grid-template-columns:repeat(3,1fr)}.market .mgrid.two{grid-template-columns:repeat(2,1fr)}}
+</style>
+  <section class="market" id="reviews">
+    <h2>গ্রাহকদের মতামত</h2>
+    <p class="sub">আসল দোকানে এখানে প্রকৃত গ্রাহকের অনুমতি নিয়ে, যাচাই করা (verified) রিভিউ বসবে। নিচেরগুলো শুধু ডিজাইন বোঝানোর নমুনা — আসল রিভিউ নয়।</p>
+    <div class="mgrid"><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 5 স্টার">★★★★★</div><p>“সাইজ চার্ট দেখে অর্ডার করেছিলাম, ফিটিং ঠিক হয়েছে। COD থাকায় নিশ্চিন্ত ছিলাম।”</p><p><b>নমুনা গ্রাহক ১</b> · ঢাকা<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 4 স্টার">★★★★☆</div><p>“কাপড়ের রং ছবির কাছাকাছি। একবার সাইজ বদলাতে হয়েছে, প্রসেসটা সহজ ছিল।”</p><p><b>নমুনা গ্রাহক ২</b> · সিলেট<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 5 স্টার">★★★★★</div><p>“WhatsApp-এ সাইজ জিজ্ঞাসা করে অর্ডার করেছি। ডেলিভারি চার্জ আগেই জানা ছিল।”</p><p><b>নমুনা গ্রাহক ৩</b> · রাজশাহী<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article></div>
+    <div class="demo-note"><b>স্টক নোট (সৎ ডেমো):</b> প্রতিটি সাইজের স্টক আলাদা; কোনো সাইজ শেষ হলে সেটি ‘স্টক শেষ’ দেখানো হবে। আসল দোকানে স্টক সত্যিই কম থাকলেই কেবল নির্দিষ্ট সংখ্যা দেখানো হবে — ভুয়া “মাত্র Xটি বাকি” বা রিসেট-হওয়া countdown ব্যবহার করা হবে না।</div>
+  </section>
+
+  <section class="market" id="delivery-return">
+    <h2>ডেলিভারি ও রিটার্ন তথ্য</h2>
+    <p class="sub">অর্ডারের আগেই মোট খরচ ও শর্ত পরিষ্কার থাকা উচিত — লুকানো চার্জ নয়।</p>
+    <div class="mgrid two">
+      <article class="mcard"><h3>ডেলিভারি ও COD</h3><ul><li>ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০; ৳১,৫০০-এর বেশি অর্ডারে ডেলিভারি ফ্রি (ডেমো হার/অফার; আসল কুরিয়ার অনুযায়ী নিশ্চিত করতে হবে)।</li><li>সারা দেশে ক্যাশ অন ডেলিভারি (COD) — পণ্য হাতে পেয়ে টাকা দিন।</li><li>ডেলিভারির সময় রাইডারের সামনে প্যাকেট চেক করুন; ভুল/ত্রুটিপূর্ণ পণ্য হলে তখনই জানান বা আনবক্সিং ভিডিও রাখুন।</li><li>অর্ডারের আগে সাইজ চার্টে বুক/লম্বা/কাঁধের মাপ মিলিয়ে নিন।</li></ul></article>
+      <article class="mcard"><h3>রিটার্ন / এক্সচেঞ্জ নীতি</h3><ul><li>সাইজ না মিললে ডেলিভারির ৭ দিনের মধ্যে এক্সচেঞ্জ — পণ্য অব্যবহৃত, ট্যাগসহ ও অপরিবর্তিত থাকতে হবে (ডেমো নীতি)।</li><li>সাইজ বদলের কুরিয়ার খরচ সাধারণত গ্রাহক দেন; দোকানের ভুল/ত্রুটি হলে দোকান দেবে — আসল নীতিতে আগেই স্পষ্ট থাকবে।</li><li>স্ক্রিনের কারণে রঙে সামান্য পার্থক্য হতে পারে; তা ত্রুটি হিসেবে ধরা হবে কিনা আগেই লিখে দিতে হবে।</li><li>নগদ রিফান্ড হবে নাকি শুধু এক্সচেঞ্জ, তা ক্লায়েন্টের সিদ্ধান্ত অনুযায়ী অর্ডারের আগেই জানাতে হবে।</li></ul></article>
+    </div>
+    <p style="text-align:center"><a class="wa-btn" href="https://wa.me/8801XXXXXXXXX?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%B0%E0%A6%99%E0%A6%BF%E0%A6%A8%20%E0%A6%AB%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%B6%E0%A6%A8%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%AA%E0%A7%8B%E0%A6%B6%E0%A6%BE%E0%A6%95%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%AA%E0%A6%A3%E0%A7%8D%E0%A6%AF%20%E0%A6%93%20%E0%A6%B8%E0%A6%BE%E0%A6%87%E0%A6%9C%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%BF%3A" target="_blank" rel="noopener">WhatsApp-এ অর্ডার / জিজ্ঞাসা করুন</a><br><small>ডেমো নম্বর: wa.me/8801XXXXXXXXX — আসল দোকানের নম্বর বসালে প্রিফিলড মেসেজসহ কাজ করবে।</small></p>
+  </section>
+
+  <section>
+    <h2>সাধারণ জিজ্ঞাসা</h2><p class="sub">অর্ডারের আগে জেনে নিন।</p>
+    <div class="faq-item"><button class="faq-q" type="button">সাইজ না মিললে কী হবে?<span>+</span></button><div class="faq-a">ডেলিভারির ৭ দিনের মধ্যে সাইজ এক্সচেঞ্জ করা যাবে। পণ্য অব্যবহৃত ও ট্যাগসহ থাকতে হবে।</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">ডেলিভারি চার্জ কত?<span>+</span></button><div class="faq-a">ঢাকার ভিতরে ৳৬০, ঢাকার বাইরে ৳১২০। ৳১,৫০০-এর বেশি অর্ডারে ডেলিভারি সম্পূর্ণ ফ্রি।</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">কাপড়ের কোয়ালিটি কেমন?<span>+</span></button><div class="faq-a">সব পণ্যে প্রিমিয়াম কটন ও এক্সপোর্ট কোয়ালিটির ফ্যাব্রিক ব্যবহার করা হয়, রং ওঠার ভয় নেই।</div></div>
+    <div class="faq-item"><button class="faq-q" type="button">অর্ডার কীভাবে করব?<span>+</span></button><div class="faq-a">পণ্য ও সাইজ বেছে কার্টে যোগ করুন, তারপর নাম-ঠিকানা দিয়ে অর্ডার করুন। আমরাই কল করে নিশ্চিত করব।</div></div>
+  </section>
+</main>
+
+<footer><b>রঙিন ফ্যাশন</b><p>হটলাইন: 01XXX-XXXXXX · নিউ মার্কেট, ঢাকা</p><p>এটি ডেমো স্যাম্পল ওয়েবসাইট।</p></footer>
+
+<div class="sticky"><div class="p"><b>ঈদ অফার চলছে</b><span>সর্বোচ্চ ৪০% পর্যন্ত ছাড় · COD</span></div><a class="btn btn-primary" href="#shop">শপিং করুন</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const bn=n=>n.toLocaleString('bn-BD');
+const shirt=c=>`<svg viewBox="0 0 200 200"><path d="M70 30 L35 48 L18 92 L52 104 L52 172 L148 172 L148 104 L182 92 L165 48 L130 30 Q100 52 70 30Z" fill="${c}"/><path d="M70 30 Q100 52 130 30 Q100 66 70 30Z" fill="rgba(0,0,0,.18)"/></svg>`;
+const dress=c=>`<svg viewBox="0 0 200 200"><path d="M78 24 L122 24 L114 78 L146 172 L54 172 L86 78Z" fill="${c}"/><rect x="82" y="72" width="36" height="10" rx="5" fill="rgba(0,0,0,.22)"/></svg>`;
+const products=[
+ {name:'প্রিমিয়াম কটন পাঞ্জাবি',cat:'men',catBn:'ছেলেদের · পাঞ্জাবি',price:1290,old:1890,bg:'linear-gradient(150deg,#fef3c7,#fcd34d)',art:shirt('#92400e')},
+ {name:'ক্যাজুয়াল চেক শার্ট',cat:'men',catBn:'ছেলেদের · শার্ট',price:890,old:1290,bg:'linear-gradient(150deg,#dbeafe,#93c5fd)',art:shirt('#1d4ed8')},
+ {name:'এমব্রয়ডারি থ্রি-পিস',cat:'women',catBn:'মেয়েদের · থ্রি-পিস',price:1850,old:2650,bg:'linear-gradient(150deg,#fce7f3,#f9a8d4)',art:dress('#be185d')},
+ {name:'জর্জেট পার্টি গাউন',cat:'women',catBn:'মেয়েদের · গাউন',price:2450,old:3500,bg:'linear-gradient(150deg,#ede9fe,#c4b5fd)',art:dress('#6d28d9')},
+ {name:'কটন টি-শার্ট (২ পিস কম্বো)',cat:'men',catBn:'ছেলেদের · টি-শার্ট',price:650,old:990,bg:'linear-gradient(150deg,#dcfce7,#86efac)',art:shirt('#15803d')},
+ {name:'বাচ্চাদের ফ্রক সেট',cat:'kids',catBn:'বাচ্চাদের · ফ্রক',price:750,old:1100,bg:'linear-gradient(150deg,#ffedd5,#fdba74)',art:dress('#ea580c')},
+ {name:'ডেনিম জ্যাকেট',cat:'men',catBn:'ছেলেদের · জ্যাকেট',price:1690,old:2400,bg:'linear-gradient(150deg,#e0e7ff,#a5b4fc)',art:shirt('#3730a3')},
+ {name:'হ্যান্ডলুম শাড়ি',cat:'women',catBn:'মেয়েদের · শাড়ি',price:1550,old:2200,bg:'linear-gradient(150deg,#fef9c3,#fde047)',art:dress('#a16207')}
+];
+const grid=document.getElementById('grid');
+let cart=0;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800);}
+function render(filter){
+  grid.innerHTML='';
+  products.filter(p=>filter==='all'||p.cat===filter).forEach(p=>{
+    const off=Math.round((1-p.price/p.old)*100);
+    const card=document.createElement('article');card.className='card';
+    card.innerHTML=`<div class="thumb" style="background:${p.bg}"><span class="off">${bn(off)}% ছাড়</span>${p.art}</div>
+    <div class="info"><span class="cat">${p.catBn}</span><h3>${p.name}</h3>
+    <div class="price">৳${bn(p.price)} <s>৳${bn(p.old)}</s></div>
+    <div class="sizes">${['M','L','XL','XXL'].map(s=>`<button type="button" data-size="${s}">${s}</button>`).join('')}</div>
+    <p class="size-err">আগে একটি সাইজ সিলেক্ট করুন</p>
+    <button class="btn btn-primary add" type="button">কার্টে যোগ করুন</button></div>`;
+    let size=null;
+    card.querySelectorAll('.sizes button').forEach(b=>b.addEventListener('click',()=>{
+      card.querySelectorAll('.sizes button').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');size=b.dataset.size;
+      card.querySelector('.size-err').style.display='none';
+    }));
+    card.querySelector('.add').addEventListener('click',()=>{
+      if(!size){card.querySelector('.size-err').style.display='block';return;}
+      cart++;document.getElementById('cartCount').textContent=bn(cart);
+      toast(p.name+' ('+size+') কার্টে যোগ হয়েছে — ডেমো');
+    });
+    grid.appendChild(card);
+  });
+}
+render('all');
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');render(b.dataset.filter);
+}));
+document.getElementById('cartBtn').addEventListener('click',()=>toast(cart===0?'কার্ট এখনো খালি — পণ্যে সাইজ বেছে যোগ করুন (ডেমো)':'কার্টে '+bn(cart)+'টি পণ্য আছে — এটি ডেমো, চেকআউট হবে না'));
+document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
+  const item=q.parentElement,open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q span').textContent='+';});
+  if(!open){item.classList.add('open');q.querySelector('span').textContent='−';}
+}));
+</script>
+</body>
+</html>
