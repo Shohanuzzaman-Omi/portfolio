@@ -1,304 +1,107 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
+<html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shohanuzzaman — Web Developer & Video Editor | Portfolio</title>
-<meta name="description" content="নতুন ব্যবসার জন্য landing page, COD order website, Reel ad video আর Facebook Page setup — sample দেখুন, WhatsApp-এ কথা বলুন।">
+<title>SHOHANUZZAMAN — Web Developer & Video Editor | Mirpur, Dhaka</title>
+<meta name="description" content="ছোট ব্যবসার জন্য COD landing page, Facebook Reel ad, Page setup — Mirpur, Dhaka। Sample দেখুন, WhatsApp-এ কথা বলুন।">
 <style>
-  :root{--bg:#0f1220;--card:#1a1e33;--card2:#21263f;--text:#f2f3f8;--muted:#a7abc0;--accent:#ffb020;--green:#25d366;--line:#2c3152;--radius:16px}
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;z-index:20;background:rgba(15,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:12px}
-  .logo{font-weight:800;font-size:1.15rem;letter-spacing:.3px}
-  .logo span{color:var(--accent)}
-  .nav-links{display:flex;gap:18px;font-size:.95rem;color:var(--muted)}
-  .nav-links a:hover{color:var(--text)}
-  @media(max-width:640px){.nav-links{display:none}}
-  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-wa{background:var(--green);color:#062b16;box-shadow:0 6px 20px rgba(37,211,102,.35)}
-  .btn-ghost{border:1.5px solid var(--line);color:var(--text)}
-  .btn-small{padding:9px 18px;font-size:.92rem}
-  .hero{padding:64px 0 46px;text-align:center;background:radial-gradient(700px 340px at 50% -60px,rgba(255,176,32,.20),transparent 70%)}
-  .hero .tag{display:inline-block;background:var(--card2);border:1px solid var(--line);color:var(--accent);padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
-  .hero h1{font-size:clamp(1.9rem,5.5vw,3.1rem);line-height:1.25;font-weight:800}
-  .hero h1 .hl{color:var(--accent)}
-  .hero p{color:var(--muted);max-width:640px;margin:16px auto 28px;font-size:1.06rem}
-  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .hero-points{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-  .hero-points span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
-  section{padding:52px 0}
-  h2{font-size:clamp(1.45rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:8px}
-  .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 34px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .15s,border-color .15s}
-  .card:hover{transform:translateY(-3px);border-color:var(--accent)}
-  .card .icon{font-size:1.9rem;margin-bottom:12px}
-  .card h3{font-size:1.12rem;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:.96rem}
-  .card ul{list-style:none;margin-top:12px;color:var(--muted);font-size:.93rem}
-  .card ul li{padding:3px 0 3px 22px;position:relative}
-  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
-  .sample-thumb{height:130px;border-radius:12px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font-size:3rem}
-  .t-honey{background:linear-gradient(135deg,#f6a609,#d97b06)}
-  .t-clothing{background:linear-gradient(135deg,#e75480,#8e44ad)}
-  .t-gadget{background:linear-gradient(135deg,#2471a3,#1a5276)}
-  .t-restaurant{background:linear-gradient(135deg,#c0392b,#e67e22)}
-  .t-skincare{background:linear-gradient(135deg,#f2a7bb,#c86b98)}
-  .sample-card{display:flex;flex-direction:column}
-  .sample-card .btn{margin-top:16px;text-align:center;background:var(--accent);color:#2b1c00}
-  .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;justify-items:center}
-  .video-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;width:100%;max-width:320px;text-align:center}
-  .video-card video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000}
-  .video-card h3{margin-top:12px;font-size:1.02rem}
-  .video-card p{color:var(--muted);font-size:.9rem}
-  .price-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1.5px solid var(--accent);border-radius:20px;padding:34px 28px;max-width:560px;margin:0 auto;text-align:center;box-shadow:0 14px 44px rgba(255,176,32,.14)}
-  .price-card .badge{display:inline-block;background:var(--accent);color:#2b1c00;font-weight:800;font-size:.82rem;padding:4px 14px;border-radius:999px;margin-bottom:14px}
-  .price-card .amount{font-size:2.7rem;font-weight:800;color:var(--accent);line-height:1.1}
-  .price-card .per{color:var(--muted);margin-bottom:20px}
-  .price-card ul{list-style:none;text-align:left;max-width:400px;margin:0 auto 24px}
-  .price-card ul li{padding:6px 0 6px 28px;position:relative}
-  .price-card ul li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:800}
-  .price-note{text-align:center;color:var(--muted);font-size:.93rem;margin-top:18px}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
-  .step .num{width:42px;height:42px;line-height:42px;border-radius:50%;background:var(--accent);color:#2b1c00;font-weight:800;font-size:1.15rem;margin:0 auto 12px}
-  .step p{color:var(--muted);font-size:.95rem}
-  .cta-band{background:linear-gradient(135deg,#1d3a28,#14301f);border:1px solid #245c38;border-radius:20px;padding:40px 26px;text-align:center}
-  .cta-band p{color:#b9d9c4;max-width:560px;margin:10px auto 24px}
-  footer{border-top:1px solid var(--line);padding:30px 0 96px;text-align:center;color:var(--muted);font-size:.9rem}
-  footer .disclaimer{max-width:680px;margin:12px auto 0;font-size:.83rem;color:#7d8199}
-  .sticky-wa{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center}
-  .sticky-wa a{display:block;background:var(--green);color:#062b16;font-weight:800;padding:15px;border-radius:14px;font-size:1.05rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-  @media(min-width:768px){.sticky-wa{display:none}footer{padding-bottom:34px}}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap nav">
-    <div class="logo">SHOHAN<span>UZZAMAN</span></div>
-    <nav class="nav-links">
-      <a href="#services">সার্ভিস</a>
-      <a href="#samples">ওয়েবসাইট স্যাম্পল</a>
-      <a href="#ads">অ্যাড ভিডিও</a>
-      <a href="#pricing">প্যাকেজ</a>
-    </nav>
-    <!-- নিজের WhatsApp নম্বর বসাতে 8801XXXXXXXXX বদলান (দেশের কোডসহ) -->
-    <a class="btn btn-wa btn-small" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum%2C%20ami%20apnar%20portfolio%20dekhechi.%20Amar%20business-er%20jonno%20kotha%20bolte%20chai." target="_blank" rel="noopener">WhatsApp করুন</a>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <span class="tag">Web Developer &amp; Video Editor — ঢাকা, বাংলাদেশ</span>
-    <h1>আপনার ব্যবসার জন্য <span class="hl">ওয়েবসাইট</span> আর<br><span class="hl">Reel অ্যাড ভিডিও</span> — এক জায়গায়</h1>
-    <p>নতুন ব্যবসা শুরু করেছেন? COD অর্ডারসহ landing page, Facebook Page setup আর প্রতি সপ্তাহে বিক্রির জন্য Reel — ছোট ব্যবসার বাজেটে, সহজ বাংলায়, ঝামেলা ছাড়া। নিচে আমার কাজের sample দেখুন।</p>
-    <div class="hero-cta">
-      <a class="btn btn-wa" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum%2C%20ami%20apnar%20portfolio%20dekhechi." target="_blank" rel="noopener">💬 WhatsApp-এ কথা বলুন</a>
-      <a class="btn btn-ghost" href="#samples">Sample দেখুন ↓</a>
-    </div>
-    <div class="hero-points">
-      <span>✓ COD অর্ডার সিস্টেম</span>
-      <span>✓ WhatsApp-এ অর্ডার নোটিফিকেশন</span>
-      <span>✓ মোবাইল-ফার্স্ট ডিজাইন</span>
-      <span>✓ আগে sample, তারপর সিদ্ধান্ত</span>
-    </div>
-  </div>
-</div>
-
-<section id="services">
-  <div class="wrap">
-    <h2>আমি যা যা করে দিই</h2>
-    <p class="sub">ছোট ও নতুন ব্যবসার আসল দরকার অনুযায়ী সাজানো সার্ভিস — বড় agency-র খরচ ছাড়াই।</p>
-    <div class="grid">
-      <div class="card">
-        <div class="icon">🛒</div>
-        <h3>COD Landing Page / অর্ডার ওয়েবসাইট</h3>
-        <p>পণ্যের ছবি, দাম, অফার আর এক ক্লিকে অর্ডার — গ্রাহক ফর্ম ভরলেই অর্ডার আপনার WhatsApp-এ পৌঁছে যাবে।</p>
-        <ul>
-          <li>Cart ও checkout ফর্ম</li>
-          <li>ডেলিভারি চার্জসহ মোট হিসাব</li>
-          <li>WhatsApp অর্ডার নোটিফিকেশন</li>
-          <li>মোবাইলে দ্রুত লোড হয়</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="icon">🎬</div>
-        <h3>Reel / Shorts অ্যাড ভিডিও</h3>
-        <p>২৫–৩৫ সেকেন্ডের চোখে-পড়া অ্যাড — hook, দাম, অফার আর অর্ডারের ডাক, সব এক ভিডিওতে।</p>
-        <ul>
-          <li>বাংলা voiceover ও caption</li>
-          <li>Cover ছবি ও caption লেখা</li>
-          <li>Facebook + YouTube দুই জায়গার জন্য</li>
-          <li>প্রতি সপ্তাহে নিয়মিত কন্টেন্ট</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="icon">📄</div>
-        <h3>Facebook Page Setup</h3>
-        <p>নতুন Page-কে বিক্রির জন্য তৈরি করা — যাতে গ্রাহক ঢুকেই বুঝতে পারে আপনি কী বিক্রি করেন, কীভাবে অর্ডার করবে।</p>
-        <ul>
-          <li>Profile, cover ও bio সাজানো</li>
-          <li>Shop তথ্য ও অর্ডারের নিয়ম</li>
-          <li>প্রথম পোস্টগুলোর পরিকল্পনা</li>
-          <li>WhatsApp বাটন যুক্ত করা</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="icon">🖼️</div>
-        <h3>Thumbnail ও পোস্টার ডিজাইন</h3>
-        <p>YouTube thumbnail আর অফার পোস্টার — যেটা দেখে মানুষ ক্লিক করে, কিন্তু ভেতরে যা বলা আছে তাই পায়।</p>
-        <ul>
-          <li>বড়, পরিষ্কার বাংলা লেখা</li>
-          <li>পণ্য/মুখ সামনে রেখে ডিজাইন</li>
-          <li>একই স্টাইলে ধারাবাহিক লুক</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="samples" style="background:#12152a">
-  <div class="wrap">
-    <h2>ওয়েবসাইট স্যাম্পল</h2>
-    <p class="sub">প্রতিটা sample-এ ক্লিক করে নিজে ঘুরে দেখুন — অর্ডার ফর্ম, দাম, ডেলিভারি চার্জ সব কাজ করে। আপনার ব্যবসার জন্য এমনই পেজ বানিয়ে দেব, আপনার পণ্য আর দাম দিয়ে।</p>
-    <div class="grid">
-      <div class="card sample-card">
-        <div class="sample-thumb t-honey">🍯</div>
-        <h3>মধুর দোকান — পূর্ণ অর্ডার সিস্টেম</h3>
-        <p>Cart, checkout, ডেলিভারি চার্জসহ COD মোট, অর্ডার আইডি আর WhatsApp-এ অর্ডার পাঠানো — সবসহ সম্পূর্ণ e-commerce ধাঁচের পেজ।</p>
-        <a class="btn" href="./honey.html" target="_blank" rel="noopener">Live sample দেখুন →</a>
-      </div>
-      <div class="card sample-card">
-        <div class="sample-thumb t-clothing">👕</div>
-        <h3>ফ্যাশন শপ</h3>
-        <p>প্রোডাক্ট গ্রিড, ক্যাটাগরি ফিল্টার, সাইজ সিলেক্টর আর সাইজ চার্ট — পোশাকের দোকানের জন্য তৈরি।</p>
-        <a class="btn" href="./clothing.html" target="_blank" rel="noopener">Live sample দেখুন →</a>
-      </div>
-      <div class="card sample-card">
-        <div class="sample-thumb t-gadget">🎧</div>
-        <h3>গ্যাজেট শপ</h3>
-        <p>প্রোডাক্ট কার্ড, ওয়ারেন্টির তথ্য আর পরিমাণসহ COD অর্ডার ফর্ম — ইলেকট্রনিক্স বিক্রেতাদের জন্য।</p>
-        <a class="btn" href="./gadget.html" target="_blank" rel="noopener">Live sample দেখুন →</a>
-      </div>
-      <div class="card sample-card">
-        <div class="sample-thumb t-restaurant">🍛</div>
-        <h3>রেস্টুরেন্ট / খাবার ডেলিভারি</h3>
-        <p>মেনু, দাম আর হোম ডেলিভারির অর্ডার — ঢাকার খাবারের ব্যবসার জন্য সাজানো পেজ।</p>
-        <a class="btn" href="./restaurant.html" target="_blank" rel="noopener">Live sample দেখুন →</a>
-      </div>
-      <div class="card sample-card">
-        <div class="sample-thumb t-skincare">🧴</div>
-        <h3>স্কিনকেয়ার শপ</h3>
-        <p>বিউটি ও স্কিনকেয়ার পণ্যের জন্য বিশ্বাস-তৈরি করা লেআউট, COD অর্ডারসহ।</p>
-        <a class="btn" href="./skincare.html" target="_blank" rel="noopener">Live sample দেখুন →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="ads">
-  <div class="wrap">
-    <h2>অ্যাড ভিডিও স্যাম্পল</h2>
-    <p class="sub">Facebook Reel আর YouTube Shorts-এর জন্য বানানো ২৫–৩৫ সেকেন্ডের অ্যাড — play করে দেখুন। আপনার পণ্যের ছবি আর দাম দিলেই এমন ভিডিও তৈরি।</p>
-    <div class="videos">
-      <div class="video-card">
-        <video controls preload="metadata" playsinline src="./ad-honey.mp4"></video>
-        <h3>মধুর অ্যাড</h3>
-        <p>খাঁটি মধু • ৳৮৫০ • COD অর্ডার</p>
-      </div>
-      <div class="video-card">
-        <video controls preload="metadata" playsinline src="./ad-clothing.mp4"></video>
-        <h3>পোশাকের অ্যাড</h3>
-        <p>নতুন কালেকশন • ৳৯৯০ থেকে • COD অর্ডার</p>
-      </div>
-      <div class="video-card">
-        <video controls preload="metadata" playsinline src="./ad-restaurant.mp4"></video>
-        <h3>রেস্টুরেন্ট অ্যাড</h3>
-        <p>গরম খাবার হোম ডেলিভারি • অর্ডার করুন</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing" style="background:#12152a">
-  <div class="wrap">
-    <h2>নতুন ব্যবসার প্রথম মাস প্যাকেজ</h2>
-    <p class="sub">আলাদা আলাদা লোক খোঁজার ঝামেলা নেই — Page, Reel আর cover সব এক প্যাকেজে।</p>
-    <div class="price-card">
-      <span class="badge">সবচেয়ে জনপ্রিয়</span>
-      <div class="amount">৳৪,৯৯৯</div>
-      <div class="per">প্রথম মাসের সম্পূর্ণ প্যাকেজ</div>
-      <ul>
-        <li>Facebook Page setup — সম্পূর্ণ ফ্রি</li>
-        <li>৮টি Reel অ্যাড ভিডিও (সপ্তাহে ২টি)</li>
-        <li>প্রতিটা Reel-এর cover ছবি ও caption</li>
-        <li>আগে ১টি sample Reel দেখে সিদ্ধান্ত</li>
-        <li>কাজ শুরুর আগে লিখিতভাবে সব ঠিক করা</li>
-        <li>৫০% অগ্রিম, বাকিটা ডেলিভারির পর</li>
-      </ul>
-      <a class="btn btn-wa" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum%2C%20ami%204999%20takar%20package-ta%20somporke%20jante%20chai." target="_blank" rel="noopener">💬 এই প্যাকেজ নিয়ে কথা বলুন</a>
-    </div>
-    <p class="price-note">আলাদাভাবেও নেওয়া যায়: Reel ভিডিও ৳৫০০–১,০০০/টি • Landing page ৳৭,৯৯৯ থেকে • Page setup ৳১,৯৯৯–২,৯৯৯ • Thumbnail pack ৳৯৯৯</p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>কাজ শুরু হয় যেভাবে</h2>
-    <p class="sub">কোনো চাপ নেই — আগে দেখুন, তারপর সিদ্ধান্ত নিন।</p>
-    <div class="steps">
-      <div class="step">
-        <div class="num">১</div>
-        <h3>WhatsApp-এ মেসেজ</h3>
-        <p>আপনার ব্যবসা আর পণ্যের কথা বলুন — ৫ মিনিটেই বুঝে যাব কী লাগবে।</p>
-      </div>
-      <div class="step">
-        <div class="num">২</div>
-        <h3>আগে sample</h3>
-        <p>আপনার পণ্য দিয়ে ১টি sample Reel বা পেজের খসড়া দেখাব — পছন্দ হলেই এগোব।</p>
-      </div>
-      <div class="step">
-        <div class="num">৩</div>
-        <h3>লিখিত ঠিকঠাক</h3>
-        <p>কী কী পাবেন, কবে পাবেন, দাম কত — সব লিখে ঠিক করা হবে। ৫০% অগ্রিম bKash-এ।</p>
-      </div>
-      <div class="step">
-        <div class="num">৪</div>
-        <h3>ডেলিভারি ও সাপোর্ট</h3>
-        <p>সময়মতো ডেলিভারি, ছোটখাটো বদল ফ্রি। ভালো লাগলে প্রতি মাসে চলতে থাকবে।</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="cta-band">
-      <h2>আপনার ব্যবসার জন্য শুরু করতে চান?</h2>
-      <p>একটা মেসেজই যথেষ্ট। আপনার পণ্যের ছবি আর দাম পাঠান — sample বানিয়ে দেখিয়ে দেব, তারপর আপনি সিদ্ধান্ত নেবেন।</p>
-      <a class="btn btn-wa" href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum%2C%20amar%20business-er%20jonno%20sample%20dekhte%20chai." target="_blank" rel="noopener">💬 WhatsApp করুন এখনই</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="logo">SHOHAN<span>UZZAMAN</span></div>
-    <p>Web Developer &amp; Video Editor • ঢাকা, বাংলাদেশ</p>
-    <p class="disclaimer">নোট: উপরের ওয়েবসাইট ও ভিডিওগুলো আমার কাজের demo sample — এগুলোতে দেখানো দোকানের নাম, দাম, রিভিউ ও অফার নমুনা মাত্র, কোনো আসল দোকানের নয়। আপনার ব্যবসার জন্য আপনার আসল পণ্য, দাম ও তথ্য দিয়ে নতুন করে বানানো হবে।</p>
-  </div>
-</footer>
-
-<div class="sticky-wa">
-  <a href="https://wa.me/8801XXXXXXXXX?text=Assalamu%20alaikum%2C%20ami%20apnar%20portfolio%20dekhechi." target="_blank" rel="noopener">💬 WhatsApp-এ মেসেজ করুন</a>
-</div>
-
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0b0f1a;--card:#141b2d;--card2:#1a2340;--text:#f2f5ff;--muted:#9fb0d0;--accent:#ffb020;--green:#22c55e;--line:#263257}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,'Noto Sans Bengali',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(11,15,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-weight:900;letter-spacing:1px}.logo span{color:var(--accent)}
+.nav nav{display:flex;gap:20px;font-size:14px;color:var(--muted)}.nav nav a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--green);color:#06280f;font-weight:800;padding:12px 22px;border-radius:999px;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(34,197,94,.35)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{padding:84px 0 64px;background:radial-gradient(900px 420px at 85% -10%,rgba(255,176,32,.22),transparent 60%),radial-gradient(700px 380px at 0 0,rgba(34,197,94,.16),transparent 55%)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.15;font-weight:900}h1 .hl{color:var(--accent)}
+.hero p{color:var(--muted);font-size:18px;max-width:640px;margin:20px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px}.stats b{font-size:26px;display:block}.stats span{color:var(--muted);font-size:13px}
+section{padding:70px 0}h2{font-size:clamp(26px,4vw,38px);font-weight:900;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card .icon{font-size:30px;margin-bottom:12px}.card p{color:var(--muted);font-size:15px}
+.work .card{padding:0;overflow:hidden}.thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.work .body{padding:20px}.tag{display:inline-block;font-size:12px;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.open{display:inline-block;margin-top:14px;font-weight:700;color:var(--accent)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.videos figure{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.videos video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.videos figcaption{padding:14px;font-size:14px;color:var(--muted)}
+.price-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--accent);border-radius:22px;padding:36px;text-align:center}
+.amount{font-size:46px;font-weight:900;color:var(--accent)}
+.price-card ul{list-style:none;color:var(--muted);margin:18px 0 26px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}.mini .card{text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#231500;font-weight:900;margin-bottom:14px}
+.step p{color:var(--muted);font-size:15px}
+.contact{text-align:center;background:radial-gradient(700px 320px at 50% 0,rgba(34,197,94,.18),transparent 60%)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+.sticky{position:fixed;bottom:16px;left:16px;right:16px;z-index:60;text-align:center;background:var(--green);color:#06280f;font-weight:900;padding:15px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+@media(min-width:760px){.sticky{display:none}}@media(max-width:640px){.nav nav{display:none}section{padding:52px 0}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#">SHOHAN<span>UZZAMAN</span></a>
+<nav><a href="#services">সার্ভিস</a><a href="#work">Sample</a><a href="#ads">Ad Video</a><a href="#pricing">দাম</a><a href="#process">প্রসেস</a></nav>
+<a class="btn" href="https://wa.me/8801323579979">WhatsApp</a></div></header>
+<div class="hero"><div class="wrap">
+<span class="badge">📍 Mirpur, Dhaka • Web Developer &amp; Video Editor</span>
+<h1>আপনার ব্যবসার জন্য<br><span class="hl">Reel Ad + Order নেওয়ার</span><br>Landing Page</h1>
+<p>আমি Shohanuzzaman। ছোট ব্যবসার জন্য Facebook Reel, COD order-এর landing page আর Page setup বানাই — customer দেখবে, বিশ্বাস করবে, সরাসরি আপনার WhatsApp-এ order করবে। কথা নয়, নিচে কাজের sample দেখুন।</p>
+<div class="hero-cta"><a class="btn" href="https://wa.me/8801323579979">WhatsApp-এ কথা বলুন</a><a class="btn ghost" href="#work">Sample দেখুন ↓</a></div>
+<div class="stats"><div><b>5</b><span>Website sample</span></div><div><b>4</b><span>Ad video sample</span></div><div><b>24 ঘণ্টা</b><span>প্রথম sample delivery</span></div><div><b>COD</b><span>WhatsApp order system</span></div></div>
+</div></div>
+<section id="services"><div class="wrap"><h2>আমি যা বানাই</h2><p class="sub">এক জায়গায় video আর website — দুটোই আপনার বিক্রির জন্য।</p>
+<div class="grid">
+<div class="card"><div class="icon">🛒</div><h3>COD Landing Page</h3><p>Customer নিজে order করবে, order সরাসরি আপনার WhatsApp-এ। Cart, checkout, delivery charge সবসহ।</p></div>
+<div class="card"><div class="icon">🎬</div><h3>Facebook Reel Ad</h3><p>25–35 সেকেন্ডের product ad — hook, caption, দাম, order CTA সহ।</p></div>
+<div class="card"><div class="icon">📄</div><h3>Page Setup</h3><p>নতুন ব্যবসার Page সাজানো — cover, bio, button, প্রথম post ready।</p></div>
+<div class="card"><div class="icon">🖼️</div><h3>Thumbnail &amp; Cover</h3><p>Click পড়ার মতো thumbnail/cover, মিথ্যা প্রতিশ্রুতি ছাড়া।</p></div>
+</div></div></section>
+<section id="work" class="work"><div class="wrap"><h2>কাজের Sample</h2><p class="sub">Click করে নিজে ঘুরে দেখুন, order flow test করুন।</p>
+<div class="grid">
+<div class="card"><div class="thumb" style="background:linear-gradient(135deg,#3a2a05,#7a5410)">🍯</div><div class="body"><span class="tag">E-commerce</span><h3>মধুর দোকান</h3><p>Cart, checkout, COD total, WhatsApp order।</p><a class="open" href="./honey.html">Live sample →</a></div></div>
+<div class="card"><div class="thumb" style="background:linear-gradient(135deg,#2a0f2e,#6d2168)">👗</div><div class="body"><span class="tag">Fashion</span><h3>Clothing Shop</h3><p>Grid, filter, size selector, WhatsApp order।</p><a class="open" href="./clothing.html">Live sample →</a></div></div>
+<div class="card"><div class="thumb" style="background:linear-gradient(135deg,#06283a,#0e5a7a)">🎧</div><div class="body"><span class="tag">Gadget</span><h3>Gadget Shop</h3><p>Product card, COD form, WhatsApp CTA।</p><a class="open" href="./gadget.html">Live sample →</a></div></div>
+<div class="card"><div class="thumb" style="background:linear-gradient(135deg,#3a0d05,#8a2a10)">🍽️</div><div class="body"><span class="tag">Restaurant</span><h3>Restaurant</h3><p>Menu, offer, WhatsApp order/booking।</p><a class="open" href="./restaurant.html">Live sample →</a></div></div>
+<div class="card"><div class="thumb" style="background:linear-gradient(135deg,#0d2e1a,#1d7a4a)">🧴</div><div class="body"><span class="tag">Skincare</span><h3>Skincare Shop</h3><p>Trust badge, review, COD order flow।</p><a class="open" href="./skincare.html">Live sample →</a></div></div>
+</div></div></section>
+<section id="ads"><div class="wrap"><h2>Ad Video Sample</h2><p class="sub">আপনার product দিয়েও এমন ad হবে — প্রথমটা sample আগে দেখাব।</p>
+<div class="videos">
+<figure><video controls preload="metadata" src="./ad-honey.mp4"></video><figcaption>🍯 মধুর ad — COD CTA</figcaption></figure>
+<figure><video controls preload="metadata" src="./ad-clothing.mp4"></video><figcaption>👗 Clothing ad</figcaption></figure>
+<figure><video controls preload="metadata" src="./ad-restaurant.mp4"></video><figcaption>🍽️ Restaurant ad</figcaption></figure>
+<figure><video controls preload="metadata" src="./ad-skincare.mp4"></video><figcaption>🧴 Skincare ad</figcaption></figure>
+</div></div></section>
+<section id="pricing"><div class="wrap"><h2>দাম</h2><p class="sub">লুকানো খরচ নেই, scope লিখিতভাবে ঠিক হবে।</p>
+<div class="price-card"><h3>নতুন ব্যবসার প্রথম মাস</h3><div class="amount">৳4,999</div>
+<ul><li>✓ Page setup ফ্রি</li><li>✓ 8টি Reel (cover + caption)</li><li>✓ প্রথম sample আগে — পছন্দ হলেই টাকা</li><li>✓ 50% bKash advance, বাকি delivery-র পর</li></ul>
+<a class="btn" href="https://wa.me/8801323579979">এই প্যাকেজটা নিতে চাই</a></div>
+<div class="mini">
+<div class="card"><h3>একটা Reel</h3><p>৳500–1,000</p></div>
+<div class="card"><h3>Landing Page</h3><p>৳7,999 থেকে</p></div>
+<div class="card"><h3>Page Setup</h3><p>৳1,999–2,999</p></div>
+<div class="card"><h3>Thumbnail Pack</h3><p>৳999 (5টা)</p></div>
+</div></div></section>
+<section id="process"><div class="wrap"><h2>কাজ শুরু যেভাবে</h2><p class="sub">ঝামেলা ছাড়া, ধাপে ধাপে।</p>
+<div class="steps">
+<div class="step"><h3>WhatsApp-এ কথা</h3><p>ব্যবসা আর product বলুন, 2–3টা ছবি/ভিডিও পাঠান।</p></div>
+<div class="step"><h3>Sample আগে</h3><p>আপনার product দিয়েই sample Reel — পছন্দ না হলে টাকা নয়।</p></div>
+<div class="step"><h3>Advance ও scope</h3><p>50% bKash advance, লিখিত scope ও delivery তারিখ।</p></div>
+<div class="step"><h3>Delivery</h3><p>সময়মতো delivery, বাকি টাকা কাজ হাতে পেয়ে।</p></div>
+</div></div></section>
+<section class="contact"><div class="wrap"><h2>আপনার ব্যবসার জন্য বানাতে চান?</h2>
+<p class="sub" style="margin-inline:auto">আজই WhatsApp করুন — প্রথম sample আপনার product দিয়েই বানাই।</p>
+<a class="btn" href="https://wa.me/8801323579979">WhatsApp: 01323-579979</a>
+<p style="color:var(--muted);margin-top:18px;font-size:14px">YouTube: <a style="color:var(--accent)" href="https://www.youtube.com/@SHOHANUZZAMAN-YT">SHOHANUZZAMAN</a> • Facebook: <a style="color:var(--accent)" href="https://www.facebook.com/ShohanuzzamanYT">Shohanuzzaman</a> • Instagram: <a style="color:var(--accent)" href="https://www.instagram.com/shohanuzzaman2026">@shohanuzzaman2026</a></p>
+</div></section>
+<footer><div class="wrap"><p>© SHOHANUZZAMAN — Mirpur, Dhaka। Sample গুলো demo — দাম/review উদাহরণ; আসল কাজে আপনার আসল তথ্য বসবে।</p></div></footer>
+<a class="sticky" href="https://wa.me/8801323579979">💬 WhatsApp-এ কথা বলুন</a>
+</body></html>
