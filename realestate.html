@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DhakaNest Realty — Homes to Rent &amp; Buy in Dhaka</title>
+<meta name="description" content="Verified flats and homes to rent and buy across Dhaka. Book a viewing on WhatsApp — no pressure, honest advice.">
+<!--
+  Demo sample. To connect the viewing-request form to a real Google Sheet:
+  1) Create a Google Sheet, open Extensions > Apps Script, deploy a web app that appends form fields as a row.
+  2) Paste the web-app URL into SHEET_ENDPOINT in the script at the bottom.
+  No database or server is needed. WhatsApp remains the primary contact.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf8f4;--paper:#fff;--ink:#1e2a24;--muted:#68736c;--line:#e5e0d5;--accent:#14532d;--accent-soft:#eef4ee;--wa:#1faa55}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1080px,100% - 44px);margin-inline:auto}
+.demo{background:#1e2a24;color:#e8dcc0;text-align:center;padding:8px 16px;font-size:12.5px}
+header{position:sticky;top:0;z-index:40;background:rgba(250,248,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.logo{font-family:Georgia,serif;font-size:22px;text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav nav{display:none;gap:28px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted);position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--accent);transition:width .25s ease}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:10px;border:1px solid transparent;background:var(--wa);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px);background:#178a45}
+.btn.dark{background:var(--accent)}
+.btn.dark:hover{background:#0e3d21}
+.btn.plain{background:transparent;color:var(--ink);border-color:#cfc8b8}
+.btn.plain:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn.small{min-height:44px;padding:9px 20px;font-size:14.5px}
+section{padding:76px 0}
+.hero{padding:60px 0 0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(38px,9vw,58px);max-width:680px}
+h1 em{color:var(--accent)}
+.lead{color:var(--muted);font-size:18.5px;margin:22px 0 34px;max-width:560px}
+.hero-photo{border-radius:20px;overflow:hidden;margin-top:8px}
+.hero-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform 1.2s ease}
+.hero-photo:hover img{transform:scale(1.025)}
+h2{font-size:clamp(29px,6vw,40px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:580px;margin-bottom:40px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chip{min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid #cfc8b8;background:transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer;color:var(--muted);transition:.18s}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+select,input,textarea{width:100%;min-height:52px;padding:13px 15px;border:1px solid #cfc8b8;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+select:focus,input:focus,textarea:focus{outline:2px solid rgba(20,83,45,.22);border-color:var(--accent)}
+.filters select{width:auto;flex:1 1 160px}
+.count{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.grid{display:grid;gap:34px 26px}
+.listing{background:transparent}
+.listing .photo{border-radius:16px;overflow:hidden;position:relative;background:#e9e4d8}
+.listing .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s ease}
+.listing:hover .photo img{transform:scale(1.04)}
+.listing .status{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.94);color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 13px;border-radius:999px}
+.listing .price{font-family:Georgia,serif;font-size:26px;margin-top:18px;line-height:1.2}
+.listing .price span{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
+.listing h3{font-size:20px;margin-top:6px}
+.listing .where{color:var(--muted);font-size:15px}
+.listing .specs{color:var(--muted);font-size:14.5px;margin:10px 0 16px;padding-top:12px;border-top:1px solid var(--line)}
+.listing .book{color:var(--accent);font-weight:700;text-decoration:none;font-size:15.5px}
+.listing .book:hover{text-decoration:underline}
+.empty{display:none;color:var(--muted);padding:44px 0;text-align:center}
+.two{display:grid;gap:44px}
+.trust-list{list-style:none}
+.trust-list li{padding:22px 0;border-top:1px solid var(--line)}
+.trust-list li:last-child{border-bottom:1px solid var(--line)}
+.trust-list b{font-family:Georgia,serif;font-weight:500;font-size:21px;display:block;margin-bottom:4px}
+.trust-list span{color:var(--muted);font-size:15.5px}
+blockquote p{font-family:Georgia,serif;font-size:clamp(22px,5vw,29px);line-height:1.45}
+blockquote footer{color:var(--muted);margin-top:20px;font-size:15px}
+.order{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:36px 26px}
+.ways{display:grid;gap:18px;margin:34px 0 8px}
+.way{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg)}
+.way h3{font-size:20px;margin-bottom:8px}
+.way p{color:var(--muted);font-size:15.5px}
+.way .step{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+form{margin-top:36px}
+label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+form .btn{width:100%;margin-top:26px}
+.small-note{color:var(--muted);font-size:14px;margin-top:16px}
+.sheet-demo{display:none;margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet-demo.show{display:block}
+.sheet-demo .bar{background:#eef6f1;color:#14532d;font-size:13.5px;font-weight:600;padding:11px 16px;border-bottom:1px solid var(--line)}
+.sheet-demo table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.sheet-demo th,.sheet-demo td{text-align:left;padding:11px 16px;border-bottom:1px solid #f0ece1;vertical-align:top;word-break:break-word}
+.sheet-demo th{color:var(--muted);font-weight:600;width:34%}
+.sheet-demo tr:last-child td,.sheet-demo tr:last-child th{border-bottom:0}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:16px}
+footer.site{border-top:1px solid var(--line);padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:50}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(30,42,36,.22)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:700px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero-photo img{aspect-ratio:21/10}
+}
+@media(min-width:760px){
+  section{padding:104px 0}
+  .hero{padding:84px 0 0}
+  .two{grid-template-columns:1fr 1fr;gap:64px}
+  .ways{grid-template-columns:1fr 1fr}
+  .order{padding:52px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .sticky{display:none}
+  footer.site{padding-bottom:44px}
+}
+@media(min-width:960px){.nav nav{display:flex}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo">Demo sample — DhakaNest Realty is fictional. Listings, prices and reviews are examples to replace with your own.</div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#">Dhaka<em>Nest</em> Realty</a>
+  <nav><a href="#listings">Listings</a><a href="#about">Why us</a><a href="#book">Book a viewing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn small" href="https://wa.me/8801323579979?text=Hello%20DhakaNest%2C%20I%20am%20looking%20for%20a%20home%20in%20Dhaka." target="_blank" rel="noopener">WhatsApp us</a>
+</div></header>
+
+<div class="hero"><div class="wrap reveal">
+  <p class="eyebrow">Homes to rent &amp; buy · Dhaka</p>
+  <h1>Find a home that fits your life, <em>without the runaround.</em></h1>
+  <p class="lead">Every listing below is visited and verified by our own team. See one you like? Book a viewing on WhatsApp — we will meet you there, on time.</p>
+  <figure class="hero-photo"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80" alt="A bright modern home exterior"></figure>
+</div></div>
+
+<section id="listings"><div class="wrap reveal">
+  <h2>Available now</h2>
+  <p class="sub">A short, honest list — not hundreds of stale posts. Filter by what you need.</p>
+
+  <div class="filters" role="group" aria-label="Filter listings">
+    <button class="chip active" data-type="all" type="button">All</button>
+    <button class="chip" data-type="rent" type="button">For rent</button>
+    <button class="chip" data-type="sale" type="button">For sale</button>
+    <select id="areaFilter" aria-label="Area">
+      <option value="all">All areas</option>
+      <option>Uttara</option><option>Mirpur</option><option>Bashundhara R/A</option>
+      <option>Dhanmondi</option><option>Banani</option><option>Gulshan</option>
+    </select>
+    <select id="bedFilter" aria-label="Bedrooms">
+      <option value="0">Any bedrooms</option>
+      <option value="2">2+ bedrooms</option>
+      <option value="3">3+ bedrooms</option>
+      <option value="4">4+ bedrooms</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No homes match that filter right now. <a href="https://wa.me/8801323579979?text=Hello%20DhakaNest%2C%20I%20could%20not%20find%20a%20match%20on%20the%20website.%20Can%20you%20help%3F" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">Tell us what you need on WhatsApp</a> — new listings arrive every week.</p>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="wrap two reveal">
+  <div>
+    <h2>Why people trust us</h2>
+    <p class="sub" style="margin-bottom:0">Renting or buying in Dhaka can feel like a maze of middlemen. We keep it simple: verified homes, clear prices, one person who answers your calls.</p>
+  </div>
+  <ul class="trust-list">
+    <li><b>Visited &amp; verified</b><span>We physically visit every home and confirm ownership or landlord permission before listing it.</span></li>
+    <li><b>Clear, total pricing</b><span>Rent, service charge and advance — stated upfront. No surprise “extra fees” at signing.</span></li>
+    <li><b>Paperwork help</b><span>We sit with you through the agreement, deed checks and handover, in plain language.</span></li>
+    <li><b>After you move in</b><span>Leak, lift, landlord issue? Message us. We stay involved for the first three months.</span></li>
+  </ul>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap reveal">
+  <blockquote>
+    <p>“They showed us three flats, all exactly as described — no bait photos. We signed within a week, and they still checked in after we moved.”</p>
+    <footer>Sharmin &amp; Tanvir — rented in Uttara</footer>
+  </blockquote>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap reveal">
+  <div class="order">
+    <h2>Book a viewing</h2>
+    <p class="sub" style="margin-bottom:0">Two simple ways. Both reach the same person — us.</p>
+    <div class="ways">
+      <div class="way"><p class="step">Fastest</p><h3>1 · WhatsApp</h3>
+        <p>Tap “Book a viewing” on any home, or just message us what you are looking for. We reply within a few hours, 9 am – 9 pm.</p>
+        <p style="margin-top:18px"><a class="btn" href="https://wa.me/8801323579979?text=Hello%20DhakaNest%2C%20I%20want%20to%20book%20a%20viewing." target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+      <div class="way"><p class="step">No database needed</p><h3>2 · Request form → Google Sheet</h3>
+        <p>Prefer a form? Each request is saved as a new row in our own Google Sheet, and we get a WhatsApp notification to confirm your viewing. Simple for you, easy for us to track — no server, no database to maintain.</p></div>
+    </div>
+
+    <form id="bookForm">
+      <div class="form-grid">
+        <div><label for="fName">Your name</label><input id="fName" required placeholder="e.g. Farhana Islam"></div>
+        <div><label for="fPhone">WhatsApp number</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+        <div><label for="fHome">Home you want to see</label><select id="fHome"></select></div>
+        <div><label for="fWhen">Preferred day &amp; time</label><input id="fWhen" placeholder="e.g. Friday, around 4 pm"></div>
+      </div>
+      <label for="fMsg">Anything else? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <textarea id="fMsg" rows="3" placeholder="Family size, move-in date, budget…"></textarea>
+      <button class="btn dark" type="submit">Request viewing</button>
+      <p class="small-note" style="text-align:center">Demo form — submitting shows how your request would appear in the Google Sheet, then offers to send it on WhatsApp too.</p>
+    </form>
+
+    <div class="sheet-demo" id="sheetDemo" aria-live="polite">
+      <div class="bar">✓ Saved to Google Sheet — “Viewing Requests” (demo preview)</div>
+      <table id="sheetTable"></table>
+      <div style="padding:18px;background:#fff"><a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" style="width:100%">Also send this on WhatsApp →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap two reveal">
+  <div><h2>Questions</h2><p class="sub" style="margin-bottom:0">Anything else, just ask us on WhatsApp.</p></div>
+  <div>
+    <details><summary>Do you charge for viewings?</summary><p>No. Viewings are free. Our fee, if any, is agreed in writing before you sign anything — never added later.</p></details>
+    <details><summary>Are the photos real?</summary><p>Yes. We photograph every home ourselves during verification. If a home changes, we update or remove the listing.</p></details>
+    <details><summary>Can you help if I live outside Dhaka?</summary><p>Yes — we do live video viewings on WhatsApp and send unedited walkthrough videos, so you can decide before travelling.</p></details>
+    <details><summary>I want to sell or rent out my home.</summary><p>Message us on WhatsApp. We will visit, suggest an honest price, photograph it properly and list it here.</p></details>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <p>DhakaNest Realty · Uttara, Dhaka · Open Sat–Thu, 9 am – 9 pm</p>
+  <p style="margin-top:8px">Demo sample for illustration only — not a real agency, and no homes are being offered. Replace all listings, prices and reviews with your own before publishing.</p>
+</div></footer>
+
+<div class="sticky"><a href="https://wa.me/8801323579979?text=Hello%20DhakaNest%2C%20I%20want%20to%20book%20a%20viewing." target="_blank" rel="noopener">Book a viewing on WhatsApp</a></div>
+
+<script>
+const WA = '8801323579979';
+// Paste a Google Apps Script web-app URL here to save real requests to a Google Sheet.
+// Leave empty for demo mode (preview only). No database required.
+const SHEET_ENDPOINT = '';
+
+const LISTINGS = [
+  {id:1,type:'rent',area:'Uttara',title:'Sunny 3-bed flat near Sector 11 lake',price:'৳38,000',per:'/ month',beds:3,baths:3,size:'1,450 sq ft',img:'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80',alt:'Bright apartment living room'},
+  {id:2,type:'rent',area:'Mirpur',title:'Quiet 2-bed flat, DOHS side',price:'৳24,000',per:'/ month',beds:2,baths:2,size:'980 sq ft',img:'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80',alt:'Cosy apartment interior'},
+  {id:3,type:'sale',area:'Bashundhara R/A',title:'Family apartment with park view',price:'৳1.35 crore',per:'',beds:3,baths:3,size:'1,680 sq ft',img:'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80',alt:'Modern apartment living space'},
+  {id:4,type:'rent',area:'Dhanmondi',title:'Spacious 4-bed near Rabindra Sarobar',price:'৳75,000',per:'/ month',beds:4,baths:4,size:'2,300 sq ft',img:'https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80',alt:'Large living room with sofa'},
+  {id:5,type:'sale',area:'Banani',title:'Elegant 3-bed, Road 11 side',price:'৳2.4 crore',per:'',beds:3,baths:4,size:'2,050 sq ft',img:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',alt:'Elegant home interior'},
+  {id:6,type:'sale',area:'Gulshan',title:'Premium 4-bed residence, Gulshan 2',price:'৳4.8 crore',per:'',beds:4,baths:5,size:'3,100 sq ft',img:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80',alt:'Premium home exterior at dusk'}
+];
+
+let activeType = 'all';
+const grid = document.getElementById('grid');
+
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function render(){
+  const area = document.getElementById('areaFilter').value;
+  const beds = Number(document.getElementById('bedFilter').value);
+  const shown = LISTINGS.filter(h =>
+    (activeType === 'all' || h.type === activeType) &&
+    (area === 'all' || h.area === area) &&
+    h.beds >= beds);
+  grid.innerHTML = shown.map(h => `
+    <article class="listing">
+      <div class="photo"><img src="${h.img}" alt="${esc(h.alt)}" loading="lazy">
+        <span class="status">${h.type === 'rent' ? 'For rent' : 'For sale'}</span></div>
+      <p class="price">${h.price} ${h.per ? `<span>${h.per}</span>` : ''}</p>
+      <h3>${esc(h.title)}</h3>
+      <p class="where">${esc(h.area)}, Dhaka</p>
+      <p class="specs">${h.beds} beds · ${h.baths} baths · ${h.size}</p>
+      <a class="book" href="#book" data-home="${esc(h.title)} (${esc(h.area)})">Book a viewing →</a>
+    </article>`).join('');
+  document.getElementById('count').textContent =
+    shown.length === 1 ? '1 home available' : shown.length + ' homes available';
+  document.getElementById('empty').style.display = shown.length ? 'none' : 'block';
+  grid.querySelectorAll('[data-home]').forEach(a =>
+    a.addEventListener('click', () => { document.getElementById('fHome').value = a.dataset.home; }));
+}
+render();
+
+document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  activeType = chip.dataset.type;
+  render();
+}));
+document.getElementById('areaFilter').addEventListener('change', render);
+document.getElementById('bedFilter').addEventListener('change', render);
+
+// Viewing form options
+document.getElementById('fHome').innerHTML =
+  LISTINGS.map(h => `<option>${esc(h.title)} (${esc(h.area)})</option>`).join('') +
+  '<option>Not sure yet — please suggest</option>';
+
+// Gentle reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+document.getElementById('bookForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {
+    'Timestamp': new Date().toLocaleString('en-GB'),
+    'Name': document.getElementById('fName').value.trim(),
+    'WhatsApp': document.getElementById('fPhone').value.trim(),
+    'Home': document.getElementById('fHome').value,
+    'Preferred time': document.getElementById('fWhen').value.trim() || 'Flexible',
+    'Note': document.getElementById('fMsg').value.trim() || '—'
+  };
+  if (SHEET_ENDPOINT) {
+    try { await fetch(SHEET_ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); } catch(err) {}
+  }
+  document.getElementById('sheetTable').innerHTML =
+    Object.entries(data).map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  const msg = `Hello DhakaNest, I want to book a viewing.\nName: ${data.Name}\nHome: ${data.Home}\nPreferred time: ${data['Preferred time']}`;
+  document.getElementById('waConfirm').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const demo = document.getElementById('sheetDemo');
+  demo.classList.add('show');
+  demo.scrollIntoView({ behavior:'smooth', block:'nearest' });
+});
+</script>
+</body>
+</html>

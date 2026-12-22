@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightPath Academy — Live Online Coaching</title>
+<meta name="description" content="Small-batch live online coaching for SSC, HSC and IELTS. Book a free trial class on WhatsApp.">
+<!--
+  Demo sample. To connect the enrollment form to a real Google Sheet:
+  1) Create a Google Sheet, open Extensions > Apps Script, deploy a web app that appends form fields as a row.
+  2) Paste the web-app URL into SHEET_ENDPOINT in the script at the bottom.
+  No database or server is needed. WhatsApp remains the primary contact.
+-->
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#fbf7f0;--paper:#fffdf9;--ink:#2b2118;--muted:#75675a;--line:#e9dfd2;--accent:#0f766e;--accent-dark:#0b5c56;--wa:#1faa55}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1040px,100% - 44px);margin-inline:auto}
+.demo{background:#2b2118;color:#f3e3c3;text-align:center;padding:8px 16px;font-size:12.5px}
+header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+.logo{font-family:Georgia,serif;font-size:22px;text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav nav{display:none;gap:28px;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--muted);position:relative;padding:4px 0}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--accent);transition:width .25s ease}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:999px;border:1px solid transparent;background:var(--wa);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-1px);background:#178a45}
+.btn.dark{background:var(--accent)}
+.btn.dark:hover{background:var(--accent-dark)}
+.btn.plain{background:transparent;color:var(--ink);border-color:#d8c9b4}
+.btn.plain:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn.small{min-height:44px;padding:9px 20px;font-size:14.5px}
+section{padding:76px 0}
+.hero{padding:64px 0 76px}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
+h1{font-size:clamp(38px,9vw,60px)}
+h1 em{color:var(--accent)}
+.lead{color:var(--muted);font-size:18.5px;margin:22px 0 32px;max-width:520px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.small-note{color:var(--muted);font-size:14px;margin-top:18px}
+.hero-photo{border-radius:20px;overflow:hidden}
+.hero-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:transform 1.2s ease}
+.hero-photo:hover img{transform:scale(1.03)}
+.caption{color:var(--muted);font-size:13.5px;margin-top:12px}
+h2{font-size:clamp(29px,6vw,40px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:580px;margin-bottom:44px}
+.divider{border:0;border-top:1px solid var(--line)}
+.course{display:grid;gap:8px;padding:30px 0;border-top:1px solid var(--line)}
+.course:last-child{border-bottom:1px solid var(--line)}
+.course h3{font-size:24px}
+.course p{color:var(--muted);max-width:560px}
+.course .meta{font-size:14px;color:var(--muted)}
+.course .price{font-family:Georgia,serif;font-size:22px}
+.course .price span{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
+.course a{color:var(--accent);font-weight:600;text-decoration:none}
+.course a:hover{text-decoration:underline}
+.two{display:grid;gap:44px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;transition:transform .25s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p,details ul{color:var(--muted);margin-top:12px;font-size:16px}
+details ul{padding-left:20px}
+details li{margin:5px 0}
+.plans{display:grid;gap:18px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px;transition:border-color .2s ease,transform .2s ease}
+.plan:hover{border-color:#c9b797;transform:translateY(-2px)}
+.plan h3{font-size:21px}
+.plan .for{color:var(--muted);font-size:15px;margin:6px 0 22px}
+.plan .amount{font-family:Georgia,serif;font-size:38px;line-height:1}
+.plan .amount span{font-family:system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
+.plan ul{list-style:none;margin:24px 0 28px;color:var(--muted);font-size:15.5px}
+.plan li{padding:7px 0;border-top:1px dashed var(--line)}
+.plan li:first-child{border-top:0}
+.plan .tag{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+blockquote{max-width:760px}
+blockquote p{font-family:Georgia,serif;font-size:clamp(22px,5vw,30px);line-height:1.45}
+blockquote footer{color:var(--muted);margin-top:22px;font-size:15px}
+.order{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:36px 26px}
+.ways{display:grid;gap:18px;margin:34px 0 8px}
+.way{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg)}
+.way h3{font-size:20px;margin-bottom:8px}
+.way p{color:var(--muted);font-size:15.5px}
+.way .step{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+form{margin-top:36px}
+label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
+input,select,textarea{width:100%;min-height:52px;padding:13px 15px;border:1px solid #d8c9b4;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+textarea{min-height:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(15,118,110,.25);border-color:var(--accent)}
+form .btn{width:100%;margin-top:26px}
+.sheet-demo{display:none;margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sheet-demo.show{display:block}
+.sheet-demo .bar{background:#eef6f1;color:#14532d;font-size:13.5px;font-weight:600;padding:11px 16px;border-bottom:1px solid var(--line)}
+.sheet-demo table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.sheet-demo th,.sheet-demo td{text-align:left;padding:11px 16px;border-bottom:1px solid #f0e8da;vertical-align:top;word-break:break-word}
+.sheet-demo th{color:var(--muted);font-weight:600;width:34%}
+.sheet-demo tr:last-child td,.sheet-demo tr:last-child th{border-bottom:0}
+footer.site{border-top:1px solid var(--line);padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:50}
+.sticky a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(43,33,24,.22)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(min-width:760px){
+  section{padding:104px 0}
+  .hero{padding:88px 0 104px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:64px}
+  .course{grid-template-columns:1fr auto;align-items:center;column-gap:48px}
+  .course .side{text-align:right;display:grid;gap:10px;justify-items:end}
+  .two{grid-template-columns:1fr 1fr;gap:64px}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .ways{grid-template-columns:1fr 1fr}
+  .order{padding:52px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .sticky{display:none}
+  footer.site{padding-bottom:44px}
+}
+@media(min-width:900px){.nav nav{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<div class="demo">Demo sample — BrightPath Academy is fictional. Names, prices and reviews are examples to replace with your own.</div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#">Bright<em>Path</em> Academy</a>
+  <nav><a href="#courses">Courses</a><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  <a class="btn small" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Free trial class</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div class="reveal">
+    <p class="eyebrow">Live online coaching · SSC · HSC · IELTS</p>
+    <h1>Small classes.<br>Real teachers.<br><em>Better results.</em></h1>
+    <p class="lead">We teach in batches of at most 25 students, check your homework every week, and tell you honestly where you stand before the exam — not after it.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Book a free trial on WhatsApp</a>
+      <a class="btn plain" href="#courses">See courses</a>
+    </div>
+    <p class="small-note">No payment for the trial. Join from a phone or laptop, in the evening.</p>
+  </div>
+  <figure class="reveal">
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=80" alt="Students studying together with laptops"></div>
+    <figcaption class="caption">4,800+ students taught · recordings available for 7 days after every class</figcaption>
+  </figure>
+</div></div>
+
+<section id="courses" style="padding-top:0"><div class="wrap reveal">
+  <h2>Courses</h2>
+  <p class="sub">Three courses, done properly. Every one includes live classes, recordings, lecture sheets and weekly tests.</p>
+
+  <article class="course">
+    <div><h3>HSC Board Exam Course</h3>
+      <p>Full syllabus for Science, Humanities and Business Studies, with chapter-wise classes and board-standard model tests.</p>
+      <p class="meta">16 weeks · 4 evenings a week · all groups</p></div>
+    <div class="side"><p class="price">৳1,500 <span>/ month</span></p><a href="#enroll" data-course="HSC Board Exam Course">Enroll →</a></div>
+  </article>
+
+  <article class="course">
+    <div><h3>SSC Foundation Course</h3>
+      <p>Strong basics in Math, English, Science and ICT for Class 9–10, so the final months are revision — not panic.</p>
+      <p class="meta">24 weeks · 5 evenings a week</p></div>
+    <div class="side"><p class="price">৳1,200 <span>/ month</span></p><a href="#enroll" data-course="SSC Foundation Course">Enroll →</a></div>
+  </article>
+
+  <article class="course">
+    <div><h3>IELTS Intensive</h3>
+      <p>All four modules, with personal feedback on every writing task and weekly speaking mock tests.</p>
+      <p class="meta">8 weeks · 3 evenings a week · Band 7+ target</p></div>
+    <div class="side"><p class="price">৳6,500 <span>/ full course</span></p><a href="#enroll" data-course="IELTS Intensive">Enroll →</a></div>
+  </article>
+</div></section>
+
+<hr class="divider wrap" style="width:min(1040px,100% - 44px)">
+
+<section id="curriculum"><div class="wrap two reveal">
+  <div>
+    <h2>What you will learn</h2>
+    <p class="sub" style="margin-bottom:0">The HSC roadmap, week by week. No vague promises — tap a phase to see what is inside. The same structure, adjusted, runs in our other courses.</p>
+  </div>
+  <div>
+    <details open><summary>Weeks 1–2 · Foundation</summary>
+      <ul><li>Diagnostic test in every subject</li><li>A personal map of your weak topics</li><li>How board examiners actually mark answers</li></ul></details>
+    <details><summary>Weeks 3–12 · Chapter mastery</summary>
+      <ul><li>Chapter-by-chapter live classes</li><li>Lecture sheets and past board questions</li><li>Weekly model test, checked with comments</li></ul></details>
+    <details><summary>Weeks 13–16 · Revision &amp; model tests</summary>
+      <ul><li>Three rounds of full-syllabus revision</li><li>Six timed, board-standard model tests</li><li>A personal plan for the final month</li></ul></details>
+  </div>
+</div></section>
+
+<section id="pricing" style="padding-top:0"><div class="wrap reveal">
+  <h2>Pricing</h2>
+  <p class="sub">Monthly, with no hidden charges. Pay by bKash, Nagad or bank transfer. Leave anytime.</p>
+  <div class="plans">
+    <div class="plan"><h3>Starter</h3><p class="for">Live classes and recordings.</p>
+      <p class="amount">৳990 <span>/ month</span></p>
+      <ul><li>Live classes, all subjects</li><li>Recordings for 7 days</li><li>Lecture sheets &amp; notes</li></ul>
+      <a class="btn plain" href="#enroll" data-plan="Starter">Choose Starter</a></div>
+    <div class="plan"><p class="tag">Most students choose this</p><h3>Pro</h3><p class="for">The complete exam package.</p>
+      <p class="amount">৳1,500 <span>/ month</span></p>
+      <ul><li>Everything in Starter</li><li>Weekly checked model tests</li><li>Homework feedback</li><li>Guardian progress reports</li></ul>
+      <a class="btn dark" href="#enroll" data-plan="Pro">Choose Pro</a></div>
+    <div class="plan"><h3>1-to-1 Mentoring</h3><p class="for">Private sessions around your weak spots.</p>
+      <p class="amount">৳4,000 <span>/ month</span></p>
+      <ul><li>Everything in Pro</li><li>8 private sessions a month</li><li>Custom revision plan</li></ul>
+      <a class="btn plain" href="#enroll" data-plan="1-to-1 Mentoring">Choose Mentoring</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap reveal">
+  <blockquote>
+    <p>“I joined three months before my HSC with weak English and ICT. The weekly tests showed me exactly what to fix. I finished with GPA 5.00.”</p>
+    <footer>Sadia Afrin — HSC, Humanities · one of 4,800+ students</footer>
+  </blockquote>
+</div></section>
+
+<section id="enroll" style="padding-top:0"><div class="wrap reveal">
+  <div class="order">
+    <h2>Enroll in two simple ways</h2>
+    <p class="sub" style="margin-bottom:0">Whichever is easier for you. Both reach the same person — us.</p>
+    <div class="ways">
+      <div class="way"><p class="step">Fastest</p><h3>1 · WhatsApp</h3>
+        <p>Message us and book your free trial class in one chat. We reply within a few hours, 9 am – 10 pm.</p>
+        <p style="margin-top:18px"><a class="btn" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
+      <div class="way"><p class="step">No database needed</p><h3>2 · Enrollment form → Google Sheet</h3>
+        <p>Prefer a form? Each submission is saved as a new row in the academy's own Google Sheet, and we get a WhatsApp notification to follow up. Simple for you, easy for us to track — no server, no database to maintain.</p></div>
+    </div>
+
+    <form id="enrollForm">
+      <div class="form-grid">
+        <div><label for="fName">Your name</label><input id="fName" required placeholder="e.g. Ariful Islam"></div>
+        <div><label for="fPhone">WhatsApp number</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
+        <div><label for="fCourse">Course</label>
+          <select id="fCourse"><option>HSC Board Exam Course</option><option>SSC Foundation Course</option><option>IELTS Intensive</option><option>Not sure — please guide me</option></select></div>
+        <div><label for="fPlan">Plan</label>
+          <select id="fPlan"><option>Free trial first</option><option>Starter</option><option>Pro</option><option>1-to-1 Mentoring</option></select></div>
+      </div>
+      <label for="fMsg">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
+      <textarea id="fMsg" rows="3" placeholder="Your college, exam year, weak subjects…"></textarea>
+      <button class="btn dark" type="submit">Submit enrollment</button>
+      <p class="small-note" style="text-align:center">Demo form — submitting shows how your entry would appear in the Google Sheet, then offers to send it on WhatsApp too.</p>
+    </form>
+
+    <div class="sheet-demo" id="sheetDemo" aria-live="polite">
+      <div class="bar">✓ Saved to Google Sheet — “Enrollments” (demo preview)</div>
+      <table id="sheetTable"></table>
+      <div style="padding:18px;background:#fff"><a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" style="width:100%">Also send this on WhatsApp →</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap two reveal">
+  <div><h2>Questions</h2><p class="sub" style="margin-bottom:0">Anything else, just ask us on WhatsApp.</p></div>
+  <div>
+    <details><summary>How do live classes work?</summary><p>Evening classes on Zoom or Google Meet. The link arrives in your batch WhatsApp group, and the recording stays available for 7 days.</p></details>
+    <details><summary>Can I join from a phone?</summary><p>Yes — most of our students do. A laptop helps for writing practice, but it is not required.</p></details>
+    <details><summary>What if it is not right for me?</summary><p>Start with the free trial. On monthly plans, we refund in full within the first 7 days.</p></details>
+    <details><summary>Do guardians get updates?</summary><p>On Pro and Mentoring plans, yes — test marks, attendance and mentor notes every two weeks, on WhatsApp.</p></details>
+  </div>
+</div></section>
+
+<footer class="site"><div class="wrap">
+  <p>BrightPath Academy · Live online coaching for SSC, HSC &amp; IELTS · Dhaka</p>
+  <p style="margin-top:8px">Demo sample for illustration only — not a real academy, and no enrollment is being taken. Replace all names, prices and reviews with your own before publishing.</p>
+</div></footer>
+
+<div class="sticky"><a href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Book a free trial on WhatsApp</a></div>
+
+<script>
+const WA = '8801323579979';
+// Paste a Google Apps Script web-app URL here to save real submissions to a Google Sheet.
+// Leave empty for demo mode (preview only). No database required.
+const SHEET_ENDPOINT = '';
+
+// Gentle reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Pre-select course / plan from links
+document.querySelectorAll('[data-course]').forEach(a =>
+  a.addEventListener('click', () => { document.getElementById('fCourse').value = a.dataset.course; }));
+document.querySelectorAll('[data-plan]').forEach(a =>
+  a.addEventListener('click', () => { document.getElementById('fPlan').value = a.dataset.plan; }));
+
+function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('enrollForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const data = {
+    'Timestamp': new Date().toLocaleString('en-GB'),
+    'Name': document.getElementById('fName').value.trim(),
+    'WhatsApp': document.getElementById('fPhone').value.trim(),
+    'Course': document.getElementById('fCourse').value,
+    'Plan': document.getElementById('fPlan').value,
+    'Note': document.getElementById('fMsg').value.trim() || '—'
+  };
+  if (SHEET_ENDPOINT) {
+    try { await fetch(SHEET_ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); } catch(err) {}
+  }
+  document.getElementById('sheetTable').innerHTML =
+    Object.entries(data).map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  const msg = `Hello, I just submitted the enrollment form.\nName: ${data.Name}\nCourse: ${data.Course}\nPlan: ${data.Plan}`;
+  document.getElementById('waConfirm').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const demo = document.getElementById('sheetDemo');
+  demo.classList.add('show');
+  demo.scrollIntoView({ behavior:'smooth', block:'nearest' });
+});
+</script>
+</body>
+</html>

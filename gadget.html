@@ -1,258 +1,197 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>টেকবাজার — গ্যাজেট শপ | ক্যাশ অন ডেলিভারি</title>
-<meta name="description" content="ইয়ারবাড, স্মার্টওয়াচ, পাওয়ার ব্যাংকসহ জনপ্রিয় গ্যাজেট। সারা দেশে ক্যাশ অন ডেলিভারি ও ওয়ারেন্টি।">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#0f172a;--accent:#2563eb;--accent2:#06b6d4;--bg:#f8fafc;--muted:#64748b;--line:#e2e8f0;--green:#15803d;--red:#dc2626}
-body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:86px}
-a{color:inherit;text-decoration:none}
-.demo{background:#020617;color:#7dd3fc;text-align:center;padding:9px 14px;font-size:14px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 18px}
-.logo{font-size:23px;font-weight:900}.logo span{color:var(--accent)}
-.nav .btn{padding:9px 18px;font-size:15px}
-.wrap{max-width:1120px;margin:auto;padding:0 18px}
-.hero{margin:22px 0 8px;border-radius:28px;background:radial-gradient(circle at 88% 12%,rgba(6,182,212,.5),transparent 45%),radial-gradient(circle at 8% 92%,rgba(37,99,235,.55),transparent 48%),linear-gradient(135deg,#0f172a,#172554 75%);color:#fff;padding:44px 26px;display:grid;gap:26px;overflow:hidden}
-.badge{display:inline-block;border:1px solid rgba(255,255,255,.45);padding:4px 13px;border-radius:999px;font-size:14px;font-weight:700}
-h1{font-size:clamp(32px,7vw,56px);line-height:1.2;margin:15px 0}
-h1 em{font-style:normal;color:#38bdf8}
-.hero p{color:#cbd5e1;font-size:17px;max-width:540px}
-.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:14px 27px;font-size:17px;transition:.2s;text-align:center}
-.btn-primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.4)}
-.btn-primary:hover{transform:translateY(-2px)}
-.hero .btn{margin-top:23px}
-.hero-art{display:flex;align-items:center;justify-content:center}
-.hero-art svg{width:min(78%,340px);filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
-.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0 4px}
-.trust div{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:center}
-.trust svg{width:32px;height:32px;stroke:var(--accent)}
-.trust b{display:block}.trust span{font-size:14px;color:var(--muted)}
-section{padding:42px 0 6px}
-h2{font-size:clamp(26px,5vw,38px);text-align:center;line-height:1.3}
-.sub{text-align:center;color:var(--muted);margin:8px auto 26px;max-width:580px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,23,42,.12)}
-.card.selected{border:2px solid var(--accent);box-shadow:0 14px 32px rgba(37,99,235,.2)}
-.thumb{aspect-ratio:4/3.4;display:flex;align-items:center;justify-content:center;position:relative}
-.thumb svg{width:56%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.22))}
-.off{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:3px 11px;border-radius:999px}
-.info{padding:15px;display:flex;flex-direction:column;gap:4px;flex:1}
-.cat{font-size:13px;color:var(--muted)}
-.info h3{font-size:17px;line-height:1.4}
-.spec{font-size:14px;color:var(--muted);flex:1}
-.price{font-size:21px;font-weight:900;color:var(--accent);margin:6px 0 11px}
-.price s{font-size:15px;color:#94a3b8;font-weight:600}
-.order-btn{width:100%;padding:12px;font-size:16px}
-.order{background:#fff;border-radius:26px;padding:26px 20px;border:1px solid var(--line);box-shadow:0 20px 44px rgba(15,23,42,.1)}
-.order h2{text-align:left}.order .sub{text-align:left;margin-left:0}
-label{display:block;font-weight:700;margin:16px 0 6px}
-input,textarea,select{width:100%;font:inherit;padding:13px 15px;border:2px solid var(--line);border-radius:13px;background:#fbfdff;outline:none;color:var(--ink)}
-input:focus,textarea:focus,select:focus{border-color:var(--accent2)}
-.err{color:var(--red);font-size:14px;display:none;margin-top:4px}
-.qty-row{display:flex;align-items:center;gap:14px;margin-top:6px}
-.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px}
-.qty button{width:42px;height:42px;border:0;background:none;font-size:21px;font-weight:900;color:var(--accent);cursor:pointer}
-.qty b{min-width:34px;text-align:center;font-size:18px}
-.summary{background:#eff6ff;border:1px dashed var(--accent);border-radius:14px;padding:15px 17px;margin:20px 0}
-.summary div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
-.summary .total{font-weight:900;font-size:19px;border-top:1px solid #bfdbfe;margin-top:7px;padding-top:9px}
-.submit{width:100%;font-size:19px;padding:16px}
-.note{text-align:center;color:var(--muted);font-size:14px;margin-top:11px}
-.success{display:none;background:#f0fdf4;border:2px solid #86efac;border-radius:18px;padding:24px;text-align:center;margin-top:20px}
-.success h3{color:var(--green);font-size:23px}
-.faq-item{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:11px;overflow:hidden}
-.faq-q{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:800;padding:17px 19px;cursor:pointer;display:flex;justify-content:space-between;gap:12px;color:var(--ink)}
-.faq-a{display:none;padding:0 19px 17px;color:#475569}
-.faq-item.open .faq-a{display:block}
-footer{margin-top:48px;background:var(--ink);color:#fff;padding:34px 18px 26px;text-align:center}
-footer p{color:#94a3b8;font-size:14px;margin-top:7px}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:11px 16px;display:flex;align-items:center;gap:13px}
-.sticky .p{flex:1}.sticky .p b{font-size:18px;display:block;line-height:1.25}.sticky .p span{font-size:13px;color:var(--muted)}
-.sticky .btn{padding:13px 24px;white-space:nowrap}
-@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;padding:60px 52px}.trust{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(4,1fr);gap:20px}.order{padding:36px}.sticky{display:none}body{padding-bottom:0}}
-</style>
-</head>
-<body>
-<div class="demo">এটি ডেমো স্যাম্পল — ক্লায়েন্টকে দেখানোর জন্য তৈরি, আসল অর্ডার নেওয়া হয় না</div>
-<header><div class="nav"><div class="logo">টেক<span>বাজার</span></div><a class="btn btn-primary" href="#order">অর্ডার করুন</a></div></header>
-
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <span class="badge">অফিসিয়াল ওয়ারেন্টিসহ</span>
-      <h1>সেরা গ্যাজেট, <em>সেরা দামে</em> — ঘরে বসেই</h1>
-      <p>ইয়ারবাড, স্মার্টওয়াচ, পাওয়ার ব্যাংকসহ সব জনপ্রিয় গ্যাজেট। সারা দেশে ক্যাশ অন ডেলিভারি, চেক করে তারপর টাকা দিন।</p>
-      <a class="btn btn-primary" href="#shop">গ্যাজেট দেখুন</a>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 240 240"><rect x="72" y="52" width="96" height="136" rx="26" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><rect x="86" y="78" width="68" height="68" rx="16" fill="#0ea5e9"/><text x="120" y="108" text-anchor="middle" font-size="24" font-weight="bold" fill="#fff">10:30</text><text x="120" y="132" text-anchor="middle" font-size="13" fill="#e0f2fe">হার্ট রেট ৭২</text><rect x="96" y="14" width="48" height="42" rx="10" fill="#334155"/><rect x="96" y="184" width="48" height="42" rx="10" fill="#334155"/><circle cx="120" cy="166" r="6" fill="#38bdf8"/></svg>
-    </div>
-  </div>
-
-  <div class="trust">
-    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>অফিসিয়াল ওয়ারেন্টি</b><span>সর্বোচ্চ ১ বছর পর্যন্ত</span></div>
-    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg><b>ক্যাশ অন ডেলিভারি</b><span>চেক করে টাকা দিন</span></div>
-    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>দ্রুত ডেলিভারি</b><span>ঢাকায় ২৪ ঘণ্টা</span></div>
-    <div><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><b>৭ দিনের রিপ্লেসমেন্ট</b><span>ত্রুটি থাকলে বদলি</span></div>
-  </div>
-
-  <section id="shop">
-    <h2>জনপ্রিয় গ্যাজেট</h2>
-    <p class="sub">পছন্দের গ্যাজেটে “অর্ডার করুন” চাপলেই নিচের ফর্মে সেটি সিলেক্ট হয়ে যাবে।</p>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section id="order">
-    <form class="order" id="orderForm" novalidate>
-      <h2>ক্যাশ অন ডেলিভারিতে অর্ডার করুন</h2>
-      <p class="sub">ফর্মটি পূরণ করুন, আমরা কল করে অর্ডার নিশ্চিত করব। অগ্রিম টাকা লাগবে না।</p>
-      <label for="product">পণ্য সিলেক্ট করুন</label>
-      <select id="product"></select>
-      <label>পরিমাণ</label>
-      <div class="qty-row">
-        <span class="qty"><button type="button" id="minus" aria-label="কমান">−</button><b id="qty">১</b><button type="button" id="plus" aria-label="বাড়ান">+</button></span>
-        <span style="color:var(--muted);font-size:15px">সর্বোচ্চ ৫ পিস</span>
-      </div>
-      <label for="name">আপনার নাম *</label>
-      <input id="name" type="text" placeholder="যেমন: তানভীর হাসান" autocomplete="name">
-      <p class="err" id="errName">অনুগ্রহ করে আপনার নাম লিখুন।</p>
-      <label for="phone">মোবাইল নম্বর *</label>
-      <input id="phone" type="tel" placeholder="01323579979" autocomplete="tel" inputmode="numeric">
-      <p class="err" id="errPhone">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।</p>
-      <label for="address">সম্পূর্ণ ঠিকানা *</label>
-      <textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা"></textarea>
-      <p class="err" id="errAddress">ডেলিভারির জন্য সম্পূর্ণ ঠিকানা লিখুন।</p>
-      <label for="area">ডেলিভারি এলাকা</label>
-      <select id="area"><option value="60">ঢাকার ভিতরে — ৳৬০</option><option value="120">ঢাকার বাইরে — ৳১২০</option></select>
-      <div class="summary">
-        <div><span id="sumName"></span><span id="sumPrice"></span></div>
-        <div><span>ডেলিভারি চার্জ</span><span id="sumDelivery"></span></div>
-        <div class="total"><span>সর্বমোট (ক্যাশ অন ডেলিভারি)</span><span id="sumTotal"></span></div>
-      </div>
-      <button class="btn btn-primary submit" type="submit">অর্ডার নিশ্চিত করুন</button>
-      <p class="note">এটি ডেমো ফর্ম — সাবমিট করলে কোনো আসল অর্ডার যাবে না।</p>
-      <div class="success" id="successBox" role="status"><h3>ধন্যবাদ! অর্ডারটি গৃহীত হয়েছে</h3><p id="successText"></p></div>
-    </form>
-  </section>
-
-<style>
-.market{margin-top:8px}.market .mgrid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
-.market .mcard{background:#fff;border:1px solid var(--line,#e7e5e4);border-radius:18px;padding:19px;text-align:left}
-.market .mcard h3{margin:0 0 8px;font-size:19px}.market .mcard p,.market .mcard li{color:#52525b;font-size:15.5px}
-.market .mcard ul{margin:6px 0 0 19px}.market .stars{color:#f59e0b;letter-spacing:2px;font-size:18px}
-.market .demo-note{background:#fffbeb;border:1px dashed #f59e0b;border-radius:14px;padding:13px 16px;color:#92400e;font-size:14.5px;margin-top:16px;text-align:left}
-.market .wa-btn{display:inline-block;margin-top:14px;background:#16a34a;color:#fff;font-weight:800;border-radius:999px;padding:13px 24px;text-decoration:none}
-@media(min-width:760px){.market .mgrid{grid-template-columns:repeat(3,1fr)}.market .mgrid.two{grid-template-columns:repeat(2,1fr)}}
-</style>
-  <section class="market" id="reviews">
-    <h2>গ্রাহকদের মতামত</h2>
-    <p class="sub">আসল দোকানে এখানে প্রকৃত গ্রাহকের অনুমতি নিয়ে, যাচাই করা (verified) রিভিউ বসবে। নিচেরগুলো শুধু ডিজাইন বোঝানোর নমুনা — আসল রিভিউ নয়।</p>
-    <div class="mgrid"><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 5 স্টার">★★★★★</div><p>“ইয়ারবাডস সিল করা বক্সে পেয়েছি, ওয়ারেন্টি কার্ডও ছিল। চেক করে COD দিয়েছি।”</p><p><b>নমুনা গ্রাহক ১</b> · ঢাকা<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 4 স্টার">★★★★☆</div><p>“স্মার্টওয়াচের ব্যাটারি ভালো। ডেলিভারি চার্জ ও ওয়ারেন্টি আগেই পরিষ্কার ছিল।”</p><p><b>নমুনা গ্রাহক ২</b> · কুমিল্লা<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article><article class="mcard"><div class="stars" aria-label="৫-এর মধ্যে 5 স্টার">★★★★★</div><p>“WhatsApp-এ স্টক নিশ্চিত করে অর্ডার করেছি, পরে কলেও কনফার্ম করা হয়েছে।”</p><p><b>নমুনা গ্রাহক ৩</b> · বরিশাল<br><small>ডেমো রিভিউ (নমুনা লেখা)</small></p></article></div>
-    <div class="demo-note"><b>স্টক নোট (সৎ ডেমো):</b> মডেল/রং অনুযায়ী স্টক বদলায়; অর্ডারের আগে কল/WhatsApp-এ স্টক নিশ্চিত করা হবে। আসল দোকানে স্টক সত্যিই কম থাকলেই কেবল নির্দিষ্ট সংখ্যা দেখানো হবে — ভুয়া “মাত্র Xটি বাকি” বা রিসেট-হওয়া countdown ব্যবহার করা হবে না।</div>
-  </section>
-
-  <section class="market" id="delivery-return">
-    <h2>ডেলিভারি ও রিটার্ন তথ্য</h2>
-    <p class="sub">অর্ডারের আগেই মোট খরচ ও শর্ত পরিষ্কার থাকা উচিত — লুকানো চার্জ নয়।</p>
-    <div class="mgrid two">
-      <article class="mcard"><h3>ডেলিভারি ও COD</h3><ul><li>ঢাকার ভিতরে ৳৬০ — সাধারণত ২৪ ঘণ্টা; ঢাকার বাইরে ৳১২০ — ২–৩ কর্মদিবস (ডেমো হার; ওজন/কুরিয়ার অনুযায়ী ক্লায়েন্ট নিশ্চিত করবেন)।</li><li>ক্যাশ অন ডেলিভারি (COD): ডেলিভারির সময় পণ্য চেক করে তারপর টাকা দিন; অগ্রিম টাকা লাগবে না (এই ডেমোর নীতি)।</li><li>ভুল/ভাঙা পণ্য পেলে রাইডারের সামনেই জানান; সম্ভব হলে আনবক্সিং ভিডিও রাখুন।</li><li>অর্ডারের পর কল করে স্টক ও ঠিকানা নিশ্চিত করা হবে (ডেমোতে কল যাবে না)।</li></ul></article>
-      <article class="mcard"><h3>রিটার্ন / এক্সচেঞ্জ নীতি</h3><ul><li>ম্যানুফ্যাকচারিং ত্রুটিতে ৭ দিনের রিপ্লেসমেন্ট (ডেমো নীতি) — বক্স, ইনভয়েস ও সব অ্যাকসেসরিজ রাখতে হবে।</li><li>ওয়ারেন্টির ধরন ও মেয়াদ (অফিসিয়াল/সার্ভিস) প্রতিটি পণ্যে আলাদা করে লিখতে হবে; অস্পষ্ট ‘ওয়ারেন্টি আছে’ যথেষ্ট নয়।</li><li>ত্রুটির ছবি/ছোট ভিডিও পাঠালে যাচাই দ্রুত হয়; রিটার্ন কুরিয়ার খরচ কে দেবে তা আগেই স্পষ্ট থাকবে।</li><li>ব্যবহারজনিত ক্ষতি/পানি ঢোকা সাধারণত ওয়ারেন্টির বাইরে — শর্ত আসল দোকানে লিখে দিতে হবে।</li></ul></article>
-    </div>
-    <p style="text-align:center"><a class="wa-btn" href="https://wa.me/8801323579979?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%97%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%9F%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4%20%E0%A6%AA%E0%A6%A3%E0%A7%8D%E0%A6%AF%E0%A7%87%E0%A6%B0%20%E0%A6%A8%E0%A6%BE%E0%A6%AE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%BE%E0%A6%9A%E0%A7%8D%E0%A6%9B%E0%A6%BF%3A" target="_blank" rel="noopener">WhatsApp-এ অর্ডার / জিজ্ঞাসা করুন</a><br><small>ডেমো নম্বর: wa.me/8801323579979 — আসল দোকানের নম্বর বসালে প্রিফিলড মেসেজসহ কাজ করবে।</small></p>
-  </section>
-
-  <section>
-    <h2>সাধারণ জিজ্ঞাসা</h2><p class="sub">অর্ডারের আগে জেনে নিন।</p>
-    <div class="faq-item"><button class="faq-q" type="button">পণ্য আসল কিনা কীভাবে নিশ্চিত হব?<span>+</span></button><div class="faq-a">সব পণ্য অফিসিয়াল ওয়ারেন্টি কার্ডসহ দেওয়া হয়। ডেলিভারির সময় চেক করে নিতে পারবেন, সমস্যা থাকলে টাকা দিতে হবে না।</div></div>
-    <div class="faq-item"><button class="faq-q" type="button">ওয়ারেন্টি কীভাবে পাব?<span>+</span></button><div class="faq-a">পণ্যের বক্সে ওয়ারেন্টি কার্ড থাকবে। যেকোনো সমস্যায় আমাদের হটলাইনে কল করলেই সার্ভিসের ব্যবস্থা করা হবে।</div></div>
-    <div class="faq-item"><button class="faq-q" type="button">ডেলিভারি পেতে কতদিন লাগবে?<span>+</span></button><div class="faq-a">ঢাকার ভিতরে ২৪ ঘণ্টা, ঢাকার বাইরে ২–৩ কর্মদিবস। ডেলিভারি চার্জ ঢাকায় ৳৬০, বাইরে ৳১২০।</div></div>
-    <div class="faq-item"><button class="faq-q" type="button">পণ্যে ত্রুটি থাকলে কী হবে?<span>+</span></button><div class="faq-a">৭ দিনের মধ্যে যেকোনো ম্যানুফ্যাকচারিং ত্রুটিতে সম্পূর্ণ নতুন পণ্য দিয়ে রিপ্লেসমেন্ট দেওয়া হয়।</div></div>
-  </section>
-</main>
-
-<footer><b>টেকবাজার</b><p>হটলাইন: 01XXX-XXXXXX (সকাল ১০টা – রাত ১০টা) · ঢাকা, বাংলাদেশ</p><p>এটি ডেমো স্যাম্পল ওয়েবসাইট।</p></footer>
-
-<div class="sticky"><div class="p"><b id="stickyPrice"></b><span id="stickyName"></span></div><a class="btn btn-primary" href="#order">অর্ডার করুন</a></div>
-
-<script>
-const bn=n=>n.toLocaleString('bn-BD');
-const money=n=>'৳'+bn(n);
-const art={
- earbuds:c=>`<svg viewBox="0 0 200 200"><rect x="45" y="62" width="110" height="96" rx="30" fill="#fff" stroke="${c}" stroke-width="5"/><circle cx="82" cy="104" r="17" fill="${c}"/><circle cx="118" cy="104" r="17" fill="${c}"/><circle cx="100" cy="140" r="5" fill="${c}"/><path d="M45 92 Q100 74 155 92" fill="none" stroke="${c}" stroke-width="5"/></svg>`,
- watch:c=>`<svg viewBox="0 0 200 200"><rect x="78" y="8" width="44" height="46" rx="10" fill="#334155"/><rect x="78" y="146" width="44" height="46" rx="10" fill="#334155"/><rect x="52" y="42" width="96" height="116" rx="28" fill="#0f172a" stroke="${c}" stroke-width="4"/><text x="100" y="102" text-anchor="middle" font-size="27" font-weight="bold" fill="#fff">10:30</text><text x="100" y="128" text-anchor="middle" font-size="14" fill="#7dd3fc">SpO2 98%</text></svg>`,
- power:c=>`<svg viewBox="0 0 200 200"><rect x="38" y="52" width="124" height="96" rx="22" fill="${c}"/><rect x="52" y="70" width="62" height="14" rx="7" fill="rgba(255,255,255,.85)"/><path d="M104 92 L88 118 L101 118 L94 140 L118 110 L104 110Z" fill="#fde047"/><text x="100" y="170" text-anchor="middle" font-size="17" font-weight="bold" fill="#334155">20000mAh</text></svg>`,
- speaker:c=>`<svg viewBox="0 0 200 200"><rect x="48" y="34" width="104" height="132" rx="26" fill="${c}"/><circle cx="100" cy="84" r="24" fill="rgba(0,0,0,.28)"/><circle cx="100" cy="84" r="11" fill="rgba(255,255,255,.75)"/><circle cx="100" cy="136" r="15" fill="rgba(0,0,0,.28)"/></svg>`,
- neckband:c=>`<svg viewBox="0 0 200 200"><path d="M42 46 Q100 176 158 46" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/><circle cx="42" cy="46" r="17" fill="${c}"/><circle cx="158" cy="46" r="17" fill="${c}"/><circle cx="42" cy="46" r="7" fill="#fff"/><circle cx="158" cy="46" r="7" fill="#fff"/></svg>`,
- lamp:c=>`<svg viewBox="0 0 200 200"><path d="M100 26 L136 88 L64 88Z" fill="${c}"/><rect x="95" y="88" width="10" height="58" fill="#334155"/><rect x="62" y="146" width="76" height="13" rx="6" fill="#334155"/><circle cx="100" cy="76" r="13" fill="#fde047"/></svg>`,
- mouse:c=>`<svg viewBox="0 0 200 200"><rect x="58" y="28" width="84" height="144" rx="42" fill="${c}"/><line x1="100" y1="30" x2="100" y2="88" stroke="rgba(255,255,255,.7)" stroke-width="4"/><rect x="92" y="52" width="16" height="30" rx="8" fill="#fff"/></svg>`,
- fan:c=>`<svg viewBox="0 0 200 200"><circle cx="100" cy="88" r="58" fill="none" stroke="${c}" stroke-width="6"/><path d="M100 88 Q128 48 100 38 Q78 58 100 88 Q142 96 148 70 Q124 56 100 88 Q84 128 58 118 Q68 92 100 88Z" fill="${c}" opacity=".75"/><circle cx="100" cy="88" r="11" fill="#334155"/><rect x="92" y="146" width="16" height="24" fill="#334155"/><rect x="64" y="170" width="72" height="11" rx="5" fill="#334155"/></svg>`
-};
-const products=[
- {name:'ওয়্যারলেস ইয়ারবাডস Pro',cat:'অডিও',spec:'ENC কল, ৩৬ ঘণ্টা ব্যাটারি, IPX5',price:1450,old:2200,bg:'linear-gradient(150deg,#dbeafe,#93c5fd)',svg:art.earbuds('#2563eb')},
- {name:'স্মার্টওয়াচ Ultra',cat:'ওয়্যারেবল',spec:'AMOLED ডিসপ্লে, কলিং, SpO2',price:2850,old:4200,bg:'linear-gradient(150deg,#e0e7ff,#a5b4fc)',svg:art.watch('#4f46e5')},
- {name:'পাওয়ার ব্যাংক 20000mAh',cat:'চার্জিং',spec:'22.5W ফাস্ট চার্জ, টাইপ-সি',price:1650,old:2400,bg:'linear-gradient(150deg,#dcfce7,#86efac)',svg:art.power('#16a34a')},
- {name:'ব্লুটুথ স্পিকার Boom',cat:'অডিও',spec:'10W সাউন্ড, ১২ ঘণ্টা প্লেব্যাক',price:1950,old:2900,bg:'linear-gradient(150deg,#fce7f3,#f9a8d4)',svg:art.speaker('#db2777')},
- {name:'নেকব্যান্ড ইয়ারফোন',cat:'অডিও',spec:'৬০ ঘণ্টা ব্যাটারি, ফাস্ট চার্জ',price:890,old:1350,bg:'linear-gradient(150deg,#ffedd5,#fdba74)',svg:art.neckband('#ea580c')},
- {name:'রিচার্জেবল টেবিল ল্যাম্প',cat:'হোম গ্যাজেট',spec:'৩ মোড আলো, চোখের জন্য নিরাপদ',price:750,old:1100,bg:'linear-gradient(150deg,#fef9c3,#fde047)',svg:art.lamp('#ca8a04')},
- {name:'ওয়্যারলেস মাউস',cat:'কম্পিউটার',spec:'সাইলেন্ট ক্লিক, ১৬০০ DPI',price:650,old:950,bg:'linear-gradient(150deg,#ede9fe,#c4b5fd)',svg:art.mouse('#7c3aed')},
- {name:'মিনি USB ফ্যান',cat:'হোম গ্যাজেট',spec:'রিচার্জেবল, ৩ স্পিড, পোর্টেবল',price:550,old:850,bg:'linear-gradient(150deg,#cffafe,#67e8f9)',svg:art.fan('#0891b2')}
-];
-const grid=document.getElementById('grid'),select=document.getElementById('product'),area=document.getElementById('area');
-let qty=1;
-products.forEach((p,i)=>{
-  const off=Math.round((1-p.price/p.old)*100);
-  const card=document.createElement('article');card.className='card';card.dataset.i=i;
-  card.innerHTML=`<div class="thumb" style="background:${p.bg}"><span class="off">${bn(off)}% ছাড়</span>${p.svg}</div>
-  <div class="info"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p>
-  <div class="price">${money(p.price)} <s>${money(p.old)}</s></div>
-  <button class="btn btn-primary order-btn" type="button">অর্ডার করুন</button></div>`;
-  card.querySelector('.order-btn').addEventListener('click',()=>{
-    select.value=i;update();
-    document.getElementById('order').scrollIntoView({behavior:'smooth'});
-  });
-  grid.appendChild(card);
-  const opt=document.createElement('option');opt.value=i;opt.textContent=p.name+' — '+money(p.price);select.appendChild(opt);
-});
-function update(){
-  const p=products[select.value],delivery=parseInt(area.value,10),sub=p.price*qty;
-  document.getElementById('qty').textContent=bn(qty);
-  document.getElementById('sumName').textContent=p.name+' × '+bn(qty);
-  document.getElementById('sumPrice').textContent=money(sub);
-  document.getElementById('sumDelivery').textContent=money(delivery);
-  document.getElementById('sumTotal').textContent=money(sub+delivery);
-  document.getElementById('stickyPrice').textContent=money(p.price);
-  document.getElementById('stickyName').textContent=p.name+' · COD';
-  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',+c.dataset.i===+select.value));
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>টেকবাজার — গ্যাজেট শপ, ক্যাশ অন ডেলিভারি</title>
+<meta name="description" content="টেকবাজার — ডেমো স্যাম্পল ওয়েবসাইট। কার্ট, চেকআউট ও WhatsApp অর্ডারসহ।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--a:#1d4ed8;--soft:#e6ecf9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1c1917;background:#faf9f7;line-height:1.65}
+a{color:inherit}img,video{max-width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:#1c1917;color:#e7e5e4;font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;background:rgba(250,249,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e7e2da;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.02em;text-decoration:none}.logo span{color:var(--a)}
+.navlinks{display:flex;gap:26px;font-size:15px}.navlinks a{text-decoration:none;color:#57534e}.navlinks a:hover{color:#1c1917}
+.cartbtn{border:1px solid #d6d0c6;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}.cartbtn:hover{border-color:var(--a);color:var(--a)}
+.hero{padding:72px 0 56px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.18;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+.lead{font-size:18px;color:#57534e;margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--a);color:#fff;border:0;border-radius:10px;padding:13px 26px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}.btn:active{transform:none}
+.btn.ghost{background:transparent;color:#1c1917;border:1px solid #d6d0c6;margin-left:10px}.btn.ghost:hover{border-color:#1c1917;box-shadow:none}
+.btn.wa{background:#1faa55}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.hero-art{background:var(--soft);border-radius:20px;aspect-ratio:4/3.4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center}
+.hero-art svg{width:110px;height:110px;color:var(--a)}
+.hero-art p{margin:0;color:#57534e;font-size:15px}.hero-art b{font-size:20px}
+.facts{border-top:1px solid #e7e2da;border-bottom:1px solid #e7e2da;padding:18px 0}
+.facts ul{display:flex;flex-wrap:wrap;gap:8px 36px;list-style:none;margin:0;padding:0;color:#44403c;font-size:15px}
+.facts li::before{content:"— ";color:var(--a);font-weight:700}
+section{padding:64px 0 8px}h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:#57534e;margin:0 0 32px;max-width:40em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{border:1px solid #d6d0c6;background:#fff;border-radius:999px;padding:7px 18px;font:inherit;font-size:14px;cursor:pointer;transition:.18s}
+.filters button:hover{border-color:var(--a)}.filters button.on{background:#1c1917;color:#fff;border-color:#1c1917}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid #eae5dc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(28,25,23,.09)}
+.tile{background:var(--soft);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.tile svg{width:64px;height:64px;color:var(--a);transition:transform .25s}.card:hover .tile svg{transform:scale(1.07)}
+.cbody{padding:18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8d;font-weight:600}
+.cbody h3{margin:0;font-size:17px;line-height:1.4}.desc{margin:0;color:#6b655c;font-size:14px;flex:1}
+.price{font-size:19px;font-weight:700;margin-top:8px}.old{color:#b3aa9c;text-decoration:line-through;font-size:14px;font-weight:400;margin-left:6px}
+.sizes{display:flex;gap:6px;margin-top:8px}.sizes button{border:1px solid #d6d0c6;background:#fff;border-radius:8px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.sizes button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.add{margin-top:12px;width:100%;padding:11px;font-size:15px}
+.note{background:#fff;border:1px solid #eae5dc;border-left:4px solid var(--a);border-radius:12px;padding:22px 26px}
+.note h3{margin:0 0 6px;font-size:18px}.note p{margin:0;color:#57534e}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.step{padding:4px 2px}.step b{display:block;font-size:16px;margin-bottom:4px}.step p{margin:0;color:#57534e;font-size:15px}
+.step i{font-style:normal;color:var(--a);font-weight:700;font-size:14px;letter-spacing:.1em}
+.checkout{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start;padding-bottom:64px}
+form.card2,.summary{background:#fff;border:1px solid #eae5dc;border-radius:16px;padding:26px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;border:1px solid #d6d0c6;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
+.err{color:#b91c1c;font-size:13px;display:none;margin-top:4px}
+.summary h3{margin:0 0 16px;font-size:19px}.empty{color:#8a8175;font-size:15px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0ebe2;font-size:15px}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:26px;height:26px;border:1px solid #d6d0c6;background:#fff;border-radius:7px;cursor:pointer;font:inherit;line-height:1}
+.qty button:hover{border-color:var(--a);color:var(--a)}
+.tot{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#44403c}
+.tot.grand{font-size:19px;font-weight:700;color:#1c1917;border-top:1px solid #e7e2da;margin-top:8px;padding-top:14px}
+.summary .btn{width:100%;margin-top:14px;text-align:center}.summary .btn.ghost{margin-left:0}
+.small{font-size:13px;color:#8a8175;margin:12px 0 0}
+.ok{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin-top:18px}
+details{border-bottom:1px solid #e7e2da;padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:16px}
+details p{color:#57534e;margin:8px 0 0;max-width:46em}
+footer{margin-top:72px;border-top:1px solid #e7e2da;padding:36px 0 110px;color:#6b655c;font-size:14px}
+footer b{color:#1c1917;font-size:17px}
+.stickybar{display:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.checkout{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:14px}}
+@media(max-width:680px){
+ .navlinks{display:none}.hero{padding:40px 0 36px}.hero-grid{grid-template-columns:1fr;gap:30px}
+ .hero-art{aspect-ratio:auto;padding:36px 24px}section{padding:44px 0 4px}
+ .btn.ghost{margin-left:0;margin-top:10px}.hero .btn{display:block;text-align:center}
+ .grid{gap:14px}.cbody{padding:14px}.cbody h3{font-size:15px}.desc{font-size:13px}.price{font-size:17px}
+ form.card2,.summary{padding:20px}
+ .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e7e2da;padding:12px 16px;gap:14px;align-items:center;z-index:30}
+ .stickybar .amt{font-weight:700;font-size:17px;white-space:nowrap}.stickybar .btn{flex:1;text-align:center;padding:12px}
 }
-select.addEventListener('change',update);area.addEventListener('change',update);
-document.getElementById('plus').addEventListener('click',()=>{qty=Math.min(5,qty+1);update();});
-document.getElementById('minus').addEventListener('click',()=>{qty=Math.max(1,qty-1);update();});
-update();
-document.getElementById('orderForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const phone=document.getElementById('phone').value.replace(/[\s-]/g,'');
-  const address=document.getElementById('address').value.trim();
-  let ok=true;
-  const show=(id,bad)=>{document.getElementById(id).style.display=bad?'block':'none';if(bad)ok=false;};
-  show('errName',name.length<3);
-  show('errPhone',!/^01[3-9]\d{8}$/.test(phone));
-  show('errAddress',address.length<10);
-  if(!ok)return;
-  const p=products[select.value],total=document.getElementById('sumTotal').textContent;
-  document.getElementById('successText').textContent=name+', আপনার '+p.name+' ('+bn(qty)+' পিস)-এর অর্ডার নেওয়া হয়েছে। সর্বমোট '+total+' (ক্যাশ অন ডেলিভারি)। শীঘ্রই '+phone+' নম্বরে কল করে নিশ্চিত করা হবে। (ডেমো)';
-  const box=document.getElementById('successBox');box.style.display='block';box.scrollIntoView({behavior:'smooth',block:'center'});
-});
-document.querySelectorAll('.faq-q').forEach(q=>q.addEventListener('click',()=>{
-  const item=q.parentElement,open=item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q span').textContent='+';});
-  if(!open){item.classList.add('open');q.querySelector('span').textContent='−';}
-}));
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:0 14px}h1{font-size:31px}}
+</style></head><body>
+<div class="demo">ডেমো স্যাম্পল — এটি আসল দোকান নয়, এখানে আসল অর্ডার নেওয়া হয় না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
+<header><div class="wrap nav"><a class="logo" href="#">টেকবাজার<span>.</span></a>
+<nav class="navlinks"><a href="#products">পণ্য</a><a href="#how">কীভাবে অর্ডার করবেন</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="cartbtn" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">কার্ট · <span id="cartCount">০</span></button></div></header>
+<main class="wrap">
+<div class="hero"><div class="hero-grid">
+<div><p class="eyebrow">অফিসিয়াল ওয়ারেন্টিসহ</p><h1>দরকারি গ্যাজেট, ন্যায্য দামে।</h1><p class="lead">ইয়ারবাড, স্মার্টওয়াচ, পাওয়ার ব্যাংক — সিল করা বক্সে, ওয়ারেন্টি কার্ডসহ। চেক করে তারপর টাকা দিন।</p>
+<a class="btn" href="#products">পণ্য দেখুন</a><a class="btn ghost" href="https://wa.me/8801323579979?text=টেকবাজার%20সম্পর্কে%20জানতে%20চাই" target="_blank" rel="noopener">WhatsApp-এ জিজ্ঞাসা</a></div>
+<div class="hero-art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="42" r="13"/><path d="M42 32l10-16M34 55v14"/><circle cx="70" cy="58" r="13"/><path d="M62 68L52 84M70 45V31"/></svg><b>সিল করা বক্স, ওয়ারেন্টি কার্ডসহ</b><p>ত্রুটি থাকলে ৭ দিনের রিপ্লেসমেন্ট</p></div>
+</div></div>
+<div class="facts"><ul><li>ক্যাশ অন ডেলিভারি</li><li>ঢাকায় ২৪ ঘণ্টায় ডেলিভারি</li><li>সর্বোচ্চ ১ বছর পর্যন্ত ওয়ারেন্টি</li></ul></div>
+
+<section id="products"><h2 class="reveal">জনপ্রিয় গ্যাজেট</h2><p class="sub reveal">পছন্দের গ্যাজেট কার্টে যোগ করে অর্ডার করুন। দাম ডেমো।</p>
+<div class="grid" id="grid"></div></section>
+
+<section id="how"><h2 class="reveal">অর্ডার কীভাবে পৌঁছায়</h2>
+<p class="sub reveal">কোনো ডাটাবেস বা সার্ভার ছাড়াই — ছোট ব্যবসার জন্য সহজ ব্যবস্থা।</p>
+<div class="note reveal"><h3>Orders go to WhatsApp + Google Sheet — no database needed</h3>
+<p>গ্রাহক অর্ডার করলে বিবরণ সরাসরি দোকানের <b>WhatsApp</b>-এ মেসেজ আকারে যায়, আর একই অর্ডার <b>Google Sheet</b>-এ এক সারি করে জমা হয় — হিসাব রাখা সহজ, খরচ প্রায় শূন্য। এই ডেমোতে WhatsApp বাটনটি সত্যিই কাজ করে; Sheet অংশটি আসল দোকান সেটআপের সময় যোগ করা হয়।</p></div>
+<div class="steps">
+<div class="step reveal"><i>ধাপ ১</i><b>গ্রাহক অর্ডার করেন</b><p>কার্টে পণ্য যোগ করে নাম, মোবাইল ও ঠিকানা দেন। ডেলিভারি চার্জসহ মোট আগেই দেখা যায়।</p></div>
+<div class="step reveal"><i>ধাপ ২</i><b>WhatsApp-এ মেসেজ যায়</b><p>পুরো অর্ডার তৈরি মেসেজ আকারে দোকানের WhatsApp-এ পৌঁছায়। সেখানেই কথা বলে নিশ্চিত করা যায়।</p></div>
+<div class="step reveal"><i>ধাপ ৩</i><b>Sheet-এ রেকর্ড থাকে</b><p>প্রতিটি অর্ডার Google Sheet-এ জমা হয় — তারিখ, পণ্য, মোট টাকা, স্ট্যাটাস। মোবাইল থেকেই দেখা যায়।</p></div>
+</div></section>
+
+<section id="checkout"><h2 class="reveal">চেকআউট</h2><p class="sub reveal">তথ্য দিয়ে অর্ডার নিশ্চিত করুন। অগ্রিম টাকা লাগবে না — পণ্য হাতে পেয়ে টাকা দিন।</p>
+<div class="checkout">
+<form class="card2" onsubmit="return false">
+<label for="name">আপনার নাম *</label><input id="name" autocomplete="name" placeholder="যেমন: মোঃ রাহিম উদ্দিন"><span class="err" id="err-name">নাম লিখুন (কমপক্ষে ৩ অক্ষর)।</span>
+<label for="phone">মোবাইল নম্বর *</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="err" id="err-phone">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।</span>
+<label for="address">সম্পূর্ণ ঠিকানা *</label><textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea><span class="err" id="err-address">ডেলিভারির জন্য সম্পূর্ণ ঠিকানা লিখুন।</span>
+<label for="area">ডেলিভারি এলাকা</label><select id="area" onchange="update()"><option value="60">ঢাকার ভিতরে — ৳৬০</option><option value="120">ঢাকার বাইরে — ৳১২০</option></select>
+<label for="note">নোট (ঐচ্ছিক)</label><input id="note" placeholder="বিশেষ কোনো নির্দেশনা থাকলে লিখুন">
+<div class="ok" id="ok"></div>
+</form>
+<aside class="summary"><h3>অর্ডার সামারি</h3><div id="lines"></div>
+<div class="tot"><span>পণ্যের দাম</span><span id="sub">৳০</span></div>
+<div class="tot"><span>ডেলিভারি চার্জ</span><span id="del">৳০</span></div>
+<div class="tot grand"><span>সর্বমোট (COD)</span><span id="grand">৳০</span></div>
+<button class="btn wa" id="waBtn" onclick="sendWA()">WhatsApp-এ অর্ডার পাঠান</button>
+<button class="btn ghost" id="placeBtn" onclick="place()">অর্ডার নিশ্চিত করুন (ডেমো)</button>
+<p class="small">WhatsApp বাটনে চাপলে অর্ডারের বিবরণসহ মেসেজ তৈরি হয়ে WhatsApp খুলবে — শুধু Send চাপলেই হবে। ডেমো নম্বর: wa.me/8801323579979</p>
+</aside></div></section>
+
+<section id="faq" style="padding-bottom:8px"><h2 class="reveal">সাধারণ জিজ্ঞাসা</h2><div style="margin-top:20px"><details><summary>ওয়ারেন্টি কীভাবে পাবো?</summary><p>প্রতিটি পণ্যের সঙ্গে ওয়ারেন্টি কার্ড থাকে; মেয়াদ পণ্যভেদে আলাদা (ডেমো)।</p></details><details><summary>ত্রুটিপূর্ণ পণ্য পেলে?</summary><p>৭ দিনের মধ্যে রিপ্লেসমেন্ট — বক্স ও ইনভয়েস রাখতে হবে (ডেমো নীতি)।</p></details><details><summary>ডেলিভারি চার্জ কত?</summary><p>ঢাকার ভিতরে ৳৬০, বাইরে ৳১২০ (ডেমো হার)। COD-তে চেক করে টাকা দিন।</p></details></div></section>
+
+<section><h2 style="font-size:22px">অ্যাডমিন ডেমো</h2>
+<p class="sub" style="margin-bottom:14px">এই ব্রাউজারে দেওয়া ডেমো অর্ডারগুলো এখানে দেখা যায় (localStorage)। আসল দোকানে এই তালিকাটাই Google Sheet-এ থাকবে।</p>
+<div class="note" id="admin" style="border-left-color:#d6d0c6"></div></section>
+</main>
+<footer><div class="wrap"><b>টেকবাজার</b> (ডেমো ব্র্যান্ড)<br>
+মিরপুর, ঢাকা (নমুনা ঠিকানা) · WhatsApp: wa.me/8801323579979<br>
+এটি একটি ডেমো স্যাম্পল — আসল অর্ডার, দাম বা সার্ভিসের প্রতিশ্রুতি নয়। রিভিউ/সংখ্যা থাকলে তা নমুনা; আসল দোকানে যাচাই করা তথ্য বসবে।</div></footer>
+<div class="stickybar"><span class="amt" id="barAmt">৳০</span><a class="btn" href="#checkout">অর্ডার করুন</a></div>
+<script>const PRODUCTS=[{"id": 1, "name": "ওয়্যারলেস ইয়ারবাডস Pro", "desc": "ENC কল, ৩৬ ঘণ্টা ব্যাটারি, IPX5।", "price": 1450, "old": 2200, "cat": "অডিও", "catBn": "অডিও"}, {"id": 2, "name": "স্মার্টওয়াচ Ultra", "desc": "AMOLED ডিসপ্লে, কলিং, SpO2।", "price": 2850, "old": 4200, "cat": "ওয়্যারেবল", "catBn": "ওয়্যারেবল"}, {"id": 3, "name": "পাওয়ার ব্যাংক 20000mAh", "desc": "22.5W ফাস্ট চার্জ, টাইপ-সি।", "price": 1650, "old": 2400, "cat": "চার্জিং", "catBn": "চার্জিং"}, {"id": 4, "name": "ব্লুটুথ স্পিকার Boom", "desc": "10W সাউন্ড, ১২ ঘণ্টা প্লেব্যাক।", "price": 1950, "old": 2900, "cat": "অডিও", "catBn": "অডিও"}, {"id": 5, "name": "নেকব্যান্ড ইয়ারফোন", "desc": "৬০ ঘণ্টা ব্যাটারি, ফাস্ট চার্জ।", "price": 890, "old": 1350, "cat": "অডিও", "catBn": "অডিও"}, {"id": 6, "name": "রিচার্জেবল টেবিল ল্যাম্প", "desc": "৩ মোড আলো, চোখের জন্য নিরাপদ।", "price": 750, "old": 1100, "cat": "হোম গ্যাজেট", "catBn": "হোম গ্যাজেট"}, {"id": 7, "name": "ওয়্যারলেস মাউস", "desc": "সাইলেন্ট ক্লিক, ১৬০০ DPI।", "price": 650, "old": 950, "cat": "কম্পিউটার", "catBn": "কম্পিউটার"}, {"id": 8, "name": "মিনি USB ফ্যান", "desc": "রিচার্জেবল, ৩ স্পিড, পোর্টেবল।", "price": 550, "old": 850, "cat": "হোম গ্যাজেট", "catBn": "হোম গ্যাজেট"}];const SIZES=false;const ICON=`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="42" r="13"/><path d="M42 32l10-16M34 55v14"/><circle cx="70" cy="58" r="13"/><path d="M62 68L52 84M70 45V31"/></svg>`;
+const WA='8801323579979',BRAND='টেকবাজার',KEY='demo_orders_'+location.pathname.split('/').pop();
+const bn=n=>'৳'+n.toLocaleString('bn-BD');
+const cart=new Map();let filter='all';const sizeSel={};
+function render(){
+ const g=document.getElementById('grid');
+ g.innerHTML=PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>`
+ <article class="card reveal in"><div class="tile">${ICON}</div><div class="cbody">
+ <span class="cat">${p.catBn}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+ <div class="price">${bn(p.price)}<span class="old">${bn(p.old)}</span></div>
+ ${SIZES?`<div class="sizes">${['M','L','XL','XXL'].map(s=>`<button type="button" class="${(sizeSel[p.id]||'L')===s?'on':''}" onclick="setSize(${p.id},'${s}')">${s}</button>`).join('')}</div>`:''}
+ <button class="btn add" onclick="add(${p.id})">কার্টে যোগ করুন</button></div></article>`).join('');
+}
+function setSize(id,s){sizeSel[id]=s;render()}
+function setFilter(f,el){filter=f;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render()}
+function add(id){const p=PRODUCTS.find(x=>x.id===id);const label=SIZES?p.name+' (সাইজ '+(sizeSel[id]||'L')+')':p.name;
+ const k=label;const cur=cart.get(k)||{name:label,price:p.price,qty:0};cur.qty++;cart.set(k,cur);update();
+ document.getElementById('cartCount').textContent=[...cart.values()].reduce((a,c)=>a+c.qty,0);}
+function chg(k,d){const c=cart.get(k);if(!c)return;c.qty+=d;if(c.qty<1)cart.delete(k);
+ document.getElementById('cartCount').textContent=[...cart.values()].reduce((a,x)=>a+x.qty,0);update()}
+function totals(){const sub=[...cart.values()].reduce((a,c)=>a+c.price*c.qty,0);
+ const del=+document.getElementById('area').value;return{sub,del,grand:sub?sub+del:0}}
+function update(){const box=document.getElementById('lines');const t=totals();
+ box.innerHTML=cart.size?[...cart.entries()].map(([k,c])=>`<div class="line"><span>${c.name}<br><span class="qty"><button type="button" onclick="chg('${k.replace(/'/g,"\\'")}',-1)">−</button>${c.qty}<button type="button" onclick="chg('${k.replace(/'/g,"\\'")}',1)">+</button></span></span><b>${bn(c.price*c.qty)}</b></div>`).join('')
+ :'<p class="empty">কার্ট খালি। উপরে থেকে পণ্য যোগ করুন।</p>';
+ document.getElementById('sub').textContent=bn(t.sub);document.getElementById('del').textContent=bn(t.sub?t.del:0);
+ document.getElementById('grand').textContent=bn(t.grand);document.getElementById('barAmt').textContent=bn(t.grand);
+ document.getElementById('waBtn').disabled=!cart.size;document.getElementById('placeBtn').disabled=!cart.size;}
+function valid(){let ok=true;const phone=document.getElementById('phone').value.replace(/[\s-]/g,'');
+ const checks=[['name',document.getElementById('name').value.trim().length>=3],
+ ['phone',/^(\+?880)?01[3-9]\d{8}$/.test(phone)],
+ ['address',document.getElementById('address').value.trim().length>=10]];
+ checks.forEach(([id,good])=>{document.getElementById('err-'+id).style.display=good?'none':'block';if(!good)ok=false});
+ if(!cart.size){alert('আগে কার্টে পণ্য যোগ করুন।');ok=false}return ok}
+function orderText(id){const t=totals();const area=document.getElementById('area').selectedOptions[0].text;
+ return [`নতুন অর্ডার — ${BRAND}${id?' ('+id+')':''}`,'',...[...cart.values()].map(c=>`• ${c.name} × ${c.qty} = ${bn(c.price*c.qty)}`),
+ '',`ডেলিভারি (${area}): ${bn(t.del)}`,`সর্বমোট (COD): ${bn(t.grand)}`,'',
+ 'নাম: '+document.getElementById('name').value.trim(),'মোবাইল: '+document.getElementById('phone').value.trim(),
+ 'ঠিকানা: '+document.getElementById('address').value.trim(),
+ document.getElementById('note').value.trim()?'নোট: '+document.getElementById('note').value.trim():''].filter(Boolean).join('\n')}
+function sendWA(){if(!valid())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(orderText()),'_blank')}
+function place(){if(!valid())return;const id='ORD-'+Date.now().toString(36).toUpperCase().slice(-6);
+ const orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+ orders.push({id,at:new Date().toISOString(),text:orderText(id),total:totals().grand});
+ localStorage.setItem(KEY,JSON.stringify(orders));
+ const ok=document.getElementById('ok');ok.style.display='block';
+ ok.innerHTML='<b>ধন্যবাদ! ডেমো অর্ডার গৃহীত হয়েছে।</b><br>অর্ডার আইডি: '+id+' — আসল দোকানে এই অর্ডার WhatsApp ও Google Sheet-এ যাবে।';
+ ok.scrollIntoView({behavior:'smooth',block:'center'});cart.clear();
+ document.getElementById('cartCount').textContent=0;update();showAdmin()}
+function showAdmin(){const el=document.getElementById('admin');if(!el)return;
+ const orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+ el.innerHTML=orders.length?orders.map(o=>`<div class="line"><span>${o.id}<br><small>${new Date(o.at).toLocaleString('bn-BD')}</small></span><b>${bn(o.total)}</b></div>`).join(''):'<p class="empty">এখনো কোনো ডেমো অর্ডার নেই।</p>'}
+render();update();showAdmin();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body>
-</html>
+</body></html>

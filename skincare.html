@@ -1,142 +1,197 @@
-<!doctype html>
-<!-- Demo sample. Price grounding (22 Dec 2026 search): BD cleanser ৳610-1080, niacinamide serum ৳385-1299, sunscreen ৳855-1740, moisturizer ৳298-2345, COD nationwide — skinoly.com.bd/blog/best-authentic-skincare-shop-in-bangladesh-with-cash-on-delivery-online ; daraz.com.bd skincare listings. Replace all demo data before real use. -->
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>গ্লোত্বক — স্কিনকেয়ার শপ, ক্যাশ অন ডেলিভারি | ডেমো</title>
-<meta name="description" content="ত্বকের ধরন অনুযায়ী ক্লিনজার, সিরাম, সানস্ক্রিন ও ময়েশ্চারাইজার। সারা দেশে ক্যাশ অন ডেলিভারি।">
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Noto Sans Bengali',sans-serif;background:#fdf7f4;color:#33211c;line-height:1.55;padding-bottom:78px}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}.demo{background:#4a2436;color:#ffd9e8;text-align:center;padding:9px 14px;font-size:13px;font-weight:700}
-header{position:sticky;top:0;background:rgba(253,247,244,.96);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid #f3ddd4}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.logo{font-size:24px;font-weight:900;color:#9d2c5a}.logo span{color:#0f766e}
-.call{background:#9d2c5a;color:#fff;text-decoration:none;padding:9px 14px;border-radius:99px;font-weight:800;font-size:14px}
-.hero{background:radial-gradient(circle at 85% 15%,#fbcfe8,transparent 40%),linear-gradient(135deg,#831843,#be185d 55%,#0f766e);color:#fff;padding:44px 0 38px}
-.hero h1{font-size:clamp(31px,8vw,54px);line-height:1.18;margin:8px 0}.hero p{max-width:620px;opacity:.96}
-.pill{display:inline-block;background:#fff;color:#9d2c5a;padding:5px 12px;border-radius:99px;font-weight:800;font-size:13px}
-.btn{display:inline-block;background:#fff;color:#831843;border:0;padding:13px 20px;border-radius:12px;font-weight:900;text-decoration:none;cursor:pointer;font-size:16px}
-.btn2{background:#22c55e;color:#fff}
-.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.badge{background:#fff;border:1px solid #f3ddd4;border-radius:14px;padding:13px;font-weight:700;font-size:14px}.badge b{display:block;color:#9d2c5a;font-size:17px}
-h2{font-size:clamp(24px,5vw,34px);margin:34px 0 6px}.sub{color:#8a6a60;margin:0 0 16px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filters button{border:1.5px solid #e9c4d4;background:#fff;color:#831843;padding:9px 15px;border-radius:99px;font-weight:800;cursor:pointer;font:inherit}
-.filters button.on{background:#9d2c5a;color:#fff;border-color:#9d2c5a}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border:1px solid #f3ddd4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.thumb{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;gap:2px}.thumb small{font-weight:700;opacity:.9}
-.t1{background:linear-gradient(135deg,#0f766e,#5eead4)}.t2{background:linear-gradient(135deg,#be185d,#f9a8d4)}.t3{background:linear-gradient(135deg,#b45309,#fcd34d)}.t4{background:linear-gradient(135deg,#6d28d9,#c4b5fd)}
-.body{padding:13px;display:flex;flex-direction:column;gap:5px;flex:1}.body h3{margin:0;font-size:16px}.desc{font-size:13px;color:#8a6a60;flex:1}
-.skin{align-self:flex-start;background:#fdf2f8;color:#9d2c5a;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800}
-.price{font-size:20px;font-weight:900;color:#9d2c5a}.old{color:#a8a29e;text-decoration:line-through;font-size:14px;font-weight:600}.off{background:#dcfce7;color:#166534;padding:2px 7px;border-radius:99px;font-size:12px;font-weight:800}
-.add{background:#9d2c5a;color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800;cursor:pointer;width:100%}
-.panel{background:#fff;border:1px solid #f3ddd4;border-radius:20px;padding:18px;margin:16px 0}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #f0d9cf}.qty button{width:30px;height:30px;border-radius:8px;border:1px solid #e9c4d4;background:#fdf7f4;font-weight:900;cursor:pointer}
-label{font-weight:800;font-size:14px;display:block;margin:13px 0 5px}input,textarea,select{width:100%;padding:12px;border:1.5px solid #e9c4d4;border-radius:11px;font:inherit;background:#fff}
-.err{color:#b91c1c;font-size:13px;font-weight:700;min-height:18px}.total{font-size:21px;font-weight:900}
-.step{display:flex;gap:12px;background:#fff;border:1px solid #f3ddd4;border-radius:14px;padding:14px;margin:10px 0}.num{flex:0 0 34px;height:34px;border-radius:50%;background:#9d2c5a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
-.review{background:#fff;border-left:5px solid #ec4899;border-radius:12px;padding:15px;margin:10px 0}.tag{background:#fce7f3;color:#9d174d;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:800}
-details{background:#fff;border:1px solid #f3ddd4;border-radius:12px;padding:14px;margin:9px 0}summary{font-weight:900;cursor:pointer}
-footer{background:#4a2436;color:#f3d5e2;padding:28px 0;margin-top:36px;font-size:14px}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:9px}.sticky a{flex:1;text-align:center;text-decoration:none;padding:15px;border-radius:14px;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.sticky .o{background:#9d2c5a;color:#fff}.sticky .w{background:#16a34a;color:#fff}
-@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.badges{grid-template-columns:repeat(4,1fr)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sticky{left:auto;right:22px;width:430px}}
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গ্লোত্বক — স্কিনকেয়ার শপ, ক্যাশ অন ডেলিভারি</title>
+<meta name="description" content="গ্লোত্বক — ডেমো স্যাম্পল ওয়েবসাইট। কার্ট, চেকআউট ও WhatsApp অর্ডারসহ।">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--a:#8a4b6e;--soft:#f4e9ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1c1917;background:#faf9f7;line-height:1.65}
+a{color:inherit}img,video{max-width:100%}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.demo{background:#1c1917;color:#e7e5e4;font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;background:rgba(250,249,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e7e2da;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.02em;text-decoration:none}.logo span{color:var(--a)}
+.navlinks{display:flex;gap:26px;font-size:15px}.navlinks a{text-decoration:none;color:#57534e}.navlinks a:hover{color:#1c1917}
+.cartbtn{border:1px solid #d6d0c6;background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer;transition:.2s}.cartbtn:hover{border-color:var(--a);color:var(--a)}
+.hero{padding:72px 0 56px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:600;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.18;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+.lead{font-size:18px;color:#57534e;margin:0 0 28px;max-width:34em}
+.btn{display:inline-block;background:var(--a);color:#fff;border:0;border-radius:10px;padding:13px 26px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}.btn:active{transform:none}
+.btn.ghost{background:transparent;color:#1c1917;border:1px solid #d6d0c6;margin-left:10px}.btn.ghost:hover{border-color:#1c1917;box-shadow:none}
+.btn.wa{background:#1faa55}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.hero-art{background:var(--soft);border-radius:20px;aspect-ratio:4/3.4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center}
+.hero-art svg{width:110px;height:110px;color:var(--a)}
+.hero-art p{margin:0;color:#57534e;font-size:15px}.hero-art b{font-size:20px}
+.facts{border-top:1px solid #e7e2da;border-bottom:1px solid #e7e2da;padding:18px 0}
+.facts ul{display:flex;flex-wrap:wrap;gap:8px 36px;list-style:none;margin:0;padding:0;color:#44403c;font-size:15px}
+.facts li::before{content:"— ";color:var(--a);font-weight:700}
+section{padding:64px 0 8px}h2{font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 8px}
+.sub{color:#57534e;margin:0 0 32px;max-width:40em}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{border:1px solid #d6d0c6;background:#fff;border-radius:999px;padding:7px 18px;font:inherit;font-size:14px;cursor:pointer;transition:.18s}
+.filters button:hover{border-color:var(--a)}.filters button.on{background:#1c1917;color:#fff;border-color:#1c1917}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid #eae5dc;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(28,25,23,.09)}
+.tile{background:var(--soft);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.tile svg{width:64px;height:64px;color:var(--a);transition:transform .25s}.card:hover .tile svg{transform:scale(1.07)}
+.cbody{padding:18px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cat{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8d;font-weight:600}
+.cbody h3{margin:0;font-size:17px;line-height:1.4}.desc{margin:0;color:#6b655c;font-size:14px;flex:1}
+.price{font-size:19px;font-weight:700;margin-top:8px}.old{color:#b3aa9c;text-decoration:line-through;font-size:14px;font-weight:400;margin-left:6px}
+.sizes{display:flex;gap:6px;margin-top:8px}.sizes button{border:1px solid #d6d0c6;background:#fff;border-radius:8px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.sizes button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.add{margin-top:12px;width:100%;padding:11px;font-size:15px}
+.note{background:#fff;border:1px solid #eae5dc;border-left:4px solid var(--a);border-radius:12px;padding:22px 26px}
+.note h3{margin:0 0 6px;font-size:18px}.note p{margin:0;color:#57534e}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.step{padding:4px 2px}.step b{display:block;font-size:16px;margin-bottom:4px}.step p{margin:0;color:#57534e;font-size:15px}
+.step i{font-style:normal;color:var(--a);font-weight:700;font-size:14px;letter-spacing:.1em}
+.checkout{display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:start;padding-bottom:64px}
+form.card2,.summary{background:#fff;border:1px solid #eae5dc;border-radius:16px;padding:26px}
+label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;border:1px solid #d6d0c6;border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offset:1px;border-color:transparent}
+.err{color:#b91c1c;font-size:13px;display:none;margin-top:4px}
+.summary h3{margin:0 0 16px;font-size:19px}.empty{color:#8a8175;font-size:15px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0ebe2;font-size:15px}
+.qty{display:inline-flex;align-items:center;gap:8px}.qty button{width:26px;height:26px;border:1px solid #d6d0c6;background:#fff;border-radius:7px;cursor:pointer;font:inherit;line-height:1}
+.qty button:hover{border-color:var(--a);color:var(--a)}
+.tot{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;color:#44403c}
+.tot.grand{font-size:19px;font-weight:700;color:#1c1917;border-top:1px solid #e7e2da;margin-top:8px;padding-top:14px}
+.summary .btn{width:100%;margin-top:14px;text-align:center}.summary .btn.ghost{margin-left:0}
+.small{font-size:13px;color:#8a8175;margin:12px 0 0}
+.ok{display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:18px 22px;margin-top:18px}
+details{border-bottom:1px solid #e7e2da;padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:16px}
+details p{color:#57534e;margin:8px 0 0;max-width:46em}
+footer{margin-top:72px;border-top:1px solid #e7e2da;padding:36px 0 110px;color:#6b655c;font-size:14px}
+footer b{color:#1c1917;font-size:17px}
+.stickybar{display:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.checkout{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:14px}}
+@media(max-width:680px){
+ .navlinks{display:none}.hero{padding:40px 0 36px}.hero-grid{grid-template-columns:1fr;gap:30px}
+ .hero-art{aspect-ratio:auto;padding:36px 24px}section{padding:44px 0 4px}
+ .btn.ghost{margin-left:0;margin-top:10px}.hero .btn{display:block;text-align:center}
+ .grid{gap:14px}.cbody{padding:14px}.cbody h3{font-size:15px}.desc{font-size:13px}.price{font-size:17px}
+ form.card2,.summary{padding:20px}
+ .stickybar{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e7e2da;padding:12px 16px;gap:14px;align-items:center;z-index:30}
+ .stickybar .amt{font-weight:700;font-size:17px;white-space:nowrap}.stickybar .btn{flex:1;text-align:center;padding:12px}
+}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:0 14px}h1{font-size:31px}}
 </style></head><body>
-<div class="demo">ডেমো স্যাম্পল ওয়েবসাইট — এটি আসল দোকান নয়, অর্ডার নেওয়া হচ্ছে না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
-<header><div class="wrap nav"><div class="logo">গ্লো<span>ত্বক</span></div><a class="call" href="#order">অর্ডার করুন</a></div></header>
+<div class="demo">ডেমো স্যাম্পল — এটি আসল দোকান নয়, এখানে আসল অর্ডার নেওয়া হয় না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
+<header><div class="wrap nav"><a class="logo" href="#">গ্লোত্বক<span>.</span></a>
+<nav class="navlinks"><a href="#products">পণ্য</a><a href="#how">কীভাবে অর্ডার করবেন</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<button class="cartbtn" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">কার্ট · <span id="cartCount">০</span></button></div></header>
+<main class="wrap">
+<div class="hero"><div class="hero-grid">
+<div><p class="eyebrow">সিল করা অরিজিনাল প্যাক</p><h1>আপনার ত্বকের জন্য সঠিক যত্ন।</h1><p class="lead">তৈলাক্ত, শুষ্ক নাকি সেনসিটিভ — ত্বকের ধরন দিয়ে ফিল্টার করে বেছে নিন। পণ্য হাতে পেয়ে দেখে তারপর টাকা দিন।</p>
+<a class="btn" href="#products">পণ্য দেখুন</a><a class="btn ghost" href="https://wa.me/8801323579979?text=গ্লোত্বক%20সম্পর্কে%20জানতে%20চাই" target="_blank" rel="noopener">WhatsApp-এ জিজ্ঞাসা</a></div>
+<div class="hero-art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 30h16M46 30V18h12v-6h10"/><path d="M38 44c0-8 5-14 12-14s12 6 12 14v34c0 5-3 8-8 8h-8c-5 0-8-3-8-8z"/><path d="M38 62h24"/></svg><b>রুটিন: ক্লিনজার → সিরাম → ময়েশ্চারাইজার → সানস্ক্রিন</b><p>লেবেলের নির্দেশনা আগে পড়ুন; জ্বালা হলে বন্ধ করুন</p></div>
+</div></div>
+<div class="facts"><ul><li>সারা দেশে ক্যাশ অন ডেলিভারি</li><li>ঢাকায় ২৪–৪৮ ঘণ্টা</li><li>ভুল/ক্ষতিগ্রস্ত পণ্যে বদলি</li></ul></div>
 
-<section class="hero"><div class="wrap">
-<span class="pill">সারা দেশে ক্যাশ অন ডেলিভারি</span>
-<h1>আপনার ত্বকের ধরন অনুযায়ী সঠিক স্কিনকেয়ার।</h1>
-<p>তৈলাক্ত, শুষ্ক নাকি সেনসিটিভ — ফিল্টার করে পছন্দের প্রোডাক্ট বেছে নিন। পণ্য হাতে পেয়ে, দেখে তারপর টাকা দিন।</p>
-<a class="btn" href="#shop">প্রোডাক্ট দেখুন</a> <a class="btn btn2" id="waHero" target="_blank" rel="noopener">WhatsApp-এ জিজ্ঞাসা</a>
+<section id="products"><h2 class="reveal">প্রোডাক্টসমূহ</h2><p class="sub reveal">ত্বকের ধরন অনুযায়ী ফিল্টার করুন। সব দাম ডেমো।</p>
+<div class="filters"><button type="button" class="on" onclick="setFilter('all',this)">সব</button><button type="button" class="" onclick="setFilter('oily',this)">তৈলাক্ত</button><button type="button" class="" onclick="setFilter('dry',this)">শুষ্ক</button><button type="button" class="" onclick="setFilter('sensitive',this)">সেনসিটিভ</button><button type="button" class="" onclick="setFilter('allskin',this)">সব ধরনের</button></div><div class="grid" id="grid"></div></section>
+
+<section id="how"><h2 class="reveal">অর্ডার কীভাবে পৌঁছায়</h2>
+<p class="sub reveal">কোনো ডাটাবেস বা সার্ভার ছাড়াই — ছোট ব্যবসার জন্য সহজ ব্যবস্থা।</p>
+<div class="note reveal"><h3>Orders go to WhatsApp + Google Sheet — no database needed</h3>
+<p>গ্রাহক অর্ডার করলে বিবরণ সরাসরি দোকানের <b>WhatsApp</b>-এ মেসেজ আকারে যায়, আর একই অর্ডার <b>Google Sheet</b>-এ এক সারি করে জমা হয় — হিসাব রাখা সহজ, খরচ প্রায় শূন্য। এই ডেমোতে WhatsApp বাটনটি সত্যিই কাজ করে; Sheet অংশটি আসল দোকান সেটআপের সময় যোগ করা হয়।</p></div>
+<div class="steps">
+<div class="step reveal"><i>ধাপ ১</i><b>গ্রাহক অর্ডার করেন</b><p>কার্টে পণ্য যোগ করে নাম, মোবাইল ও ঠিকানা দেন। ডেলিভারি চার্জসহ মোট আগেই দেখা যায়।</p></div>
+<div class="step reveal"><i>ধাপ ২</i><b>WhatsApp-এ মেসেজ যায়</b><p>পুরো অর্ডার তৈরি মেসেজ আকারে দোকানের WhatsApp-এ পৌঁছায়। সেখানেই কথা বলে নিশ্চিত করা যায়।</p></div>
+<div class="step reveal"><i>ধাপ ৩</i><b>Sheet-এ রেকর্ড থাকে</b><p>প্রতিটি অর্ডার Google Sheet-এ জমা হয় — তারিখ, পণ্য, মোট টাকা, স্ট্যাটাস। মোবাইল থেকেই দেখা যায়।</p></div>
 </div></section>
 
-<div class="wrap">
-<div class="badges">
-<div class="badge"><b>ক্যাশ অন ডেলিভারি</b>পণ্য হাতে পেয়ে টাকা দিন</div>
-<div class="badge"><b>সিল করা প্যাক</b>খোলা/ব্যবহৃত পণ্য নয় (ডেমো দাবি)</div>
-<div class="badge"><b>ঢাকায় ২৪–৪৮ ঘণ্টা</b>ঢাকার বাইরে ২–৪ দিন (ডেমো)</div>
-<div class="badge"><b>সহজ রিটার্ন</b>ভুল/ক্ষতিগ্রস্ত পণ্যে বদলি (ডেমো নীতি)</div>
-</div>
+<section id="checkout"><h2 class="reveal">চেকআউট</h2><p class="sub reveal">তথ্য দিয়ে অর্ডার নিশ্চিত করুন। অগ্রিম টাকা লাগবে না — পণ্য হাতে পেয়ে টাকা দিন।</p>
+<div class="checkout">
+<form class="card2" onsubmit="return false">
+<label for="name">আপনার নাম *</label><input id="name" autocomplete="name" placeholder="যেমন: মোঃ রাহিম উদ্দিন"><span class="err" id="err-name">নাম লিখুন (কমপক্ষে ৩ অক্ষর)।</span>
+<label for="phone">মোবাইল নম্বর *</label><input id="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="err" id="err-phone">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।</span>
+<label for="address">সম্পূর্ণ ঠিকানা *</label><textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea><span class="err" id="err-address">ডেলিভারির জন্য সম্পূর্ণ ঠিকানা লিখুন।</span>
+<label for="area">ডেলিভারি এলাকা</label><select id="area" onchange="update()"><option value="60">ঢাকার ভিতরে — ৳৬০</option><option value="120">ঢাকার বাইরে — ৳১২০</option></select>
+<label for="note">নোট (ঐচ্ছিক)</label><input id="note" placeholder="বিশেষ কোনো নির্দেশনা থাকলে লিখুন">
+<div class="ok" id="ok"></div>
+</form>
+<aside class="summary"><h3>অর্ডার সামারি</h3><div id="lines"></div>
+<div class="tot"><span>পণ্যের দাম</span><span id="sub">৳০</span></div>
+<div class="tot"><span>ডেলিভারি চার্জ</span><span id="del">৳০</span></div>
+<div class="tot grand"><span>সর্বমোট (COD)</span><span id="grand">৳০</span></div>
+<button class="btn wa" id="waBtn" onclick="sendWA()">WhatsApp-এ অর্ডার পাঠান</button>
+<button class="btn ghost" id="placeBtn" onclick="place()">অর্ডার নিশ্চিত করুন (ডেমো)</button>
+<p class="small">WhatsApp বাটনে চাপলে অর্ডারের বিবরণসহ মেসেজ তৈরি হয়ে WhatsApp খুলবে — শুধু Send চাপলেই হবে। ডেমো নম্বর: wa.me/8801323579979</p>
+</aside></div></section>
 
-<h2 id="shop">প্রোডাক্টসমূহ</h2><p class="sub">ত্বকের ধরন অনুযায়ী ফিল্টার করুন। সব দাম ডেমো — আসল দোকানে নিজের দাম বসবে।</p>
-<div class="filters" id="filters">
-<button data-f="all" class="on">সব প্রোডাক্ট</button><button data-f="oily">তৈলাক্ত ত্বক</button><button data-f="dry">শুষ্ক ত্বক</button><button data-f="sensitive">সেনসিটিভ ত্বক</button><button data-f="allskin">সব ধরনের ত্বক</button>
-</div>
-<div class="grid" id="grid"></div>
+<section id="faq" style="padding-bottom:8px"><h2 class="reveal">সাধারণ জিজ্ঞাসা</h2><div style="margin-top:20px"><details><summary>কোন প্রোডাক্ট আমার ত্বকের জন্য?</summary><p>উপরে ত্বকের ধরন দিয়ে ফিল্টার করুন, অথবা WhatsApp-এ সমস্যা লিখে পরামর্শ নিন। গুরুতর সমস্যায় চিকিৎসকের পরামর্শ নিন।</p></details><details><summary>ডেলিভারি চার্জ ও সময়?</summary><p>ঢাকার ভিতরে ৳৬০ (২৪–৪৮ ঘণ্টা), বাইরে ৳১২০ (২–৪ দিন) — ডেমো হার।</p></details><details><summary>পেমেন্ট কীভাবে করবো?</summary><p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে টাকা দিন।</p></details></div></section>
 
-<h2>কী আছে, কীভাবে ব্যবহার করবেন</h2><p class="sub">সাধারণ নির্দেশনা — প্রতিটি প্রোডাক্টের লেবেলের নির্দেশনা আগে পড়ুন। ত্বকে জ্বালা হলে ব্যবহার বন্ধ করে চিকিৎসকের পরামর্শ নিন।</p>
-<div class="step"><div class="num">১</div><div><b>ক্লিনজার</b> — সকালে ও রাতে হালকা গরম পানিতে মুখ ধুয়ে নিন। স্যালিসাইলিক অ্যাসিড তৈলাক্ত/ব্রণপ্রবণ ত্বকে তেল নিয়ন্ত্রণে সাহায্য করে।</div></div>
-<div class="step"><div class="num">২</div><div><b>সিরাম</b> — পরিষ্কার ত্বকে ২–৩ ফোঁটা। নিয়াসিনামাইড দাগ ও তেলভাব কমাতে, ভিটামিন C উজ্জ্বলতায় সহায়ক হিসেবে পরিচিত।</div></div>
-<div class="step"><div class="num">৩</div><div><b>ময়েশ্চারাইজার</b> — সিরামের পর আর্দ্রতা ধরে রাখতে। সেরামাইড শুষ্ক/সেনসিটিভ ত্বকের ব্যারিয়ার যত্নে ব্যবহৃত হয়।</div></div>
-<div class="step"><div class="num">৪</div><div><b>সানস্ক্রিন (শুধু দিনে)</b> — বাইরে বের হওয়ার ১৫ মিনিট আগে SPF 50, দুই আঙুল পরিমাণ। রোদে থাকলে ২–৩ ঘণ্টা পর আবার লাগান।</div></div>
-
-<div class="two">
-<section class="panel" id="order"><h2 style="margin-top:0">আপনার কার্ট</h2><div id="cart"><p>কার্ট খালি। প্রোডাক্ট যোগ করুন।</p></div>
-<label>ডেলিভারি এলাকা</label>
-<select id="area"><option value="60">ঢাকার ভেতরে — ৳৬০</option><option value="120">ঢাকার বাইরে — ৳১২০</option></select>
-<div class="row"><span>প্রোডাক্টের দাম</span><b id="subtotal">৳০</b></div>
-<div class="row"><span>ডেলিভারি চার্জ</span><b id="delivery">৳৬০</b></div>
-<div class="row total"><span>সর্বমোট (COD)</span><span id="grand">৳৬০</span></div>
-<p style="font-size:13px;color:#8a6a60">পেমেন্ট: পণ্য হাতে পেয়ে ক্যাশ (COD)। বিকাশে আগাম পেমেন্ট চাইলে WhatsApp-এ জানান।</p>
-</section>
-
-<form class="panel" id="form" novalidate><h2 style="margin-top:0">COD অর্ডারের তথ্য</h2>
-<label>আপনার নাম *</label><input id="name" placeholder="যেমন: ফারজানা আক্তার" autocomplete="name">
-<label>মোবাইল নম্বর *</label><input id="phone" placeholder="01323579979" inputmode="tel" autocomplete="tel">
-<label>ঠিকানা *</label><textarea id="address" rows="3" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, জেলা"></textarea>
-<label>ত্বকের ধরন (ঐচ্ছিক)</label><select id="skinType"><option>বলতে চাই না</option><option>তৈলাক্ত</option><option>শুষ্ক</option><option>সেনসিটিভ</option><option>মিশ্র</option></select>
-<div class="err" id="err"></div>
-<button class="btn" style="width:100%;background:#9d2c5a;color:#fff" type="submit">WhatsApp-এ অর্ডার পাঠান</button>
-<p style="font-size:13px;color:#8a6a60">বোতাম চাপলে অর্ডারের বিবরণসহ WhatsApp খুলবে — শুধু Send চাপলেই হবে। ডেমোতে নম্বরটি প্লেসহোল্ডার (8801323579979)।</p>
-</form></div>
-
-<h2>ক্রেতাদের মতামত</h2><p class="sub">নিচের মতামতগুলো নমুনা — আসল ব্যবসায় প্রকৃত ক্রেতার অনুমতি নিয়ে রিভিউ বসাতে হবে।</p>
-<div class="review"><span class="tag">ডেমো রিভিউ</span> <b>★★★★★</b><p>“সানস্ক্রিনটা হালকা, সাদা দাগ পড়ে না। COD-তে পেয়েছি দুই দিনে।” — ঢাকার একজন ক্রেতা (নমুনা)</p></div>
-<div class="review"><span class="tag">ডেমো রিভিউ</span> <b>★★★★☆</b><p>“নিয়াসিনামাইড সিরামে তেলভাব কমেছে। প্যাকেজিং সিল করা ছিল।” — চট্টগ্রাম থেকে (নমুনা)</p></div>
-
-<h2>সাধারণ প্রশ্ন</h2>
-<details><summary>ক্যাশ অন ডেলিভারি আছে?</summary><p>হ্যাঁ, সারা দেশে COD — পণ্য হাতে পেয়ে টাকা দেবেন (ডেমো নীতি)।</p></details>
-<details><summary>ডেলিভারি চার্জ ও সময় কত?</summary><p>ঢাকার ভেতরে ৳৬০ (২৪–৪৮ ঘণ্টা), বাইরে ৳১২০ (২–৪ দিন) — ডেমো হার।</p></details>
-<details><summary>কোন প্রোডাক্ট আমার ত্বকের জন্য?</summary><p>উপরে ত্বকের ধরন দিয়ে ফিল্টার করুন, অথবা WhatsApp-এ ত্বকের সমস্যা লিখে পরামর্শ নিন। গুরুতর সমস্যায় চিকিৎসকের পরামর্শ জরুরি।</p></details>
-<details><summary>ভুল বা ক্ষতিগ্রস্ত পণ্য এলে?</summary><p>ডেলিভারি ম্যানের সামনে দেখে নিন; ভুল/ক্ষতিগ্রস্ত হলে বদলির ব্যবস্থা থাকবে (ডেমো নীতি)।</p></details>
-</div>
-
-<footer><div class="wrap"><b>গ্লোত্বক (ডেমো ব্র্যান্ড)</b><br>ঢাকা, বাংলাদেশ (নমুনা ঠিকানা) · সারা দেশে COD ডেলিভারি<br>এটি একটি ডেমো স্যাম্পল — আসল অর্ডার, দাম বা ফলাফলের প্রতিশ্রুতি নয়।</div></footer>
-
-<div class="sticky"><a class="o" href="#order">কার্ট ও অর্ডার <span id="stickyTotal"></span></a><a class="w" id="waSticky" target="_blank" rel="noopener">WhatsApp</a></div>
-
-<script>
-const WA='8801323579979';
-const items=[
-{id:1,n:'জেন্টল ফেসিয়াল ক্লিনজার ১৫০ml',d:'প্রতিদিনের ময়লা ও তেল পরিষ্কারে হালকা ফোমিং ক্লিনজার',p:650,o:850,c:'t1',s:'ক্লিনজার',skin:'allskin',skinBn:'সব ধরনের ত্বক'},
-{id:2,n:'স্যালিসাইলিক অ্যাসিড ফেসওয়াশ ১০০ml',d:'তৈলাক্ত ও ব্রণপ্রবণ ত্বকের জন্য ডিপ-ক্লিন ফেসওয়াশ',p:550,o:720,c:'t1',s:'ফেসওয়াশ',skin:'oily',skinBn:'তৈলাক্ত ত্বক'},
-{id:3,n:'নিয়াসিনামাইড ১০% সিরাম ৩০ml',d:'দাগ, বড় পোর ও অতিরিক্ত তেলভাবের যত্নে',p:990,o:1290,c:'t2',s:'সিরাম',skin:'oily',skinBn:'তৈলাক্ত ত্বক'},
-{id:4,n:'ভিটামিন C সিরাম ৩০ml',d:'নিষ্প্রাণ ত্বকে উজ্জ্বলতা ও গ্লো ফেরাতে',p:1150,o:1450,c:'t3',s:'সিরাম',skin:'allskin',skinBn:'সব ধরনের ত্বক'},
-{id:5,n:'SPF 50 সানস্ক্রিন ৫০ml',d:'হালকা জেল-ক্রিম, সাদা দাগ ছাড়া দৈনিক সুরক্ষা',p:850,o:1100,c:'t3',s:'সানস্ক্রিন',skin:'allskin',skinBn:'সব ধরনের ত্বক'},
-{id:6,n:'জেল ময়েশ্চারাইজার ৬০ml',d:'তেলতেলে ভাব ছাড়া হালকা আর্দ্রতা',p:550,o:750,c:'t4',s:'ময়েশ্চারাইজার',skin:'oily',skinBn:'তৈলাক্ত ত্বক'},
-{id:7,n:'সেরামাইড ময়েশ্চারাইজিং ক্রিম ১০০ml',d:'শুষ্ক ও সেনসিটিভ ত্বকের ব্যারিয়ার যত্নে ঘন ক্রিম',p:1250,o:1550,c:'t4',s:'ক্রিম',skin:'dry',skinBn:'শুষ্ক ত্বক'},
-{id:8,n:'সেন্টেলা সুদিং টোনার ১৫০ml',d:'লালচে ভাব ও জ্বালা শান্ত করতে হালকা টোনার',p:890,o:1150,c:'t2',s:'টোনার',skin:'sensitive',skinBn:'সেনসিটিভ ত্বক'}];
-const cart={};const bn=n=>'৳'+n.toLocaleString('bn-BD');
-function draw(f='all'){document.getElementById('grid').innerHTML=items.filter(i=>f==='all'||i.skin===f).map(i=>{
-const off=Math.round((1-i.p/i.o)*100);
-return `<article class="card"><div class="thumb ${i.c}">${i.s}<small>গ্লোত্বক · ডেমো</small></div><div class="body"><span class="skin">${i.skinBn}</span><h3>${i.n}</h3><p class="desc">${i.d}</p><div><span class="price">${bn(i.p)}</span> <span class="old">${bn(i.o)}</span> <span class="off">${off}% ছাড়</span></div><button class="add" onclick="add(${i.id})">কার্টে যোগ করুন</button></div></article>`}).join('')}
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.f)});
-function add(id){cart[id]=(cart[id]||0)+1;render()}
-function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
-function totals(){let s=0;for(const id in cart)s+=items.find(x=>x.id==id).p*cart[id];const del=+document.getElementById('area').value;return{s,del,g:s?s+del:del}}
-function render(){const box=document.getElementById('cart'),ids=Object.keys(cart);
-box.innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id==id);return `<div class="row"><span>${i.n}<br><small>${bn(i.p)} × ${cart[id]}</small></span><span class="qty"><button onclick="chg(${id},-1)">−</button> ${cart[id]} <button onclick="chg(${id},1)">+</button></span><b>${bn(i.p*cart[id])}</b></div>`}).join(''):'<p>কার্ট খালি। প্রোডাক্ট যোগ করুন।</p>';
-const t=totals();document.getElementById('subtotal').textContent=bn(t.s);document.getElementById('delivery').textContent=bn(t.del);document.getElementById('grand').textContent=bn(t.g);
-document.getElementById('stickyTotal').textContent=t.s?'· '+bn(t.g):'';waLinks()}
-function orderText(){const t=totals(),lines=Object.keys(cart).map(id=>{const i=items.find(x=>x.id==id);return `• ${i.n} × ${cart[id]} = ${bn(i.p*cart[id])}`});
-return ['আসসালামু আলাইকুম, আমি অর্ডার করতে চাই:',...lines,`ডেলিভারি চার্জ: ${bn(t.del)}`,`সর্বমোট (COD): ${bn(t.g)}`].join('\n')}
-function waLinks(){const u=`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`;document.getElementById('waHero').href=u;document.getElementById('waSticky').href=u}
-document.getElementById('area').addEventListener('change',render);
-document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
-const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.replace(/[\s-]/g,''),addr=document.getElementById('address').value.trim();
-if(!Object.keys(cart).length)return err.textContent='আগে অন্তত একটি প্রোডাক্ট কার্টে যোগ করুন।';
-if(name.length<3)return err.textContent='অনুগ্রহ করে আপনার নাম লিখুন।';
-if(!/^01[3-9]\d{8}$/.test(phone))return err.textContent='সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (01 দিয়ে শুরু)।';
-if(addr.length<10)return err.textContent='ডেলিভারির জন্য পূর্ণ ঠিকানা লিখুন।';
-err.textContent='';const msg=orderText()+`\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}\nত্বকের ধরন: ${document.getElementById('skinType').value}`;
-window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank')});
-draw();render();
-</script></body></html>
+<section><h2 style="font-size:22px">অ্যাডমিন ডেমো</h2>
+<p class="sub" style="margin-bottom:14px">এই ব্রাউজারে দেওয়া ডেমো অর্ডারগুলো এখানে দেখা যায় (localStorage)। আসল দোকানে এই তালিকাটাই Google Sheet-এ থাকবে।</p>
+<div class="note" id="admin" style="border-left-color:#d6d0c6"></div></section>
+</main>
+<footer><div class="wrap"><b>গ্লোত্বক</b> (ডেমো ব্র্যান্ড)<br>
+মিরপুর, ঢাকা (নমুনা ঠিকানা) · WhatsApp: wa.me/8801323579979<br>
+এটি একটি ডেমো স্যাম্পল — আসল অর্ডার, দাম বা সার্ভিসের প্রতিশ্রুতি নয়। রিভিউ/সংখ্যা থাকলে তা নমুনা; আসল দোকানে যাচাই করা তথ্য বসবে।</div></footer>
+<div class="stickybar"><span class="amt" id="barAmt">৳০</span><a class="btn" href="#checkout">অর্ডার করুন</a></div>
+<script>const PRODUCTS=[{"id": 1, "name": "জেন্টল ফেসিয়াল ক্লিনজার ১৫০ml", "desc": "প্রতিদিনের ময়লা ও তেল পরিষ্কারে হালকা ফোমিং ক্লিনজার।", "price": 650, "old": 850, "cat": "allskin", "catBn": "সব ধরনের ত্বক"}, {"id": 2, "name": "স্যালিসাইলিক অ্যাসিড ফেসওয়াশ ১০০ml", "desc": "তৈলাক্ত ও ব্রণপ্রবণ ত্বকের ডিপ-ক্লিন ফেসওয়াশ।", "price": 550, "old": 720, "cat": "oily", "catBn": "তৈলাক্ত ত্বক"}, {"id": 3, "name": "নিয়াসিনামাইড ১০% সিরাম ৩০ml", "desc": "দাগ, বড় পোর ও অতিরিক্ত তেলভাবের যত্নে।", "price": 990, "old": 1290, "cat": "oily", "catBn": "তৈলাক্ত ত্বক"}, {"id": 4, "name": "ভিটামিন C সিরাম ৩০ml", "desc": "নিষ্প্রাণ ত্বকে উজ্জ্বলতা ফেরাতে।", "price": 1150, "old": 1450, "cat": "allskin", "catBn": "সব ধরনের ত্বক"}, {"id": 5, "name": "SPF 50 সানস্ক্রিন ৫০ml", "desc": "হালকা জেল-ক্রিম, সাদা দাগ ছাড়া।", "price": 850, "old": 1100, "cat": "allskin", "catBn": "সব ধরনের ত্বক"}, {"id": 6, "name": "জেল ময়েশ্চারাইজার ৬০ml", "desc": "তেলতেলে ভাব ছাড়া হালকা আর্দ্রতা।", "price": 550, "old": 750, "cat": "oily", "catBn": "তৈলাক্ত ত্বক"}, {"id": 7, "name": "সেরামাইড ময়েশ্চারাইজিং ক্রিম ১০০ml", "desc": "শুষ্ক ও সেনসিটিভ ত্বকের ব্যারিয়ার যত্নে।", "price": 1250, "old": 1550, "cat": "dry", "catBn": "শুষ্ক ত্বক"}, {"id": 8, "name": "সেন্টেলা সুদিং টোনার ১৫০ml", "desc": "লালচে ভাব ও জ্বালা শান্ত করতে।", "price": 890, "old": 1150, "cat": "sensitive", "catBn": "সেনসিটিভ ত্বক"}];const SIZES=false;const ICON=`<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 30h16M46 30V18h12v-6h10"/><path d="M38 44c0-8 5-14 12-14s12 6 12 14v34c0 5-3 8-8 8h-8c-5 0-8-3-8-8z"/><path d="M38 62h24"/></svg>`;
+const WA='8801323579979',BRAND='গ্লোত্বক',KEY='demo_orders_'+location.pathname.split('/').pop();
+const bn=n=>'৳'+n.toLocaleString('bn-BD');
+const cart=new Map();let filter='all';const sizeSel={};
+function render(){
+ const g=document.getElementById('grid');
+ g.innerHTML=PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>`
+ <article class="card reveal in"><div class="tile">${ICON}</div><div class="cbody">
+ <span class="cat">${p.catBn}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+ <div class="price">${bn(p.price)}<span class="old">${bn(p.old)}</span></div>
+ ${SIZES?`<div class="sizes">${['M','L','XL','XXL'].map(s=>`<button type="button" class="${(sizeSel[p.id]||'L')===s?'on':''}" onclick="setSize(${p.id},'${s}')">${s}</button>`).join('')}</div>`:''}
+ <button class="btn add" onclick="add(${p.id})">কার্টে যোগ করুন</button></div></article>`).join('');
+}
+function setSize(id,s){sizeSel[id]=s;render()}
+function setFilter(f,el){filter=f;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render()}
+function add(id){const p=PRODUCTS.find(x=>x.id===id);const label=SIZES?p.name+' (সাইজ '+(sizeSel[id]||'L')+')':p.name;
+ const k=label;const cur=cart.get(k)||{name:label,price:p.price,qty:0};cur.qty++;cart.set(k,cur);update();
+ document.getElementById('cartCount').textContent=[...cart.values()].reduce((a,c)=>a+c.qty,0);}
+function chg(k,d){const c=cart.get(k);if(!c)return;c.qty+=d;if(c.qty<1)cart.delete(k);
+ document.getElementById('cartCount').textContent=[...cart.values()].reduce((a,x)=>a+x.qty,0);update()}
+function totals(){const sub=[...cart.values()].reduce((a,c)=>a+c.price*c.qty,0);
+ const del=+document.getElementById('area').value;return{sub,del,grand:sub?sub+del:0}}
+function update(){const box=document.getElementById('lines');const t=totals();
+ box.innerHTML=cart.size?[...cart.entries()].map(([k,c])=>`<div class="line"><span>${c.name}<br><span class="qty"><button type="button" onclick="chg('${k.replace(/'/g,"\\'")}',-1)">−</button>${c.qty}<button type="button" onclick="chg('${k.replace(/'/g,"\\'")}',1)">+</button></span></span><b>${bn(c.price*c.qty)}</b></div>`).join('')
+ :'<p class="empty">কার্ট খালি। উপরে থেকে পণ্য যোগ করুন।</p>';
+ document.getElementById('sub').textContent=bn(t.sub);document.getElementById('del').textContent=bn(t.sub?t.del:0);
+ document.getElementById('grand').textContent=bn(t.grand);document.getElementById('barAmt').textContent=bn(t.grand);
+ document.getElementById('waBtn').disabled=!cart.size;document.getElementById('placeBtn').disabled=!cart.size;}
+function valid(){let ok=true;const phone=document.getElementById('phone').value.replace(/[\s-]/g,'');
+ const checks=[['name',document.getElementById('name').value.trim().length>=3],
+ ['phone',/^(\+?880)?01[3-9]\d{8}$/.test(phone)],
+ ['address',document.getElementById('address').value.trim().length>=10]];
+ checks.forEach(([id,good])=>{document.getElementById('err-'+id).style.display=good?'none':'block';if(!good)ok=false});
+ if(!cart.size){alert('আগে কার্টে পণ্য যোগ করুন।');ok=false}return ok}
+function orderText(id){const t=totals();const area=document.getElementById('area').selectedOptions[0].text;
+ return [`নতুন অর্ডার — ${BRAND}${id?' ('+id+')':''}`,'',...[...cart.values()].map(c=>`• ${c.name} × ${c.qty} = ${bn(c.price*c.qty)}`),
+ '',`ডেলিভারি (${area}): ${bn(t.del)}`,`সর্বমোট (COD): ${bn(t.grand)}`,'',
+ 'নাম: '+document.getElementById('name').value.trim(),'মোবাইল: '+document.getElementById('phone').value.trim(),
+ 'ঠিকানা: '+document.getElementById('address').value.trim(),
+ document.getElementById('note').value.trim()?'নোট: '+document.getElementById('note').value.trim():''].filter(Boolean).join('\n')}
+function sendWA(){if(!valid())return;window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(orderText()),'_blank')}
+function place(){if(!valid())return;const id='ORD-'+Date.now().toString(36).toUpperCase().slice(-6);
+ const orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+ orders.push({id,at:new Date().toISOString(),text:orderText(id),total:totals().grand});
+ localStorage.setItem(KEY,JSON.stringify(orders));
+ const ok=document.getElementById('ok');ok.style.display='block';
+ ok.innerHTML='<b>ধন্যবাদ! ডেমো অর্ডার গৃহীত হয়েছে।</b><br>অর্ডার আইডি: '+id+' — আসল দোকানে এই অর্ডার WhatsApp ও Google Sheet-এ যাবে।';
+ ok.scrollIntoView({behavior:'smooth',block:'center'});cart.clear();
+ document.getElementById('cartCount').textContent=0;update();showAdmin()}
+function showAdmin(){const el=document.getElementById('admin');if(!el)return;
+ const orders=JSON.parse(localStorage.getItem(KEY)||'[]');
+ el.innerHTML=orders.length?orders.map(o=>`<div class="line"><span>${o.id}<br><small>${new Date(o.at).toLocaleString('bn-BD')}</small></span><b>${bn(o.total)}</b></div>`).join(''):'<p class="empty">এখনো কোনো ডেমো অর্ডার নেই।</p>'}
+render();update();showAdmin();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
