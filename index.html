@@ -106,6 +106,22 @@ footer a{font-weight:700;color:#fff}
 .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.bento,.svc{grid-template-columns:repeat(2,1fr)}.grid7,.vids{grid-template-columns:repeat(2,1fr)}.flow,.pricing{grid-template-columns:1fr}.nav .links{display:none}}
 @media(max-width:560px){.bento,.svc,.grid7,.vids{grid-template-columns:1fr}.tile.wide{grid-column:span 1}.sticky{display:block}.hero{padding-top:42px}section{padding-top:56px}.vid video{aspect-ratio:9/11}}
+
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(75% 70% at 50% 25%,#000 30%,transparent 100%);pointer-events:none}
+.hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-220px;background:conic-gradient(from 120deg,#c6f24e55,#43d9d255,#8b7bff55,#ff6b4a55,#c6f24e55);filter:blur(70px);opacity:.55;animation:spinSlow 16s linear infinite;pointer-events:none}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{text-shadow:0 18px 60px #0008}
+.pill{box-shadow:inset 0 1px 0 #ffffff2a,0 10px 30px #0006}
+.bento .tile{box-shadow:inset 0 1px 0 #ffffff14,0 18px 42px #0006}
+.tile.photo{border:1px solid #ffffff2a}
+.tile.photo:after{content:"Available for new projects";position:absolute;top:16px;left:16px;z-index:3;background:#0b0e1acc;backdrop-filter:blur(8px);border:1px solid #c6f24e66;color:#eaffb0;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.cta .btn{position:relative;overflow:hidden}
+.cta .btn:first-child:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff88 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(120%)}}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.trust span{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#d8dcff}
+@media(max-width:560px){.hero:after{width:320px;height:320px}}
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#ads">Ad videos</a><a href="#pricing">Pricing</a><a href="#process">Process</a></div>
@@ -117,7 +133,7 @@ footer a{font-weight:700;color:#fff}
 <p class="lead">I am Shohanuzzaman. I make short product ads for Facebook, and fast websites where customers order straight to your WhatsApp — no complicated dashboard, no monthly software bill.</p>
 <div class="cta"><a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">Start with a free sample →</a>
 <a class="btn ghost" href="#samples">See my work</a></div>
-<p class="note">Your first sample is made with your own product. You only pay if you love it.</p>
+<p class="note">Your first sample is made with your own product. You only pay if you love it.</p><div class="trust"><span>✓ Sample first</span><span>✓ COD-ready checkout</span><span>✓ WhatsApp + Google Sheet</span><span>✓ BDT &amp; USD pricing</span></div>
 
 <div class="bento">
 <div class="tile photo wide rv"><img src="omi.jpg" alt="Shohanuzzaman"><div class="cap">Shohanuzzaman · Mirpur, Dhaka</div></div>
@@ -217,12 +233,12 @@ const sites=[
  {tag:'Skincare',name:'Skincare shop',desc:'Skin-type filter, routine guide, COD order.',href:'skincare.html',img:'img-skincare.jpg'},
  {tag:'Education',name:'Coaching centre',desc:'Courses, batches and admission enquiry in English.',href:'coaching.html',img:'img-coaching.jpg'},
  {tag:'Real estate',name:'Property listings',desc:'Listings with viewing enquiry straight to WhatsApp.',href:'realestate.html',img:'img-apartment.jpg'},
- {tag:'NGO · English',name:'NGO corporate site',desc:'Programs, impact stats, stories and donation form to WhatsApp + Sheet.',href:'ngo-english.html',img:'img-coaching.jpg'},
- {tag:'NGO · বাংলা',name:'নারী জাগরণ NGO',desc:'কর্মসূচি, প্রভাবের সংখ্যা, গল্প ও অনুদান ফর্ম — পুরোপুরি বাংলায়।',href:'ngo-bangla.html',img:'img-skincare.jpg'},
- {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-earbuds.jpg'}
+ {tag:'NGO · English',name:'NGO corporate site',desc:'Programs, impact stats, stories and donation form to WhatsApp + Sheet.',href:'ngo-english.html',img:'img-ngo-children.jpg'},
+ {tag:'NGO · বাংলা',name:'নারী জাগরণ NGO',desc:'কর্মসূচি, প্রভাবের সংখ্যা, গল্প ও অনুদান ফর্ম — পুরোপুরি বাংলায়।',href:'ngo-bangla.html',img:'img-ngo-women-portrait.jpg'},
+ {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'}
 ];
 document.getElementById('sites').innerHTML=sites.map(s=>
- '<a class="card rv" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+
+ '<a class="card rv" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+
  (s.img?'<img src="'+s.img+'" alt="'+s.name+' sample" loading="lazy">':'<div class="gadget-thumb">'+s.emoji+'</div>')+
  '</div><div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="open">Live sample →</span></div></a>').join('');
 const vids=[
