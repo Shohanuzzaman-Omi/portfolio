@@ -63,7 +63,7 @@ select{background:#0b1129;border:1px solid var(--line);color:#fff;border-radius:
 .card{background:linear-gradient(170deg,#101736,#0a0f26);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.35s;position:relative}
 .card:hover{transform:translateY(-8px);border-color:rgba(34,211,238,.55);box-shadow:0 26px 55px rgba(0,0,0,.55),0 0 34px rgba(139,92,246,.25)}
 .thumb{height:185px;display:grid;place-items:center;position:relative;overflow:hidden}
-.thumb svg{transition:.45s}.card:hover .thumb svg{transform:scale(1.12) rotate(-3deg)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.thumb .off,.thumb .wish{z-index:3}.thumb svg{transition:.45s}.card:hover .thumb svg{transform:scale(1.12) rotate(-3deg)}
 .off{position:absolute;top:14px;left:14px;background:var(--pink);color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px;z-index:2}
 .wish{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(5,7,15,.55);color:#fff;cursor:pointer;font-size:17px;transition:.25s}
 .wish:hover{transform:scale(1.12)}.wish.on{color:var(--pink);border-color:var(--pink)}
@@ -168,11 +168,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 110px;color:var(--mut);fo
 </div></div>
 <div class="stage" aria-hidden="true">
 <div class="device"><div class="scr">
-<svg width="150" height="150" viewBox="0 0 160 160"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs>
-<circle cx="80" cy="80" r="66" fill="none" stroke="url(#hg)" stroke-width="2" stroke-dasharray="5 7"/>
-<rect x="52" y="34" width="56" height="92" rx="18" fill="none" stroke="url(#hg)" stroke-width="5"/>
-<path d="M66 58h28M66 76h28M66 94h16" stroke="#a5f3fc" stroke-width="6" stroke-linecap="round"/>
-<circle cx="118" cy="42" r="13" fill="url(#hg)"/><circle cx="40" cy="118" r="9" fill="#22d3ee"/></svg>
+<img src="img-earbuds.jpg" alt="AuraPods Pro X2 wireless earbuds" style="width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover">
 <div style="font-family:'Space Grotesk';font-size:21px;font-weight:700">AuraPods Pro X2</div>
 <div style="color:#9aa7cc;font-size:14px">ANC • 36h battery • Bluetooth 5.3</div>
 <div style="font-size:24px;font-weight:700;margin-top:8px">৳2,450 <s style="color:#9aa7cc;font-size:16px">৳3,200</s></div>
@@ -355,7 +351,7 @@ function render(){
   <div class="thumb" style="background:radial-gradient(240px 170px at 50% 0%,${p.hue[0]}33,transparent),linear-gradient(160deg,#131c48,#0a0f26)">
    <span class="off">-${off}%</span>
    <button class="wish${wish.has(p.id)?" on":""}" data-wish="${p.id}" aria-label="উইশলিস্টে রাখুন">${wish.has(p.id)?"♥":"♡"}</button>
-   ${iconSVG(p,118)}</div>
+   ${p.id===1?`<img src="img-earbuds.jpg" alt="${p.name}" loading="lazy">`:iconSVG(p,118)}</div>
   <div class="cbody"><span class="tag">${catMeta[p.cat][0]}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p>
    <div class="rate">${stars(p.rate)} <span>${p.rate} (${p.rev} রিভিউ)</span></div>
    <div class="pricerow"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span>

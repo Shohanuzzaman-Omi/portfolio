@@ -68,7 +68,7 @@ select{background:var(--paper);border:1.5px solid var(--line);color:var(--ink);b
 .dish{background:var(--paper);border:1px solid var(--line);border-radius:28px;overflow:hidden;transition:.35s;position:relative}
 .dish:hover{transform:translateY(-8px);box-shadow:0 30px 58px rgba(120,60,15,.2);border-color:#e8c48c}
 .plate{height:196px;display:grid;place-items:center;position:relative;overflow:hidden}
-.plate svg{transition:.5s}.dish:hover .plate svg{transform:scale(1.1) rotate(2deg)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.plate .badge2,.plate .fav{z-index:3}.plate svg{transition:.5s}.dish:hover .plate svg{transform:scale(1.1) rotate(2deg)}
 .badge2{position:absolute;top:15px;left:15px;background:var(--green);color:#fde9c8;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 13px;z-index:2}
 .fav{position:absolute;top:13px;right:13px;z-index:2;width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:rgba(255,250,240,.92);color:var(--terra);cursor:pointer;font-size:17px;transition:.25s}
 .fav:hover{transform:scale(1.14)}.fav.on{background:var(--terra);color:#fff}
@@ -185,19 +185,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 112px;color:var(--mut);fo
 </div></div>
 <div class="archwrap">
 <div class="arch"><div class="arch-in">
-<svg viewBox="0 0 320 300" width="100%" aria-hidden="true">
-<defs><linearGradient id="pot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
-<radialGradient id="rice" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fff7e0"/><stop offset="1" stop-color="#f2c14e"/></radialGradient></defs>
-<g class="steam" stroke="#c98a3d" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8">
-<path d="M118 66c-10-14 10-20 0-36"/><path d="M160 60c-10-14 10-20 0-36"/><path d="M202 66c-10-14 10-20 0-36"/></g>
-<ellipse cx="160" cy="128" rx="112" ry="34" fill="url(#rice)"/>
-<g fill="#e8930c"><circle cx="104" cy="120" r="7"/><circle cx="150" cy="108" r="6"/><circle cx="196" cy="118" r="7"/><circle cx="128" cy="136" r="5"/><circle cx="178" cy="134" r="5"/></g>
-<g fill="#1e4d3b"><ellipse cx="122" cy="112" rx="11" ry="5" transform="rotate(-24 122 112)"/><ellipse cx="206" cy="104" rx="11" ry="5" transform="rotate(20 206 104)"/></g>
-<ellipse cx="160" cy="122" rx="20" ry="13" fill="#9a3412"/><ellipse cx="160" cy="117" rx="20" ry="11" fill="#b45309"/>
-<path d="M48 128h224c0 66-46 112-112 112S48 194 48 128z" fill="url(#pot)"/>
-<path d="M48 128h224c0 10-2 20-6 29H54c-4-9-6-19-6-29z" fill="#e8930c" opacity=".85"/>
-<path d="M34 140c-16 2-16 26 2 28M286 140c16 2 16 26-2 28" stroke="#7c2d12" stroke-width="9" fill="none" stroke-linecap="round"/>
-<ellipse cx="160" cy="252" rx="86" ry="12" fill="#d9a75a" opacity=".55"/></svg>
+<img src="img-biryani.jpg" alt="স্পেশাল কাচ্চি বিরিয়ানি" style="width:100%;border-radius:180px 180px 20px 20px;aspect-ratio:4/3.4;object-fit:cover">
 <div class="serif" style="font-size:24px;font-weight:800">স্পেশাল কাচ্চি বিরিয়ানি</div>
 <div style="color:var(--mut);font-size:14.5px">খাসির মাংস • বাসমতি চাল • জাফরান</div>
 <div style="font-size:25px;font-weight:800;color:var(--terra2);margin-top:6px">৳380 <s style="color:var(--mut);font-size:16px">৳450</s></div>
@@ -374,7 +362,7 @@ $("#chips").innerHTML=CATS.map(([k,v])=>`<button class="chip${k==="all"?" on":""
 function setCat(k){cat=k;document.querySelectorAll("[data-chip]").forEach(c=>c.classList.toggle("on",c.dataset.chip===k));render()}
 document.querySelectorAll("[data-chip]").forEach(c=>c.onclick=()=>setCat(c.dataset.chip));
 const gal=[[1,"কাচ্চি বিরিয়ানি","linear-gradient(150deg,#fbe3ae,#f2c14e)"],[3,"কয়লার কাবাব","linear-gradient(150deg,#f6c9a8,#e08a4c)"],[5,"সরিষা ইলিশ","linear-gradient(150deg,#cfe4d8,#8fbf9f)"],[8,"ফিরনি ও বোরহানি","linear-gradient(150deg,#fdeec9,#f6c453)"]];
-$("#gallery").innerHTML=gal.map(g=>{const p=DISHES.find(d=>d.id===g[0]);return `<div class="gtile reveal" style="background:${g[2]}">${dishSVG(p,132)}<span>${g[1]}</span></div>`}).join("");
+$("#gallery").innerHTML=gal.map(g=>{const p=DISHES.find(d=>d.id===g[0]);return `<div class="gtile reveal" style="background:${g[2]}">${p.id===1?`<img src="img-biryani.jpg" alt="${p.name}" loading="lazy">`:dishSVG(p,132)}<span>${g[1]}</span></div>`}).join("");
 /* menu render */
 function render(){
  const q=$("#q").value.trim().toLowerCase(),sort=$("#sort").value;

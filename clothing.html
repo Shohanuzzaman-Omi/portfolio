@@ -60,7 +60,7 @@ select.sort{background:var(--card);border:1.5px solid var(--line);border-radius:
 .pcard:hover{transform:translateY(-6px);box-shadow:0 22px 42px #0002;border-color:var(--acc)}
 .pvis{height:185px;position:relative;display:grid;place-items:center;font-size:76px;overflow:hidden}
 .pvis:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff38 0 10px,transparent 10px 22px);opacity:.5}
-.pvis span{position:relative;z-index:2;filter:drop-shadow(0 14px 18px #0003);transition:.4s}
+.pvis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:.5s}.pcard:hover .pvis img{transform:scale(1.08)}.pvis .off,.pvis .rate{z-index:3}.pvis span{position:relative;z-index:2;filter:drop-shadow(0 14px 18px #0003);transition:.4s}
 .pcard:hover .pvis span{transform:scale(1.14) rotate(-4deg)}
 .off{position:absolute;top:13px;left:13px;z-index:3;background:var(--acc);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
 .rate{position:absolute;top:13px;right:13px;z-index:3;background:#fffdf5e8;color:#7a5200;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px}
@@ -144,7 +144,7 @@ footer{margin-top:70px;padding:40px 0 110px;border-top:1px solid var(--line);col
 <div class="cta"><a class="btn" href="#products">কালেকশন দেখুন ↓</a>
 <a class="btn wa" href="https://wa.me/8801323579979?text=আসসালামু%20আলাইকুম!%20পোশাক%20সম্পর্কে%20জানতে%20চাই।" target="_blank" rel="noopener">💬 WhatsApp-এ জিজ্ঞাসা</a></div>
 <div class="trust"><div><b><span data-count="40">০</span>+</b><span>নতুন ডিজাইন</span></div><div><b>৭ দিন</b><span>সাইজ এক্সচেঞ্জ</span></div><div><b>২–৩ দিন</b><span>সারা দেশে ডেলিভারি</span></div></div></div>
-<div class="heroimg"><img src="poster-clothing.jpg" alt="নতুন ফ্যাশন কালেকশন">
+<div class="heroimg"><img src="img-clothing.jpg" alt="নতুন ফ্যাশন কালেকশন">
 <div class="badge b1">📏 সাইজ চার্ট<small>M ৩৮ · L ৪০ · XL ৪২ · XXL ৪৪</small></div><div class="badge b2">↩️ ৭ দিনে এক্সচেঞ্জ<small>সাইজ না মিললে বদলে নিন</small></div></div>
 </div></header>
 <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
@@ -238,7 +238,7 @@ function render(){
   document.getElementById('grid').innerHTML=list.length?list.map(p=>{
     const off=p.old?Math.round((1-p.price/p.old)*100):0;
     const sizes=p.sizes?'<div class="sizes">'+p.sizes.map(z=>'<button class="sz'+(sizeSel[p.id]===z?' on':'')+'" onclick="pickSize('+p.id+',\''+z+'\')">'+z+'</button>').join('')+'</div>':'';
-    return '<div class="pcard"><div class="pvis" style="background:'+p.grad+'">'+(off?'<span class="off">-'+bnNum(off)+'% ছাড়</span>':'')+'<span class="rate">★ '+bnNum(p.rate)+'</span><span>'+p.emoji+'</span></div>'
+    return '<div class="pcard"><div class="pvis" style="background:'+p.grad+'">'+(off?'<span class="off">-'+bnNum(off)+'% ছাড়</span>':'')+'<span class="rate">★ '+bnNum(p.rate)+'</span><img src="img-clothing.jpg" alt="" loading="lazy" style="object-position:'+(15+p.id*9)+'% 50%"></div>'
     +'<div class="pbody"><h3>'+p.name+'</h3><p>'+p.desc+'</p>'+sizes
     +'<div class="pricerow"><span class="price">'+bn(p.price)+'</span>'+(p.old?'<span class="old">'+bn(p.old)+'</span>':'')+'</div>'
     +'<button class="add" onclick="addToCart('+p.id+')">কার্টে যোগ করুন</button></div></div>';

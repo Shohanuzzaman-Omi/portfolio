@@ -81,7 +81,7 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 10px}h2 .serif{font
 .tile{aspect-ratio:4/3.1;display:grid;place-items:center;position:relative;overflow:hidden}
 .tile:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.5);transition:.5s}
 .card:hover .tile:before{transform:scale(1.35)}
-.tile .mini{width:56px;height:104px;border-radius:13px 13px 10px 10px;position:relative;box-shadow:inset -8px 0 14px rgba(0,0,0,.1),0 16px 22px rgba(61,36,48,.2);transition:.4s;z-index:1}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}.tile .badge,.tile .off{z-index:3}.tile .mini{width:56px;height:104px;border-radius:13px 13px 10px 10px;position:relative;box-shadow:inset -8px 0 14px rgba(0,0,0,.1),0 16px 22px rgba(61,36,48,.2);transition:.4s;z-index:1}
 .card:hover .mini{transform:translateY(-7px) rotate(-4deg) scale(1.05)}
 .tile .mini:before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:21px;height:17px;border-radius:5px;background:linear-gradient(#f3d9a4,#c99a3c)}
 .tile .mini:after{content:"গ্লো";position:absolute;top:40%;left:6px;right:6px;background:rgba(255,255,255,.9);border-radius:7px;font-size:11px;font-weight:700;text-align:center;padding:3px 0;color:var(--rose2)}
@@ -183,7 +183,7 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer b{
 <div class="trust"><div><b>২৪–৪৮ ঘণ্টা</b>ঢাকায় ডেলিভারি</div><div><b>৳১,৫০০+</b>অর্ডারে ফ্রি ডেলিভারি</div><div><b>৭ দিন</b>ভুল/ক্ষতিগ্রস্তে বদলি</div></div>
 </div>
 <div class="stage" aria-hidden="true">
-<div class="arch"></div>
+<div class="arch"><img src="img-skincare.jpg" alt="স্কিনকেয়ার সিরাম" style="width:100%;height:100%;object-fit:cover"></div>
 <div class="bottles">
 <div class="bottle" data-l="ক্লিনজার" style="height:150px;background:linear-gradient(160deg,#fff,#f6dbe4)"></div>
 <div class="bottle" data-l="সিরাম" style="height:195px;background:linear-gradient(160deg,#f9c8d8,#e58bab);animation-delay:.6s"></div>
@@ -342,7 +342,7 @@ const FILTERS=[['all','সব পণ্য'],['oily','তৈলাক্ত'],['
 function renderFilters(){$('filters').innerHTML=FILTERS.map(([k,t])=>`<button type="button" class="${filter===k?'on':''}" onclick="setFilter('${k}')">${t}</button>`).join('')}
 function setFilter(f){filter=f;renderFilters();render()}
 function render(){$('grid').innerHTML=PRODUCTS.filter(p=>filter==='all'||p.cat===filter).map(p=>`
-<article class="card"><div class="tile" style="background:${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}<span class="off">−${num(Math.round((1-p.price/p.old)*100))}%</span><div class="mini" style="background:${p.bot}"></div></div>
+<article class="card"><div class="tile" style="background:${p.bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}<span class="off">−${num(Math.round((1-p.price/p.old)*100))}%</span><img src="img-skincare.jpg" alt="" loading="lazy" style="object-position:${15+p.id*8}% 50%"><div class="mini" style="background:${p.bot}"></div></div>
 <div class="cbody"><span class="cat">${p.catBn} ত্বক</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
 <span class="rate"><span class="stars">★★★★★</span> ${p.rate}</span>
 <div class="price">${bn(p.price)}<span class="old">${bn(p.old)}</span></div>
