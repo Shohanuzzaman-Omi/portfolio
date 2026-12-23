@@ -1,322 +1,412 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BrightPath Academy — Live Online Coaching</title>
-<meta name="description" content="Small-batch live online coaching for SSC, HSC and IELTS. Book a free trial class on WhatsApp.">
-<!--
-  Demo sample. To connect the enrollment form to a real Google Sheet:
-  1) Create a Google Sheet, open Extensions > Apps Script, deploy a web app that appends form fields as a row.
-  2) Paste the web-app URL into SHEET_ENDPOINT in the script at the bottom.
-  No database or server is needed. WhatsApp remains the primary contact.
--->
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrightPath Academy — Live Online Coaching for SSC, HSC & IELTS</title>
+<meta name="description" content="Bold live online coaching: small batches, weekly checked tests, free trial class. Book on WhatsApp or via the enrollment form (Google Sheet demo).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#fbf7f0;--paper:#fffdf9;--ink:#2b2118;--muted:#75675a;--line:#e9dfd2;--accent:#0f766e;--accent-dark:#0b5c56;--wa:#1faa55}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;line-height:1.2;letter-spacing:-.01em}
-img{max-width:100%;display:block}
-a{color:inherit}
-.wrap{width:min(1040px,100% - 44px);margin-inline:auto}
-.demo{background:#2b2118;color:#f3e3c3;text-align:center;padding:8px 16px;font-size:12.5px}
-header{position:sticky;top:0;z-index:40;background:rgba(251,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
-.logo{font-family:Georgia,serif;font-size:22px;text-decoration:none}
-.logo em{color:var(--accent);font-style:normal}
-.nav nav{display:none;gap:28px;font-size:15px}
-.nav nav a{text-decoration:none;color:var(--muted);position:relative;padding:4px 0}
-.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:1.5px;width:0;background:var(--accent);transition:width .25s ease}
-.nav nav a:hover{color:var(--ink)}
-.nav nav a:hover::after{width:100%}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 26px;border-radius:999px;border:1px solid transparent;background:var(--wa);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .18s ease,background .18s ease}
-.btn:hover{transform:translateY(-1px);background:#178a45}
-.btn.dark{background:var(--accent)}
-.btn.dark:hover{background:var(--accent-dark)}
-.btn.plain{background:transparent;color:var(--ink);border-color:#d8c9b4}
-.btn.plain:hover{border-color:var(--accent);color:var(--accent);background:transparent}
-.btn.small{min-height:44px;padding:9px 20px;font-size:14.5px}
-section{padding:76px 0}
-.hero{padding:64px 0 76px}
-.hero-grid{display:grid;gap:44px;align-items:center}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:16px}
-h1{font-size:clamp(38px,9vw,60px)}
-h1 em{color:var(--accent)}
-.lead{color:var(--muted);font-size:18.5px;margin:22px 0 32px;max-width:520px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.small-note{color:var(--muted);font-size:14px;margin-top:18px}
-.hero-photo{border-radius:20px;overflow:hidden}
-.hero-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:transform 1.2s ease}
-.hero-photo:hover img{transform:scale(1.03)}
-.caption{color:var(--muted);font-size:13.5px;margin-top:12px}
-h2{font-size:clamp(29px,6vw,40px);margin-bottom:14px}
-.sub{color:var(--muted);max-width:580px;margin-bottom:44px}
-.divider{border:0;border-top:1px solid var(--line)}
-.course{display:grid;gap:8px;padding:30px 0;border-top:1px solid var(--line)}
-.course:last-child{border-bottom:1px solid var(--line)}
-.course h3{font-size:24px}
-.course p{color:var(--muted);max-width:560px}
-.course .meta{font-size:14px;color:var(--muted)}
-.course .price{font-family:Georgia,serif;font-size:22px}
-.course .price span{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
-.course a{color:var(--accent);font-weight:600;text-decoration:none}
-.course a:hover{text-decoration:underline}
-.two{display:grid;gap:44px}
-details{border-top:1px solid var(--line);padding:20px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+:root{--navy:#0b1026;--navy2:#141b3d;--ink:#141a33;--mut:#5b6280;--lime:#b8e62e;--lime2:#8fce00;--vio:#6c4cf1;--cyan:#22c3ee;--pink:#ff5c8a;--amber:#ffb020;--bg:#f4f6ff;--line:#e2e6f5;--wa:#1faa55}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+h1,h2,h3,.sora{font-family:Sora,Inter,sans-serif;line-height:1.12;letter-spacing:-.02em}
+.demo{background:#000;color:#d8ffb0;text-align:center;font-size:13px;padding:8px 14px;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:rgba(11,16,38,.92);backdrop-filter:blur(14px);color:#fff}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{font-family:Sora;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+.logo .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--lime),var(--cyan));display:grid;place-items:center;color:var(--navy);font-size:19px;transform:rotate(-6deg)}
+.logo em{color:var(--lime);font-style:normal}
+.links{display:flex;gap:26px;font-weight:600;color:#c6cbe8}.links a{position:relative;padding:4px 0}.links a:after{content:"";position:absolute;left:0;bottom:0;height:3px;border-radius:9px;width:0;background:var(--lime);transition:.3s}.links a:hover{color:#fff}.links a:hover:after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:14px 26px;font-weight:800;font-size:15.5px;background:var(--lime);color:var(--navy);box-shadow:0 12px 28px rgba(184,230,46,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 18px 36px rgba(184,230,46,.45)}.btn:active{transform:scale(.97)}
+.btn.wa{background:linear-gradient(135deg,#25c05e,#128c4a);color:#fff;box-shadow:0 12px 28px rgba(31,170,85,.35)}
+.btn.vio{background:linear-gradient(135deg,var(--vio),#9b6bff);color:#fff;box-shadow:0 12px 28px rgba(108,76,241,.38)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);box-shadow:none}.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn.darkline{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.btn.darkline:hover{border-color:var(--vio);color:var(--vio)}
+.btn.small{padding:10px 18px;border-radius:13px;font-size:14px}
+/* HERO */
+.hero{position:relative;color:#fff;padding:70px 0 84px;background:radial-gradient(640px 420px at 88% -5%,rgba(108,76,241,.55),transparent 62%),radial-gradient(520px 380px at -5% 100%,rgba(34,195,238,.32),transparent 60%),linear-gradient(155deg,var(--navy),var(--navy2) 60%,#1d1450);overflow:hidden}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(75% 75% at 50% 40%,#000,transparent)}
+.orb{position:absolute;border-radius:50%;filter:blur(1px);animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-18px)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(184,230,46,.2)}}
+h1{font-size:clamp(40px,6vw,68px);font-weight:800;margin:20px 0 16px}
+h1 .hl{position:relative;color:var(--lime);white-space:nowrap}
+h1 .hl svg{position:absolute;left:0;bottom:-8px;width:100%}
+.lead{font-size:18px;color:#c6cbe8;max-width:33em;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.avatars{display:flex;align-items:center;gap:13px;margin-top:30px;color:#c6cbe8;font-size:14px}
+.avs{display:flex}.avs span{width:38px;height:38px;border-radius:50%;border:3px solid var(--navy2);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--navy);margin-left:-9px}.avs span:first-child{margin:0}
+.stars{color:var(--amber);letter-spacing:2px}
+/* dashboard mock */
+.dash{position:relative}
+.dashcard{background:rgba(255,255,255,.97);color:var(--ink);border-radius:26px;padding:24px;box-shadow:0 34px 70px rgba(0,0,0,.42);transform:rotate(1.2deg);transition:.45s}
+.dashcard:hover{transform:rotate(0) translateY(-5px)}
+.dashhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.live{background:#ffe3ec;color:#c21847;font-weight:800;font-size:12px;border-radius:999px;padding:4px 11px;display:inline-flex;gap:6px;align-items:center}
+.live i{width:7px;height:7px;border-radius:50%;background:#ff2e63;animation:pulse 1.2s infinite}
+.classrow{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:11px;transition:.25s}
+.classrow:hover{transform:translateX(6px);border-color:var(--vio)}
+.classrow .ic{width:48px;height:48px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:22px}
+.classrow b{display:block;line-height:1.3}.classrow span{color:var(--mut);font-size:13px}
+.classrow .join{margin-left:auto;flex:none;background:var(--navy);color:#fff;border-radius:11px;padding:8px 14px;font-weight:700;font-size:13px}
+.progress{margin-top:17px}.progress .row{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.bar{height:11px;background:#e8ebfa;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--vio),var(--cyan),var(--lime));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.chipfloat{position:absolute;background:#fff;color:var(--ink);border-radius:17px;padding:12px 16px;box-shadow:0 22px 44px rgba(0,0,0,.35);font-size:13.5px;animation:float 7s ease-in-out infinite;z-index:2}
+.chipfloat b{display:block;font-size:15px}
+.cf1{top:-24px;right:-8px}.cf2{bottom:-24px;left:-14px;animation-delay:1.5s}
+/* marquee + stats */
+.marquee{background:var(--lime);color:var(--navy);overflow:hidden;padding:12px 0;transform:rotate(-.7deg) scale(1.02);font-family:Sora;font-weight:800}
+.mq{display:flex;gap:42px;width:max-content;animation:mq 24s linear infinite;white-space:nowrap}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:80px 0 12px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;font-weight:800;color:var(--vio);margin:0 0 10px}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;margin:0 0 12px}
+h2 .hl{background:linear-gradient(transparent 62%,rgba(184,230,46,.75) 62%);padding:0 4px}
+.sub{color:var(--mut);max-width:42em;margin:0 0 36px;font-size:17px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-6px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center;transition:.3s}
+.stat:hover{transform:translateY(-7px) rotate(-.6deg);box-shadow:0 24px 44px rgba(20,26,51,.13)}
+.stat b{font-family:Sora;font-size:38px;display:block;line-height:1.1}.stat span{color:var(--mut);font-size:14px;font-weight:600}
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course{border-radius:26px;padding:30px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:.4s cubic-bezier(.2,.8,.2,1)}
+.course:hover{transform:translateY(-10px) rotate(-.5deg);box-shadow:0 32px 56px rgba(20,26,51,.3)}
+.course:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.14);top:-90px;right:-70px;transition:.5s}
+.course:hover:before{transform:scale(1.45)}
+.course .tag{align-self:flex-start;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.course h3{font-size:26px;margin:16px 0 8px}.course p{color:rgba(255,255,255,.88);margin:0 0 16px;flex:1}
+.course ul{list-style:none;padding:0;margin:0 0 20px}.course li{padding:5px 0;font-weight:600;font-size:14.5px}.course li:before{content:"✓ ";color:var(--lime);font-weight:800}
+.course .price{font-family:Sora;font-size:31px;font-weight:800}.course .price span{font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
+.course .btn{margin-top:16px;width:100%;position:relative;z-index:1}
+.c1{background:linear-gradient(155deg,#6c4cf1,#4326b8)}.c2{background:linear-gradient(155deg,#0e9bb5,#075e75)}.c3{background:linear-gradient(155deg,#ff5c8a,#c21847)}
+/* tabs */
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 20px;font-weight:800;transition:.22s}
+.tabs button:hover{border-color:var(--vio);transform:translateY(-2px)}
+.tabs button.on{background:var(--navy);color:var(--lime);border-color:var(--navy);box-shadow:0 12px 26px rgba(11,16,38,.3)}
+.tabpanel{display:none;background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px}
+.tabpanel.on{display:block;animation:pop .45s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.week{border-radius:20px;padding:22px;transition:.3s}.week:hover{transform:translateY(-5px)}
+.week b{font-family:Sora;display:block;margin-bottom:7px}.week ul{margin:0;padding-left:18px;color:var(--mut);font-size:14.5px}.week li{margin:4px 0}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why .w{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;transition:.32s}
+.why .w:hover{transform:translateY(-8px);box-shadow:0 26px 46px rgba(20,26,51,.14);border-color:transparent}
+.why .ic{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;font-size:25px;margin-bottom:14px;transition:.35s}
+.why .w:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.why h3{margin:0 0 6px;font-size:18px}.why p{margin:0;color:var(--mut);font-size:14.5px}
+/* pricing */
+.toggle{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin-bottom:30px}
+.toggle button{border:0;background:transparent;border-radius:999px;padding:9px 22px;font-weight:800;color:var(--mut);transition:.25s}
+.toggle button.on{background:var(--navy);color:var(--lime)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.plan{background:#fff;border:2px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column;transition:.35s;position:relative}
+.plan:hover{transform:translateY(-8px);box-shadow:0 28px 50px rgba(20,26,51,.15)}
+.plan.hot{background:linear-gradient(165deg,var(--navy),#241a5e);color:#fff;border-color:transparent;transform:scale(1.03)}
+.plan.hot:hover{transform:scale(1.03) translateY(-8px)}
+.plan .pop{position:absolute;top:-15px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--lime);color:var(--navy);font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 15px;white-space:nowrap}
+.plan h3{margin:0;font-size:21px}.plan .for{color:var(--mut);margin:5px 0 18px;font-size:14.5px}.plan.hot .for{color:#c6cbe8}
+.amount{font-family:Sora;font-size:42px;font-weight:800;line-height:1}.amount span{font-size:14px;color:var(--mut);font-weight:600}.plan.hot .amount span{color:#c6cbe8}
+.save{color:var(--lime2);font-weight:800;font-size:13.5px;min-height:20px;margin-top:5px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}.plan li{padding:7px 0;border-top:1px dashed var(--line);font-size:15px}
+.plan.hot li{border-color:rgba(255,255,255,.18)}.plan li:before{content:"✓ ";font-weight:800;color:var(--lime2)}.plan.hot li:before{color:var(--lime)}
+.plan .btn{width:100%}
+/* reviews */
+.reviewwrap{background:linear-gradient(140deg,var(--navy),#241a5e);border-radius:30px;padding:46px 40px;color:#fff;position:relative;overflow:hidden;text-align:center}
+.reviewwrap:before{content:"“";position:absolute;font-family:Sora;font-size:220px;color:rgba(184,230,46,.16);top:-50px;left:18px;line-height:1}
+.review{display:none;max-width:720px;margin:auto;position:relative}.review.on{display:block;animation:pop .5s}
+.review q{font-family:Sora;font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.45}
+.review .who{margin-top:18px;color:#c6cbe8}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:26px;position:relative}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:rgba(255,255,255,.35);padding:0;transition:.3s}.dots button.on{width:32px;background:var(--lime)}
+/* enroll */
+.enroll{display:grid;grid-template-columns:.92fr 1.08fr;gap:26px;align-items:start}
+.way{border-radius:26px;padding:32px;color:#fff;margin-bottom:20px;transition:.3s}
+.way:hover{transform:translateY(-5px)}
+.way h3{margin:0 0 8px;font-size:23px}.way p{margin:0 0 18px;color:rgba(255,255,255,.88)}
+.way .step{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:28px;padding:34px;box-shadow:0 26px 52px rgba(20,26,51,.1)}
+.formcard h3{margin:0 0 4px;font-size:24px}.formcard .hint{color:var(--mut);margin:0 0 8px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label{display:block;font-size:13.5px;font-weight:800;margin:16px 0 6px}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:#fbfcff;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--vio);box-shadow:0 0 0 4px rgba(108,76,241,.16);background:#fff}
+.err{color:#c21847;font-size:13px;display:none;margin-top:4px;font-weight:600}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 15px;font-weight:700;transition:.2s}
+.slots button:hover{border-color:var(--vio);transform:translateY(-2px)}
+.slots button.on{background:var(--vio);color:#fff;border-color:var(--vio);box-shadow:0 10px 22px rgba(108,76,241,.35)}
+.formcard .btn{width:100%;margin-top:24px}
+.sheetdemo{display:none;margin-top:22px;border:2px solid #cfe5d4;border-radius:18px;overflow:hidden}
+.sheetdemo.show{display:block;animation:pop .45s}
+.sheetdemo .bar{background:#e6f4ea;color:#14532d;font-weight:800;font-size:13.5px;padding:11px 16px}
+.sheetdemo table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.sheetdemo th,.sheetdemo td{text-align:left;padding:10px 16px;border-bottom:1px solid #eef3ee;word-break:break-word}
+.sheetdemo th{color:var(--mut);width:34%}.sheetdemo .pad{padding:16px;background:#fff}.sheetdemo .pad .btn{width:100%}
+/* faq */
+details{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px;transition:.25s}
+details[open]{border-color:var(--vio);box-shadow:0 16px 34px rgba(108,76,241,.13)}
+summary{cursor:pointer;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400;transition:transform .25s ease}
-details[open] summary::after{transform:rotate(45deg)}
-details p,details ul{color:var(--muted);margin-top:12px;font-size:16px}
-details ul{padding-left:20px}
-details li{margin:5px 0}
-.plans{display:grid;gap:18px}
-.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px;transition:border-color .2s ease,transform .2s ease}
-.plan:hover{border-color:#c9b797;transform:translateY(-2px)}
-.plan h3{font-size:21px}
-.plan .for{color:var(--muted);font-size:15px;margin:6px 0 22px}
-.plan .amount{font-family:Georgia,serif;font-size:38px;line-height:1}
-.plan .amount span{font-family:system-ui,sans-serif;font-size:14.5px;color:var(--muted)}
-.plan ul{list-style:none;margin:24px 0 28px;color:var(--muted);font-size:15.5px}
-.plan li{padding:7px 0;border-top:1px dashed var(--line)}
-.plan li:first-child{border-top:0}
-.plan .tag{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
-blockquote{max-width:760px}
-blockquote p{font-family:Georgia,serif;font-size:clamp(22px,5vw,30px);line-height:1.45}
-blockquote footer{color:var(--muted);margin-top:22px;font-size:15px}
-.order{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:36px 26px}
-.ways{display:grid;gap:18px;margin:34px 0 8px}
-.way{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--bg)}
-.way h3{font-size:20px;margin-bottom:8px}
-.way p{color:var(--muted);font-size:15.5px}
-.way .step{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
-form{margin-top:36px}
-label{display:block;font-size:14px;font-weight:600;margin:20px 0 8px}
-input,select,textarea{width:100%;min-height:52px;padding:13px 15px;border:1px solid #d8c9b4;border-radius:12px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
-textarea{min-height:auto}
-input:focus,select:focus,textarea:focus{outline:2px solid rgba(15,118,110,.25);border-color:var(--accent)}
-form .btn{width:100%;margin-top:26px}
-.sheet-demo{display:none;margin-top:28px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.sheet-demo.show{display:block}
-.sheet-demo .bar{background:#eef6f1;color:#14532d;font-size:13.5px;font-weight:600;padding:11px 16px;border-bottom:1px solid var(--line)}
-.sheet-demo table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
-.sheet-demo th,.sheet-demo td{text-align:left;padding:11px 16px;border-bottom:1px solid #f0e8da;vertical-align:top;word-break:break-word}
-.sheet-demo th{color:var(--muted);font-weight:600;width:34%}
-.sheet-demo tr:last-child td,.sheet-demo tr:last-child th{border-bottom:0}
-footer.site{border-top:1px solid var(--line);padding:40px 0 120px;color:var(--muted);font-size:14px;text-align:center}
-.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:50}
-.sticky a{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(43,33,24,.22)}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-@media(min-width:760px){
-  section{padding:104px 0}
-  .hero{padding:88px 0 104px}
-  .hero-grid{grid-template-columns:1.05fr .95fr;gap:64px}
-  .course{grid-template-columns:1fr auto;align-items:center;column-gap:48px}
-  .course .side{text-align:right;display:grid;gap:10px;justify-items:end}
-  .two{grid-template-columns:1fr 1fr;gap:64px}
-  .plans{grid-template-columns:repeat(3,1fr)}
-  .ways{grid-template-columns:1fr 1fr}
-  .order{padding:52px}
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
-  .sticky{display:none}
-  footer.site{padding-bottom:44px}
+summary:after{content:"+";color:var(--vio);font-size:24px;line-height:1;transition:.3s}details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);margin:10px 0 2px}
+.batch{margin-top:70px;border-radius:30px;padding:42px;background:radial-gradient(420px 260px at 92% 0,rgba(184,230,46,.35),transparent),linear-gradient(130deg,#241a5e,var(--navy));color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.batch h2{color:#fff;margin:0 0 8px}.batch p{color:#c6cbe8;margin:0}
+.count{display:flex;gap:10px;justify-content:flex-end}.count div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;width:76px;padding:12px 0;text-align:center}
+.count b{font-family:Sora;font-size:27px;display:block;line-height:1.1;color:var(--lime)}.count span{font-size:11.5px;color:#c6cbe8}
+footer{margin-top:84px;background:var(--navy);color:#aab1d6;padding:54px 0 120px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer b{color:#fff}footer a{display:block;margin:7px 0}footer a:hover{color:var(--lime)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--navy);color:#fff;border:1px solid rgba(184,230,46,.5);border-radius:999px;padding:13px 24px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 18px 38px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sticky{display:none}
+@media(max-width:980px){.courses,.plans,.weeks{grid-template-columns:1fr}.why,.stats{grid-template-columns:repeat(2,1fr)}.enroll,.batch{grid-template-columns:1fr}.count{justify-content:flex-start}.plan.hot{transform:none}.plan.hot:hover{transform:translateY(-8px)}}
+@media(max-width:760px){
+ .links{display:none}.hero{padding:44px 0 64px}.hero-grid{grid-template-columns:1fr;gap:52px}
+ .cf1{right:2px}.cf2{left:2px}.cta .btn{flex:1;padding:14px 10px}
+ section{padding:56px 0 8px}.tabpanel,.formcard{padding:24px 20px}.reviewwrap{padding:36px 20px}.batch{padding:30px 22px}
+ .fgrid{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+ .sticky a{flex:1;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:18px;font-weight:800;box-shadow:0 18px 38px rgba(11,16,38,.4)}
+ .sticky .a1{background:var(--lime);color:var(--navy)}.sticky .a2{background:linear-gradient(135deg,#25c05e,#128c4a);color:#fff}
 }
-@media(min-width:900px){.nav nav{display:flex}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-</head>
-<body>
-<div class="demo">Demo sample — BrightPath Academy is fictional. Names, prices and reviews are examples to replace with your own.</div>
-
+@media(max-width:400px){.wrap{padding:0 14px}.why,.stats{gap:12px}.stat b{font-size:30px}.count div{width:64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="demo">⚡ Demo sample — BrightPath Academy is fictional. Names, prices &amp; reviews are examples to replace with your own.</div>
 <header><div class="wrap nav">
-  <a class="logo" href="#">Bright<em>Path</em> Academy</a>
-  <nav><a href="#courses">Courses</a><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-  <a class="btn small" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Free trial class</a>
+<a class="logo" href="#"><span class="mark">↗</span>Bright<em>Path</em></a>
+<nav class="links"><a href="#courses">Courses</a><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" href="#enroll">Free trial class →</a>
 </div></header>
 
-<div class="hero"><div class="wrap hero-grid">
-  <div class="reveal">
-    <p class="eyebrow">Live online coaching · SSC · HSC · IELTS</p>
-    <h1>Small classes.<br>Real teachers.<br><em>Better results.</em></h1>
-    <p class="lead">We teach in batches of at most 25 students, check your homework every week, and tell you honestly where you stand before the exam — not after it.</p>
-    <div class="cta-row">
-      <a class="btn" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Book a free trial on WhatsApp</a>
-      <a class="btn plain" href="#courses">See courses</a>
-    </div>
-    <p class="small-note">No payment for the trial. Join from a phone or laptop, in the evening.</p>
-  </div>
-  <figure class="reveal">
-    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=80" alt="Students studying together with laptops"></div>
-    <figcaption class="caption">4,800+ students taught · recordings available for 7 days after every class</figcaption>
-  </figure>
+<div class="hero"><div class="gridbg"></div>
+<div class="orb" style="width:74px;height:74px;background:rgba(184,230,46,.5);top:70px;left:3%"></div>
+<div class="orb" style="width:44px;height:44px;background:rgba(255,92,138,.55);bottom:90px;left:44%;animation-delay:2s"></div>
+<div class="wrap hero-grid">
+<div>
+<span class="pill"><span class="dot"></span> LIVE ONLINE · SSC · HSC · IELTS · Batch of max 25</span>
+<h1>Small classes.<br>Real teachers.<br><span class="hl">Better results.<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9 Q 60 2 110 7 T 198 5" fill="none" stroke="#ff5c8a" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
+<p class="lead">Live evening classes, homework checked every week, and an honest report on where you stand — <b style="color:#fff">before</b> the exam, not after it.</p>
+<div class="cta">
+<a class="btn" href="#enroll">🎓 Book a FREE trial</a>
+<a class="btn ghost" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">💬 WhatsApp us</a>
+</div>
+<div class="avatars"><div class="avs"><span style="background:#ffd9e4">SA</span><span style="background:#c9f2ff">RI</span><span style="background:#e4ffb8">TA</span><span style="background:#e2d9ff">+</span></div>
+<div><span class="stars">★★★★★</span> <b style="color:#fff">4.9/5</b> from students &amp; guardians<br><span style="font-size:13px">4,800+ students taught · sample figures</span></div></div>
+</div>
+<div class="dash">
+<div class="chipfloat cf1"><b>🏆 GPA 5.00</b>HSC result · sample</div>
+<div class="chipfloat cf2"><b>✅ Homework checked</b>Feedback within 24h</div>
+<div class="dashcard">
+<div class="dashhead"><b class="sora" style="font-size:18px">Today's live classes</b><span class="live"><i></i>LIVE</span></div>
+<div class="classrow"><span class="ic" style="background:#e2d9ff">📐</span><div><b>HSC Higher Math</b><span>7:00 PM · Chapter 7 · 18 students</span></div><span class="join">Join</span></div>
+<div class="classrow"><span class="ic" style="background:#ffe3ec">🇬🇧</span><div><b>IELTS Writing Task 2</b><span>8:15 PM · Personal feedback</span></div><span class="join">Join</span></div>
+<div class="classrow"><span class="ic" style="background:#e4ffb8">🧪</span><div><b>SSC Physics</b><span>9:00 PM · Weekly model test</span></div><span class="join">Join</span></div>
+<div class="progress"><div class="row"><span>Your syllabus progress</span><span id="progPct">0%</span></div>
+<div class="bar"><i id="progBar"></i></div>
+<p style="margin:9px 0 0;color:var(--mut);font-size:13px">Recordings stay available for 7 days after every class.</p></div>
+</div></div>
 </div></div>
 
-<section id="courses" style="padding-top:0"><div class="wrap reveal">
-  <h2>Courses</h2>
-  <p class="sub">Three courses, done properly. Every one includes live classes, recordings, lecture sheets and weekly tests.</p>
+<div class="marquee"><div class="mq" id="mq"></div></div>
 
-  <article class="course">
-    <div><h3>HSC Board Exam Course</h3>
-      <p>Full syllabus for Science, Humanities and Business Studies, with chapter-wise classes and board-standard model tests.</p>
-      <p class="meta">16 weeks · 4 evenings a week · all groups</p></div>
-    <div class="side"><p class="price">৳1,500 <span>/ month</span></p><a href="#enroll" data-course="HSC Board Exam Course">Enroll →</a></div>
-  </article>
+<main class="wrap">
+<section style="padding-top:56px"><div class="stats">
+<div class="stat reveal"><b style="color:var(--vio)" data-count="4800" data-suffix="+">0</b><span>Students taught</span></div>
+<div class="stat reveal"><b style="color:#0e9bb5" data-count="25" data-prefix="≤ ">0</b><span>Students per batch</span></div>
+<div class="stat reveal"><b style="color:var(--pink)" data-count="92" data-suffix="%">0</b><span>A+ / GPA 5 rate*</span></div>
+<div class="stat reveal"><b style="color:var(--lime2)" data-count="7" data-suffix=" days">0</b><span>Class recordings</span></div>
+</div><p style="color:var(--mut);font-size:13px;margin:12px 2px 0">*Sample figures for this demo — replace with your academy's verified results.</p></section>
 
-  <article class="course">
-    <div><h3>SSC Foundation Course</h3>
-      <p>Strong basics in Math, English, Science and ICT for Class 9–10, so the final months are revision — not panic.</p>
-      <p class="meta">24 weeks · 5 evenings a week</p></div>
-    <div class="side"><p class="price">৳1,200 <span>/ month</span></p><a href="#enroll" data-course="SSC Foundation Course">Enroll →</a></div>
-  </article>
-
-  <article class="course">
-    <div><h3>IELTS Intensive</h3>
-      <p>All four modules, with personal feedback on every writing task and weekly speaking mock tests.</p>
-      <p class="meta">8 weeks · 3 evenings a week · Band 7+ target</p></div>
-    <div class="side"><p class="price">৳6,500 <span>/ full course</span></p><a href="#enroll" data-course="IELTS Intensive">Enroll →</a></div>
-  </article>
+<section id="courses"><p class="eyebrow reveal">Courses</p>
+<h2 class="reveal">Three courses. <span class="hl">Done properly.</span></h2>
+<p class="sub reveal">Every course includes live classes, recordings, lecture sheets and weekly checked tests. Pick yours and start with a free trial.</p>
+<div class="courses">
+<article class="course c1 reveal"><span class="tag">Most popular</span><h3>HSC Board Exam Course</h3>
+<p>Full syllabus for Science, Humanities &amp; Business Studies — chapter-wise classes plus board-standard model tests.</p>
+<ul><li>16 weeks · 4 evenings / week</li><li>All groups covered</li><li>6 full model tests</li></ul>
+<div class="price">৳1,500 <span>/ month</span></div>
+<button class="btn" onclick="pick('HSC Board Exam Course')">Start free trial →</button></article>
+<article class="course c2 reveal"><span class="tag">Class 9–10</span><h3>SSC Foundation Course</h3>
+<p>Strong basics in Math, English, Science &amp; ICT — so the final months are revision, not panic.</p>
+<ul><li>24 weeks · 5 evenings / week</li><li>Chapter-wise weekly tests</li><li>Guardian progress reports</li></ul>
+<div class="price">৳1,200 <span>/ month</span></div>
+<button class="btn" onclick="pick('SSC Foundation Course')">Start free trial →</button></article>
+<article class="course c3 reveal"><span class="tag">Band 7+ target</span><h3>IELTS Intensive</h3>
+<p>All four modules, personal feedback on every writing task, and weekly speaking mock tests.</p>
+<ul><li>8 weeks · 3 evenings / week</li><li>Writing checked line-by-line</li><li>Speaking mocks with examiner</li></ul>
+<div class="price">৳6,500 <span>/ full course</span></div>
+<button class="btn" onclick="pick('IELTS Intensive')">Start free trial →</button></article>
 </div></section>
 
-<hr class="divider wrap" style="width:min(1040px,100% - 44px)">
+<section id="curriculum"><p class="eyebrow reveal">Curriculum</p>
+<h2 class="reveal">No vague promises — <span class="hl">see the roadmap</span></h2>
+<p class="sub reveal">Tap a course to see exactly what happens, week by week.</p>
+<div class="tabs" id="tabs"></div><div id="tabPanels"></div></section>
 
-<section id="curriculum"><div class="wrap two reveal">
-  <div>
-    <h2>What you will learn</h2>
-    <p class="sub" style="margin-bottom:0">The HSC roadmap, week by week. No vague promises — tap a phase to see what is inside. The same structure, adjusted, runs in our other courses.</p>
-  </div>
-  <div>
-    <details open><summary>Weeks 1–2 · Foundation</summary>
-      <ul><li>Diagnostic test in every subject</li><li>A personal map of your weak topics</li><li>How board examiners actually mark answers</li></ul></details>
-    <details><summary>Weeks 3–12 · Chapter mastery</summary>
-      <ul><li>Chapter-by-chapter live classes</li><li>Lecture sheets and past board questions</li><li>Weekly model test, checked with comments</li></ul></details>
-    <details><summary>Weeks 13–16 · Revision &amp; model tests</summary>
-      <ul><li>Three rounds of full-syllabus revision</li><li>Six timed, board-standard model tests</li><li>A personal plan for the final month</li></ul></details>
-  </div>
+<section><p class="eyebrow reveal">Why BrightPath</p>
+<h2 class="reveal">Built for <span class="hl">real progress</span></h2>
+<div class="why">
+<div class="w reveal"><div class="ic" style="background:#e2d9ff">👥</div><h3>Max 25 per batch</h3><p>Small enough that the teacher knows your name — and your weak chapters.</p></div>
+<div class="w reveal"><div class="ic" style="background:#ffe3ec">📝</div><h3>Checked every week</h3><p>Model tests and homework returned with comments, not just marks.</p></div>
+<div class="w reveal"><div class="ic" style="background:#e4ffb8">📱</div><h3>Guardian reports</h3><p>Attendance, marks and mentor notes on WhatsApp every two weeks.</p></div>
+<div class="w reveal"><div class="ic" style="background:#c9f2ff">🎥</div><h3>Never miss a class</h3><p>Every live class is recorded and available for 7 days, phone-friendly.</p></div>
 </div></section>
 
-<section id="pricing" style="padding-top:0"><div class="wrap reveal">
-  <h2>Pricing</h2>
-  <p class="sub">Monthly, with no hidden charges. Pay by bKash, Nagad or bank transfer. Leave anytime.</p>
-  <div class="plans">
-    <div class="plan"><h3>Starter</h3><p class="for">Live classes and recordings.</p>
-      <p class="amount">৳990 <span>/ month</span></p>
-      <ul><li>Live classes, all subjects</li><li>Recordings for 7 days</li><li>Lecture sheets &amp; notes</li></ul>
-      <a class="btn plain" href="#enroll" data-plan="Starter">Choose Starter</a></div>
-    <div class="plan"><p class="tag">Most students choose this</p><h3>Pro</h3><p class="for">The complete exam package.</p>
-      <p class="amount">৳1,500 <span>/ month</span></p>
-      <ul><li>Everything in Starter</li><li>Weekly checked model tests</li><li>Homework feedback</li><li>Guardian progress reports</li></ul>
-      <a class="btn dark" href="#enroll" data-plan="Pro">Choose Pro</a></div>
-    <div class="plan"><h3>1-to-1 Mentoring</h3><p class="for">Private sessions around your weak spots.</p>
-      <p class="amount">৳4,000 <span>/ month</span></p>
-      <ul><li>Everything in Pro</li><li>8 private sessions a month</li><li>Custom revision plan</li></ul>
-      <a class="btn plain" href="#enroll" data-plan="1-to-1 Mentoring">Choose Mentoring</a></div>
-  </div>
+<section id="pricing"><p class="eyebrow reveal">Pricing</p>
+<h2 class="reveal">Honest pricing, <span class="hl">no hidden charges</span></h2>
+<p class="sub reveal">Pay by bKash, Nagad or bank transfer. Leave anytime. First 7 days: full refund.</p>
+<div class="toggle" id="billToggle">
+<button type="button" class="on" onclick="setBill('m',this)">Monthly</button>
+<button type="button" onclick="setBill('c',this)">Full course −20%</button></div>
+<div class="plans" id="plans"></div></section>
+
+<section><div class="reviewwrap reveal"><p class="eyebrow" style="color:var(--lime)">Student Stories · sample reviews</p>
+<div id="reviews"></div><div class="dots" id="dots"></div></div></section>
+
+<div class="batch reveal"><div><p class="eyebrow" style="color:var(--lime)">Next batch starts soon</p>
+<h2>Seats fill fast — max 25 per batch</h2><p>Book your free trial today and sit in a real class before you pay anything.</p></div>
+<div><div class="count"><div><b id="cdD">0</b><span>days</span></div><div><b id="cdH">0</b><span>hours</span></div><div><b id="cdM">0</b><span>mins</span></div><div><b id="cdS">0</b><span>secs</span></div></div>
+<a class="btn" href="#enroll" style="margin-top:18px;width:100%">Claim my free trial →</a></div></div>
+
+<section id="enroll"><p class="eyebrow reveal">Enroll</p>
+<h2 class="reveal">Book your <span class="hl">free trial</span> in 1 minute</h2>
+<p class="sub reveal">Two easy ways — both reach the same person: us. No database, no server to maintain.</p>
+<div class="enroll">
+<div>
+<div class="way reveal" style="background:linear-gradient(150deg,#128c4a,#0b5c30)"><span class="step">⚡ Fastest</span>
+<h3>1 · WhatsApp</h3><p>Message us and book your trial in one chat. We reply within a few hours, 9 am – 10 pm.</p>
+<a class="btn" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">💬 Chat on WhatsApp</a></div>
+<div class="way reveal" style="background:linear-gradient(150deg,var(--vio),#4326b8)"><span class="step">📊 No database needed</span>
+<h3>2 · Form → Google Sheet</h3><p>Prefer a form? Each submission lands as a new row in the academy's own Google Sheet, with a WhatsApp notification to follow up. Try the demo — submit and see your row appear.</p>
+<p style="margin:0;font-size:14px;opacity:.9">Demo number: wa.me/8801323579979</p></div>
+</div>
+<form class="formcard reveal" id="enrollForm" novalidate>
+<h3>🎓 Free trial booking</h3><p class="hint">Fill this in — we confirm your seat on WhatsApp.</p>
+<div class="fgrid">
+<div><label for="fName">Your name *</label><input id="fName" autocomplete="name" placeholder="e.g. Ariful Islam"><span class="err" id="err-fName">Please enter your name.</span></div>
+<div><label for="fPhone">WhatsApp number *</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"><span class="err" id="err-fPhone">Enter a valid 11-digit number (01…).</span></div>
+<div><label for="fCourse">Course</label><select id="fCourse">
+<option>HSC Board Exam Course</option><option>SSC Foundation Course</option><option>IELTS Intensive</option><option>Not sure — please guide me</option></select></div>
+<div><label for="fPlan">Plan</label><select id="fPlan">
+<option>Free trial first</option><option>Starter</option><option>Pro</option><option>1-to-1 Mentoring</option></select></div>
+</div>
+<label>Preferred trial time</label>
+<div class="slots" id="slots"></div>
+<label for="fMsg">Anything we should know? <span style="color:var(--mut);font-weight:600">(optional)</span></label>
+<textarea id="fMsg" rows="3" placeholder="Your college / school, exam year, weak subjects…"></textarea>
+<button class="btn vio" type="submit">Submit &amp; book my free trial →</button>
+<p class="hint" style="text-align:center;margin-top:12px">Demo form — submitting previews your Google Sheet row, then offers WhatsApp confirmation.</p>
+<div class="sheetdemo" id="sheetDemo" aria-live="polite"></div>
+</form>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap reveal">
-  <blockquote>
-    <p>“I joined three months before my HSC with weak English and ICT. The weekly tests showed me exactly what to fix. I finished with GPA 5.00.”</p>
-    <footer>Sadia Afrin — HSC, Humanities · one of 4,800+ students</footer>
-  </blockquote>
+<section id="faq"><p class="eyebrow reveal">FAQ</p>
+<h2 class="reveal">Questions? <span class="hl">Answered.</span></h2><div style="margin-top:26px">
+<details class="reveal"><summary>How do live classes work?</summary><p>Evening classes on Zoom or Google Meet. The link arrives in your batch WhatsApp group, and the recording stays available for 7 days.</p></details>
+<details class="reveal"><summary>Can I join from a phone?</summary><p>Yes — most of our students do. A laptop helps for IELTS writing practice, but it is not required.</p></details>
+<details class="reveal"><summary>What if it is not right for me?</summary><p>Start with the free trial — no payment, no obligation. On monthly plans we refund in full within the first 7 days.</p></details>
+<details class="reveal"><summary>Do guardians get updates?</summary><p>On Pro and Mentoring plans, yes — test marks, attendance and mentor notes every two weeks on WhatsApp.</p></details>
+<details class="reveal"><summary>How do I pay?</summary><p>bKash, Nagad or bank transfer, monthly or full-course. Details are shared on WhatsApp after your trial class.</p></details>
 </div></section>
+</main>
 
-<section id="enroll" style="padding-top:0"><div class="wrap reveal">
-  <div class="order">
-    <h2>Enroll in two simple ways</h2>
-    <p class="sub" style="margin-bottom:0">Whichever is easier for you. Both reach the same person — us.</p>
-    <div class="ways">
-      <div class="way"><p class="step">Fastest</p><h3>1 · WhatsApp</h3>
-        <p>Message us and book your free trial class in one chat. We reply within a few hours, 9 am – 10 pm.</p>
-        <p style="margin-top:18px"><a class="btn" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Chat on WhatsApp</a></p></div>
-      <div class="way"><p class="step">No database needed</p><h3>2 · Enrollment form → Google Sheet</h3>
-        <p>Prefer a form? Each submission is saved as a new row in the academy's own Google Sheet, and we get a WhatsApp notification to follow up. Simple for you, easy for us to track — no server, no database to maintain.</p></div>
-    </div>
+<footer><div class="wrap cols">
+<div><b class="sora" style="font-size:20px">BrightPath Academy</b><p>Live online coaching for SSC, HSC &amp; IELTS. Small batches, checked homework, honest reports.</p></div>
+<div><b>Explore</b><a href="#courses">Courses</a><a href="#curriculum">Curriculum</a><a href="#pricing">Pricing</a><a href="#enroll">Free trial</a></div>
+<div><b>Contact</b><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp: wa.me/8801323579979</a><span>Dhaka, Bangladesh (sample)</span></div>
+</div><div class="wrap" style="margin-top:30px;font-size:13px">Demo sample for illustration only — not a real academy, and no enrollment is being taken. Replace all names, prices, results and reviews with your own before publishing.</div></footer>
 
-    <form id="enrollForm">
-      <div class="form-grid">
-        <div><label for="fName">Your name</label><input id="fName" required placeholder="e.g. Ariful Islam"></div>
-        <div><label for="fPhone">WhatsApp number</label><input id="fPhone" type="tel" required placeholder="01XXXXXXXXX"></div>
-        <div><label for="fCourse">Course</label>
-          <select id="fCourse"><option>HSC Board Exam Course</option><option>SSC Foundation Course</option><option>IELTS Intensive</option><option>Not sure — please guide me</option></select></div>
-        <div><label for="fPlan">Plan</label>
-          <select id="fPlan"><option>Free trial first</option><option>Starter</option><option>Pro</option><option>1-to-1 Mentoring</option></select></div>
-      </div>
-      <label for="fMsg">Anything we should know? <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-      <textarea id="fMsg" rows="3" placeholder="Your college, exam year, weak subjects…"></textarea>
-      <button class="btn dark" type="submit">Submit enrollment</button>
-      <p class="small-note" style="text-align:center">Demo form — submitting shows how your entry would appear in the Google Sheet, then offers to send it on WhatsApp too.</p>
-    </form>
-
-    <div class="sheet-demo" id="sheetDemo" aria-live="polite">
-      <div class="bar">✓ Saved to Google Sheet — “Enrollments” (demo preview)</div>
-      <table id="sheetTable"></table>
-      <div style="padding:18px;background:#fff"><a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener" style="width:100%">Also send this on WhatsApp →</a></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="faq" style="padding-top:0"><div class="wrap two reveal">
-  <div><h2>Questions</h2><p class="sub" style="margin-bottom:0">Anything else, just ask us on WhatsApp.</p></div>
-  <div>
-    <details><summary>How do live classes work?</summary><p>Evening classes on Zoom or Google Meet. The link arrives in your batch WhatsApp group, and the recording stays available for 7 days.</p></details>
-    <details><summary>Can I join from a phone?</summary><p>Yes — most of our students do. A laptop helps for writing practice, but it is not required.</p></details>
-    <details><summary>What if it is not right for me?</summary><p>Start with the free trial. On monthly plans, we refund in full within the first 7 days.</p></details>
-    <details><summary>Do guardians get updates?</summary><p>On Pro and Mentoring plans, yes — test marks, attendance and mentor notes every two weeks, on WhatsApp.</p></details>
-  </div>
-</div></section>
-
-<footer class="site"><div class="wrap">
-  <p>BrightPath Academy · Live online coaching for SSC, HSC &amp; IELTS · Dhaka</p>
-  <p style="margin-top:8px">Demo sample for illustration only — not a real academy, and no enrollment is being taken. Replace all names, prices and reviews with your own before publishing.</p>
-</div></footer>
-
-<div class="sticky"><a href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">Book a free trial on WhatsApp</a></div>
+<div class="sticky"><a class="a1" href="#enroll">🎓 Free trial</a><a class="a2" href="https://wa.me/8801323579979?text=Hello%2C%20I%20want%20to%20book%20a%20free%20trial%20class." target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<div class="toast" id="toast"></div>
 
 <script>
-const WA = '8801323579979';
-// Paste a Google Apps Script web-app URL here to save real submissions to a Google Sheet.
-// Leave empty for demo mode (preview only). No database required.
-const SHEET_ENDPOINT = '';
-
-// Gentle reveal on scroll
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Pre-select course / plan from links
-document.querySelectorAll('[data-course]').forEach(a =>
-  a.addEventListener('click', () => { document.getElementById('fCourse').value = a.dataset.course; }));
-document.querySelectorAll('[data-plan]').forEach(a =>
-  a.addEventListener('click', () => { document.getElementById('fPlan').value = a.dataset.plan; }));
-
-function esc(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
-document.getElementById('enrollForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const data = {
-    'Timestamp': new Date().toLocaleString('en-GB'),
-    'Name': document.getElementById('fName').value.trim(),
-    'WhatsApp': document.getElementById('fPhone').value.trim(),
-    'Course': document.getElementById('fCourse').value,
-    'Plan': document.getElementById('fPlan').value,
-    'Note': document.getElementById('fMsg').value.trim() || '—'
-  };
-  if (SHEET_ENDPOINT) {
-    try { await fetch(SHEET_ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(data) }); } catch(err) {}
-  }
-  document.getElementById('sheetTable').innerHTML =
-    Object.entries(data).map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
-  const msg = `Hello, I just submitted the enrollment form.\nName: ${data.Name}\nCourse: ${data.Course}\nPlan: ${data.Plan}`;
-  document.getElementById('waConfirm').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  const demo = document.getElementById('sheetDemo');
-  demo.classList.add('show');
-  demo.scrollIntoView({ behavior:'smooth', block:'nearest' });
-});
+const WA='8801323579979';
+// Google Sheet: paste an Apps Script web-app URL here to save real submissions; empty = demo preview.
+const SHEET_ENDPOINT='';
+const $=id=>document.getElementById(id);
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* marquee */
+(()=>{const items=['⚡ FREE TRIAL CLASS','✦ MAX 25 PER BATCH','⚡ WEEKLY CHECKED TESTS','✦ GUARDIAN REPORTS','⚡ RECORDINGS FOR 7 DAYS','✦ SSC · HSC · IELTS'];
+$('mq').innerHTML=[...items,...items,...items].map(i=>'<span>'+i+'</span>').join('')})();
+/* progress bar */
+setTimeout(()=>{$('progBar').style.width='78%';let p=0;const iv=setInterval(()=>{p+=2;if(p>=78){p=78;clearInterval(iv)}$('progPct').textContent=p+'%'},30)},500);
+/* counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const el=e.target,end=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'';let v=0;const step=Math.max(1,Math.round(end/55));
+const iv=setInterval(()=>{v+=step;if(v>=end){v=end;clearInterval(iv)}el.textContent=pre+v.toLocaleString('en-US')+suf},26)}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+/* curriculum tabs */
+const CURR={
+'HSC Board Exam':{c:'#efeaff',weeks:[['Weeks 1–2 · Foundation',['Diagnostic test in every subject','Personal map of your weak topics','How board examiners actually mark']],['Weeks 3–12 · Chapter mastery',['Chapter-by-chapter live classes','Lecture sheets + past board questions','Weekly model test, checked with comments']],['Weeks 13–16 · Revision',['Three rounds of full-syllabus revision','Six timed, board-standard model tests','Personal plan for the final month']]]},
+'SSC Foundation':{c:'#e0f4f9',weeks:[['Weeks 1–4 · Basics reset',['Math & English fundamentals','Science concept clinics','Study routine that actually sticks']],['Weeks 5–18 · Chapter mastery',['All subjects, chapter by chapter','Creative-question (CQ) practice','Weekly tests with feedback']],['Weeks 19–24 · Exam mode',['Full model tests every week','Board question solving marathons','Revision plan + guardian meeting']]]},
+'IELTS Intensive':{c:'#ffe9f0',weeks:[['Weeks 1–2 · Diagnose',['Full mock test + band estimate','Vocabulary & grammar repair','Listening/Reading strategies']],['Weeks 3–6 · Skill building',['Writing Task 1 & 2, checked line-by-line','Speaking practice with feedback','Timed practice sets']],['Weeks 7–8 · Mock exams',['Two full mock exams','Personal band-gap plan','Exam-day strategy session']]]}};
+let curTab=Object.keys(CURR)[0];
+function renderTabs(){$('tabs').innerHTML=Object.keys(CURR).map(k=>`<button type="button" class="${k===curTab?'on':''}" onclick="setTab('${k}')">${k}</button>`).join('');
+const d=CURR[curTab];$('tabPanels').innerHTML=`<div class="tabpanel on"><h3 style="margin:0;font-size:23px">${curTab} roadmap</h3>
+<div class="weeks">${d.weeks.map(w=>`<div class="week" style="background:${d.c}"><b>${w[0]}</b><ul>${w[1].map(i=>'<li>'+i+'</li>').join('')}</ul></div>`).join('')}</div></div>`}
+function setTab(k){curTab=k;renderTabs()}
+/* pricing */
+const PLANS=[
+{name:'Starter',for:'Live classes and recordings.',m:990,feats:['Live classes, all subjects','Recordings for 7 days','Lecture sheets & notes']},
+{name:'Pro',for:'The complete exam package.',m:1500,hot:true,feats:['Everything in Starter','Weekly checked model tests','Homework feedback','Guardian progress reports']},
+{name:'1-to-1 Mentoring',for:'Private sessions around your weak spots.',m:4000,feats:['Everything in Pro','8 private sessions a month','Custom revision plan']}];
+let bill='m';
+function renderPlans(){$('plans').innerHTML=PLANS.map(p=>{
+const price=bill==='m'?p.m:Math.round(p.m*4*0.8/10)*10;
+return `<div class="plan ${p.hot?'hot':''}">${p.hot?'<span class="pop">⭐ MOST STUDENTS CHOOSE THIS</span>':''}
+<h3>${p.name}</h3><p class="for">${p.for}</p>
+<div class="amount">৳${price.toLocaleString('en-US')} <span>/ ${bill==='m'?'month':'4 months'}</span></div>
+<div class="save">${bill==='c'?'You save ৳'+(p.m*4-price).toLocaleString('en-US')+' vs monthly':''}</div>
+<ul>${p.feats.map(f=>'<li>'+f+'</li>').join('')}</ul>
+<button class="btn ${p.hot?'':'darkline'}" onclick="pickPlan('${p.name}')">Choose ${p.name} →</button></div>`}).join('')}
+function setBill(b,el){bill=b;document.querySelectorAll('#billToggle button').forEach(x=>x.classList.remove('on'));el.classList.add('on');renderPlans()}
+/* reviews */
+const REVIEWS=[
+{q:'“I joined three months before my HSC with weak English and ICT. The weekly tests showed me exactly what to fix. I finished with GPA 5.00.”',w:'Sadia Afrin — HSC, Humanities (sample review)'},
+{q:'“As a guardian, the two-weekly WhatsApp report is gold. I always know my son’s marks and attendance.”',w:'Md. Kamrul Hasan — guardian, SSC batch (sample review)'},
+{q:'“Writing feedback line by line took me from Band 6.0 to 7.5 in eight weeks.”',w:'Rifat Chowdhury — IELTS Intensive (sample review)'}];
+let ri=0,rtimer;
+function showReview(i){ri=(i+REVIEWS.length)%REVIEWS.length;
+$('reviews').innerHTML=REVIEWS.map((r,j)=>`<div class="review ${j===ri?'on':''}"><div class="stars" style="font-size:19px;margin-bottom:14px">★★★★★</div><q>${r.q}</q><div class="who">${r.w}</div></div>`).join('');
+$('dots').innerHTML=REVIEWS.map((_,j)=>`<button type="button" class="${j===ri?'on':''}" onclick="showReview(${j});resetRT()" aria-label="Review ${j+1}"></button>`).join('')}
+function resetRT(){clearInterval(rtimer);rtimer=setInterval(()=>showReview(ri+1),4800)}
+/* countdown to next Monday 7pm */
+function nextBatch(){const n=new Date(),d=new Date(n);d.setHours(19,0,0,0);
+let add=(8-n.getDay())%7;if(add===0&&n>d)add=7;d.setDate(d.getDate()+add);return d}
+const target=nextBatch();
+function tick(){let s=Math.max(0,Math.floor((target-new Date())/1000));
+$('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=Math.floor(s%86400/3600);
+$('cdM').textContent=Math.floor(s%3600/60);$('cdS').textContent=s%60}
+/* enrollment */
+let slot='Today 7:00 PM';
+const SLOTS=['Today 7:00 PM','Today 8:15 PM','Tomorrow 7:00 PM','Tomorrow 8:15 PM','Friday 10:00 AM'];
+function renderSlots(){$('slots').innerHTML=SLOTS.map(s=>`<button type="button" class="${s===slot?'on':''}" onclick="setSlot('${s}')">${s}</button>`).join('')}
+function setSlot(s){slot=s;renderSlots()}
+function pick(course){$('fCourse').value=course;$('enroll').scrollIntoView({behavior:'smooth'});toast('🎓 '+course+' selected — pick your trial time')}
+function pickPlan(plan){$('fPlan').value=plan;$('enroll').scrollIntoView({behavior:'smooth'});toast('⭐ '+plan+' plan selected')}
+$('enrollForm').addEventListener('submit',async e=>{e.preventDefault();
+const name=$('fName').value.trim(),phone=$('fPhone').value.replace(/[\s-]/g,'');
+const okName=name.length>=3,okPhone=/^(\+?880)?01[3-9]\d{8}$/.test(phone);
+$('err-fName').style.display=okName?'none':'block';$('err-fPhone').style.display=okPhone?'none':'block';
+if(!okName||!okPhone){toast('Please fix the highlighted fields');return}
+const data={'Timestamp':new Date().toLocaleString('en-GB'),'Name':name,'WhatsApp':$('fPhone').value.trim(),
+'Course':$('fCourse').value,'Plan':$('fPlan').value,'Trial time':slot,'Note':$('fMsg').value.trim()||'—'};
+if(SHEET_ENDPOINT){try{await fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',body:JSON.stringify(data)})}catch(err){}}
+const msg=`Hello, I just booked a free trial class.\nName: ${data.Name}\nCourse: ${data.Course}\nPlan: ${data.Plan}\nPreferred time: ${slot}`;
+const sd=$('sheetDemo');sd.classList.add('show');
+sd.innerHTML='<div class="bar">✓ Saved to Google Sheet — “Enrollments” (demo preview)</div><table>'+
+Object.entries(data).map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')+
+`</table><div class="pad"><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 Also confirm on WhatsApp →</a></div>`;
+sd.scrollIntoView({behavior:'smooth',block:'nearest'});toast('🎉 Trial booked (demo) — see you in class!')});
+renderTabs();renderPlans();renderSlots();showReview(0);resetRT();tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body>
-</html>
+</body></html>

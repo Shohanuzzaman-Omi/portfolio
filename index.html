@@ -1,160 +1,240 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHOHANUZZAMAN — Web Developer & Video Editor | Mirpur, Dhaka</title>
-<meta name="description" content="Websites that bring orders to your WhatsApp, and Reel ads that stop the scroll. Based in Mirpur, Dhaka — working worldwide.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHOHANUZZAMAN — Web Developer & Video Editor | Dhaka</title>
+<meta name="description" content="Reels that stop the scroll. Websites that bring orders. COD landing pages, Facebook Reel ads and Page setup from Dhaka, Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;color:#18181b;background:#fafafa;line-height:1.65}
-a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(250,250,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e4e4e7;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-weight:800;letter-spacing:.02em;text-decoration:none;font-size:17px}
-.navlinks{display:flex;gap:26px;font-size:15px}.navlinks a{text-decoration:none;color:#52525b}.navlinks a:hover{color:#18181b}
-.btn{display:inline-block;background:#18181b;color:#fff;border:1px solid #18181b;border-radius:10px;padding:12px 24px;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
-.btn.ghost{background:transparent;color:#18181b;border-color:#d4d4d8}.btn.ghost:hover{border-color:#18181b;box-shadow:none}
-.btn.wa{background:#1faa55;border-color:#1faa55}.btn.small{padding:9px 18px;font-size:14px}
-.hero{padding:76px 0 60px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#71717a;font-weight:600;margin:0 0 16px}
-h1{font-size:clamp(36px,5.4vw,58px);line-height:1.12;letter-spacing:-.025em;margin:0 0 20px}
-.lead{font-size:18px;color:#52525b;margin:0 0 30px;max-width:34em}
-.hero-photo{text-align:center}.hero-photo img{width:min(320px,80%);aspect-ratio:1;object-fit:cover;border-radius:20px}
-.hero-photo p{color:#71717a;font-size:14px;margin:14px 0 0}
-.facts{border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;padding:18px 0}
-.facts ul{display:flex;flex-wrap:wrap;gap:8px 36px;list-style:none;margin:0;padding:0;color:#3f3f46;font-size:15px}
-.facts li::before{content:"— ";color:#a1a1aa;font-weight:700}
-section{padding:68px 0 8px}h2{font-size:clamp(27px,3.6vw,36px);letter-spacing:-.02em;margin:0 0 8px}
-.sub{color:#52525b;margin:0 0 34px;max-width:42em}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.card{background:#fff;border:1px solid #e4e4e7;border-radius:16px;padding:28px;transition:transform .22s,box-shadow .22s}
-.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.07)}
-.card h3{margin:0 0 8px;font-size:19px}.card p{margin:0;color:#52525b;font-size:15px}
-.work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.work a.card{text-decoration:none;display:block}
-.work .kind{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a1a1aa;font-weight:600}
-.work .go{color:#18181b;font-weight:600;font-size:14px;margin-top:16px;display:inline-block}
-.videos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.videos figure{margin:0}.videos video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#18181b;display:block}
-.videos figcaption{font-size:14px;color:#52525b;margin-top:10px}
-.note{background:#fff;border:1px solid #e4e4e7;border-left:4px solid #1faa55;border-radius:12px;padding:26px 30px}
-.note h3{margin:0 0 8px;font-size:20px}.note p{margin:0 0 10px;color:#52525b}.note p:last-child{margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
-.step i{font-style:normal;font-size:13px;letter-spacing:.12em;color:#a1a1aa;font-weight:700}
-.step b{display:block;margin:6px 0 4px}.step p{margin:0;color:#52525b;font-size:15px}
-.price-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start}
-.featured{border-color:#18181b}
-.amount{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:10px 0 2px}
-.amount small{font-size:15px;color:#71717a;font-weight:500}
-ul.tick{list-style:none;padding:0;margin:18px 0 24px;color:#3f3f46;font-size:15px}
-ul.tick li{padding:5px 0}ul.tick li::before{content:"✓ ";color:#1faa55;font-weight:700}
-.mini{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #e4e4e7}
-.mini:last-child{border:0}.mini b{white-space:nowrap}.mini span{color:#52525b;font-size:15px}
-footer{margin-top:80px;border-top:1px solid #e4e4e7;padding:40px 0 56px;color:#71717a;font-size:14px}
-footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;margin:14px 0}
-footer a{color:#3f3f46}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.reveal{opacity:1;transform:none}}
-@media(max-width:900px){.work{grid-template-columns:1fr 1fr}.videos{grid-template-columns:1fr 1fr}.price-grid{grid-template-columns:1fr}}
-@media(max-width:680px){
- .navlinks{display:none}.hero{padding:44px 0 40px}.hero-grid{grid-template-columns:1fr;gap:34px}
- .hero .btn{display:block;text-align:center;margin-bottom:10px}section{padding:48px 0 4px}
- .grid2,.steps{grid-template-columns:1fr}.work{grid-template-columns:1fr}.card{padding:22px}
-}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#0b0e1a;color:#eef0ff;overflow-x:hidden}
+:root{--lime:#c6f24e;--coral:#ff6b4a;--violet:#8b7bff;--cyan:#43d9d2;--card:#141830;--mut:#a7abd0;--r:22px}
+h1,h2,h3,.big{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}img,video{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,14,26,.82);border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;gap:26px;padding:15px 20px;max-width:1180px;margin:auto}
+.logo{font-family:Archivo;font-weight:900;font-size:19px}.logo b{color:var(--lime)}
+.nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600;color:var(--mut)}
+.nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#10140a;font-weight:800;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;font-size:15px;transition:.25s;box-shadow:0 8px 28px #c6f24e33}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #c6f24e55}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff33;box-shadow:none}
+.btn.coral{background:var(--coral);color:#fff;box-shadow:0 8px 28px #ff6b4a44}
+.hero{position:relative;padding:64px 0 30px;background:radial-gradient(700px 420px at 85% -5%,#8b7bff3d,transparent 60%),radial-gradient(600px 400px at 0% 20%,#43d9d22b,transparent 60%),radial-gradient(500px 350px at 55% 110%,#ff6b4a26,transparent 60%)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:#ffffff10;border:1px solid #ffffff22;padding:8px 15px;border-radius:999px;font-size:13px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #c6f24e22}}
+h1{font-size:clamp(42px,7.2vw,84px);line-height:.98;font-weight:900;margin:22px 0 18px}
+h1 .hl{background:linear-gradient(92deg,var(--lime),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .hl2{background:linear-gradient(92deg,var(--coral),#ffb84a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:clamp(16px,2vw,19px);line-height:1.65;max-width:640px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 14px}
+.note{color:var(--mut);font-size:13.5px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:44px 0 10px}
+.tile{background:linear-gradient(160deg,#181d3d,#11142a);border:1px solid #ffffff14;border-radius:var(--r);padding:24px;transition:.3s;position:relative;overflow:hidden}
+.tile:hover{transform:translateY(-5px);border-color:#ffffff33}
+.tile .num{font-family:Archivo;font-size:52px;font-weight:900;line-height:1}
+.tile p{color:var(--mut);font-size:14px;margin-top:8px;line-height:1.5}
+.tile.wide{grid-column:span 2}.tile.photo{padding:0;min-height:210px}
+.tile.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.tile.photo .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 16px;background:linear-gradient(transparent,#0b0e1ae8);font-weight:700;font-size:14px;z-index:2}
+.marquee{overflow:hidden;border-block:1px solid #ffffff14;background:#0e1226;padding:14px 0;margin:36px 0 0;transform:rotate(-.6deg) scale(1.02)}
+.mtrack{display:flex;gap:44px;white-space:nowrap;font-family:Archivo;font-weight:800;font-size:17px;animation:scroll 26s linear infinite;width:max-content}
+.mtrack span i{color:var(--lime);font-style:normal;margin-right:44px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:76px 0 10px}
+.kicker{color:var(--lime);font-weight:800;letter-spacing:.16em;font-size:12.5px;text-transform:uppercase}
+h2{font-size:clamp(30px,4.6vw,48px);font-weight:900;margin:10px 0 12px;line-height:1.05}
+.sub{color:var(--mut);line-height:1.65;max-width:680px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.svc .tile:nth-child(1){background:linear-gradient(155deg,#2a1e5c,#141830)}
+.svc .tile:nth-child(2){background:linear-gradient(155deg,#5c2418,#141830)}
+.svc .tile:nth-child(3){background:linear-gradient(155deg,#0d3d3a,#141830)}
+.svc .tile:nth-child(4){background:linear-gradient(155deg,#3d3410,#141830)}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:#ffffff14;margin-bottom:16px}
+.svc h3{font-size:19px;margin-bottom:8px}.svc p{color:var(--mut);font-size:14.5px;line-height:1.6}
+.grid7{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.card{background:var(--card);border:1px solid #ffffff12;border-radius:var(--r);overflow:hidden;transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-6px);border-color:#ffffff30;box-shadow:0 22px 44px #0009}
+.card .thumb{height:190px;overflow:hidden;position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .thumb img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:#0b0e1acc;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;z-index:2}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:20px}.card p{color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
+.open{font-weight:800;color:var(--lime);font-size:14.5px}
+.gadget-thumb{height:100%;background:radial-gradient(220px 160px at 80% 10%,#43d9d266,transparent),linear-gradient(140deg,#123a5c,#0d1b33 60%,#1d1040);display:grid;place-items:center;font-size:74px}
+.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.vid{background:var(--card);border:1px solid #ffffff12;border-radius:var(--r);overflow:hidden;transition:.3s}
+.vid:hover{transform:translateY(-6px);border-color:#ff6b4a66}
+.vid video{width:100%;aspect-ratio:9/12;object-fit:cover;background:#000}
+.vid .body{padding:16px 18px}.vid h3{font-size:16.5px}.vid p{color:var(--mut);font-size:13.5px;margin-top:4px}
+.flow{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:34px}
+.flow .big-card{background:linear-gradient(150deg,#1c2450,#11142a);border:1px solid #ffffff18;border-radius:26px;padding:32px}
+.flow h3{font-size:24px;margin-bottom:14px}.flow p{color:var(--mut);line-height:1.7;font-size:15px;margin-bottom:12px}
+.flow p b{color:#fff}
+.steps{display:grid;gap:16px}
+.step{background:var(--card);border:1px solid #ffffff12;border-radius:var(--r);padding:22px;display:flex;gap:16px;transition:.3s}
+.step:hover{transform:translateX(6px)}
+.step .n{font-family:Archivo;font-weight:900;font-size:15px;background:var(--lime);color:#10140a;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.step:nth-child(2) .n{background:var(--coral);color:#fff}.step:nth-child(3) .n{background:var(--cyan)}
+.step h3{font-size:17px;margin-bottom:5px}.step p{color:var(--mut);font-size:14px;line-height:1.6}
+.pricing{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:34px;align-items:start}
+.pack{background:linear-gradient(155deg,#c6f24e,#8fd93a);color:#131a08;border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.pack:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#ffffff30;right:-90px;top:-110px}
+.pack h3{font-size:22px}.pack .price{font-family:Archivo;font-size:clamp(40px,5vw,58px);font-weight:900;margin:12px 0 4px}
+.pack .usd{font-weight:700;opacity:.75}
+.pack ul{list-style:none;margin:20px 0 26px;display:grid;gap:11px;font-weight:600;font-size:15px;position:relative;z-index:2}
+.pack li:before{content:"✓ ";font-weight:900}
+.pack .btn{background:#10140a;color:var(--lime);position:relative;z-index:2}
+.plist{display:grid;gap:14px}
+.prow{background:var(--card);border:1px solid #ffffff12;border-radius:18px;padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;transition:.3s}
+.prow:hover{border-color:#c6f24e66;transform:translateY(-3px)}
+.prow h3{font-size:16.5px}.prow p{color:var(--mut);font-size:13px;margin-top:3px}
+.prow .amt{text-align:right;flex:none}.prow .amt b{font-family:Archivo;font-size:19px;color:var(--lime)}
+.prow .amt span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.faq{margin-top:30px;display:grid;gap:12px;max-width:820px}
+details{background:var(--card);border:1px solid #ffffff12;border-radius:16px;padding:18px 22px}
+summary{font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;color:var(--lime);font-size:20px}
+details p{color:var(--mut);line-height:1.65;font-size:14.5px;margin-top:10px}
+.final{margin:80px 0 0;background:radial-gradient(600px 300px at 50% -20%,#8b7bff55,transparent),linear-gradient(160deg,#181d3d,#0e1226);border:1px solid #ffffff1a;border-radius:32px;padding:56px 30px;text-align:center}
+.final h2{margin-top:0}
+footer{padding:44px 0 110px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+footer a{font-weight:700;color:#fff}
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
+.sticky a{display:flex;justify-content:center;background:#25d366;color:#06280f;font-weight:900;padding:16px;border-radius:999px;box-shadow:0 14px 34px #000a;font-size:16px}
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.bento,.svc{grid-template-columns:repeat(2,1fr)}.grid7,.vids{grid-template-columns:repeat(2,1fr)}.flow,.pricing{grid-template-columns:1fr}.nav .links{display:none}}
+@media(max-width:560px){.bento,.svc,.grid7,.vids{grid-template-columns:1fr}.tile.wide{grid-column:span 1}.sticky{display:block}.hero{padding-top:42px}section{padding-top:56px}.vid video{aspect-ratio:9/11}}
 </style></head><body>
-<header><div class="wrap nav"><a class="logo" href="#">SHOHANUZZAMAN</a>
-<nav class="navlinks"><a href="#services">Services</a><a href="#work">Samples</a><a href="#pricing">Pricing</a><a href="#process">Process</a></nav>
-<a class="btn wa small" href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp</a></div></header>
-<main class="wrap">
-<div class="hero"><div class="hero-grid">
-<div><p class="eyebrow">Web Developer &amp; Video Editor · Dhaka, Bangladesh</p>
-<h1>Reels that stop the scroll. Websites that bring orders.</h1>
-<p class="lead">I am Shohanuzzaman. I make short product ads for Facebook, and simple websites where customers order straight to your WhatsApp — no complicated dashboard, no monthly software bill.</p>
-<a class="btn wa" href="https://wa.me/8801323579979?text=Hi%2C%20I%20want%20a%20free%20sample%20for%20my%20business" target="_blank" rel="noopener">Start with a free sample</a>
-<a class="btn ghost" href="#work" style="margin-left:8px">See my work</a>
-<p style="color:#71717a;font-size:14px;margin:18px 0 0">Your first sample is made with your own product. You only pay if you love it.</p></div>
-<div class="hero-photo"><img src="./omi.jpg" alt="Shohanuzzaman"><p>Shohanuzzaman · Mirpur, Dhaka</p></div>
+<nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
+<div class="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#ads">Ad videos</a><a href="#pricing">Pricing</a><a href="#process">Process</a></div>
+<a class="btn" style="padding:10px 18px" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="pill"><span class="dot"></span> Web Developer &amp; Video Editor · Dhaka, Bangladesh</span>
+<h1>Reels that stop<br>the <span class="hl">scroll.</span><br>Websites that<br>bring <span class="hl2">orders.</span></h1>
+<p class="lead">I am Shohanuzzaman. I make short product ads for Facebook, and fast websites where customers order straight to your WhatsApp — no complicated dashboard, no monthly software bill.</p>
+<div class="cta"><a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">Start with a free sample →</a>
+<a class="btn ghost" href="#samples">See my work</a></div>
+<p class="note">Your first sample is made with your own product. You only pay if you love it.</p>
+
+<div class="bento">
+<div class="tile photo wide rv"><img src="omi.jpg" alt="Shohanuzzaman"><div class="cap">Shohanuzzaman · Mirpur, Dhaka</div></div>
+<div class="tile rv"><div class="num" style="color:var(--lime)"><span data-count="7">0</span></div><p>website samples — open &amp; test the order flow yourself</p></div>
+<div class="tile rv"><div class="num" style="color:var(--coral)"><span data-count="6">0</span></div><p>ad video samples for Facebook &amp; Reels</p></div>
+<div class="tile rv"><div class="num" style="color:var(--cyan)"><span data-count="24">0</span>h</div><p>first sample within 24 hours</p></div>
+<div class="tile wide rv" style="background:linear-gradient(140deg,#25d36633,#141830)"><div class="num" style="font-size:30px">WhatsApp + Google Sheet</div><p>Every order lands in your WhatsApp and is saved as one row in a Sheet. No database, no server, no monthly bill.</p></div>
+<div class="tile rv"><div class="num" style="color:var(--violet)">COD</div><p>cash-on-delivery ready checkout, delivery charge shown upfront</p></div>
 </div></div>
-<div class="facts"><ul><li>7 website samples</li><li>6 ad video samples</li><li>First sample within 24 hours</li><li>Orders to WhatsApp + Google Sheet</li></ul></div>
+<div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+</header>
 
-<section id="services"><h2 class="reveal">What I build</h2>
-<p class="sub reveal">Video and website in one place — both made to sell, both simple to run.</p>
-<div class="grid2">
-<div class="card reveal"><h3>COD landing page</h3><p>Customers pick a product, see the delivery charge and total, and the order lands in your WhatsApp. Cart and checkout included, cash on delivery ready.</p></div>
-<div class="card reveal"><h3>Facebook Reel ad</h3><p>A 25–35 second product ad — a strong first-second hook, captions, price, and a clear order call-to-action.</p></div>
-<div class="card reveal"><h3>Page setup</h3><p>A complete Facebook Page for a new business: cover, bio, action button and first posts, ready to take orders.</p></div>
-<div class="card reveal"><h3>Thumbnail &amp; cover</h3><p>Thumbnails and covers that earn the click — without false promises your video cannot keep.</p></div>
+<section id="services"><div class="wrap">
+<div class="kicker">What I build</div><h2>Video and website in one place</h2>
+<p class="sub">Both made to sell, both simple to run — designed around how Bangladeshi customers actually buy: see it on Facebook, order on WhatsApp, pay cash on delivery.</p>
+<div class="svc">
+<div class="tile rv"><div class="ico">🛒</div><h3>COD landing page</h3><p>Customers pick a product, see delivery charge and total, and the order lands in your WhatsApp. Cart and checkout included.</p></div>
+<div class="tile rv"><div class="ico">🎬</div><h3>Facebook Reel ad</h3><p>A 25–35 second product ad — strong first-second hook, captions, price, and a clear order call-to-action.</p></div>
+<div class="tile rv"><div class="ico">📣</div><h3>Page setup</h3><p>A complete Facebook Page for a new business: cover, bio, action button and first posts, ready to take orders.</p></div>
+<div class="tile rv"><div class="ico">🖼️</div><h3>Thumbnail &amp; cover</h3><p>Thumbnails and covers that earn the click — without false promises your video cannot keep.</p></div>
+</div></div></section>
+
+<section id="samples"><div class="wrap">
+<div class="kicker">Work samples · 7 websites</div><h2>Open one. Try ordering.</h2>
+<p class="sub">Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.</p>
+<div class="grid7" id="sites"></div>
 </div></section>
 
-<section id="work"><h2 class="reveal">Work samples</h2>
-<p class="sub reveal">Open any sample and test the order flow yourself — add to cart, check out, send to WhatsApp. They are demos, so no real order is placed.</p>
-<div class="work">
-<a class="card reveal" href="./honey.html"><span class="kind">E-commerce</span><h3>Honey shop</h3><p>Cart, checkout, COD total, WhatsApp order.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./clothing.html"><span class="kind">Fashion</span><h3>Clothing shop</h3><p>Category filter, size selector, size chart.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./gadget.html"><span class="kind">Gadget</span><h3>Gadget shop</h3><p>Product cards, warranty note, COD order.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./restaurant.html"><span class="kind">Restaurant</span><h3>Restaurant menu</h3><p>Menu, combos, COD / bKash, WhatsApp ordering.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./skincare.html"><span class="kind">Skincare</span><h3>Skincare shop</h3><p>Skin-type filter, routine guide, COD order.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./coaching.html"><span class="kind">Education</span><h3>Coaching centre</h3><p>Courses, batches and admission enquiry.</p><span class="go">Live sample →</span></a>
-<a class="card reveal" href="./realestate.html"><span class="kind">Real estate</span><h3>Property listings</h3><p>Listings with enquiry straight to WhatsApp.</p><span class="go">Live sample →</span></a>
+<section id="ads"><div class="wrap">
+<div class="kicker">Ad video samples · 6 videos</div><h2>Your product can look like this</h2>
+<p class="sub">Tap play. Each ad is built around one product, one price and one clear next step. I will show you a sample with your own product first.</p>
+<div class="vids" id="vids"></div>
 </div></section>
 
-<section id="ads"><h2 class="reveal">Ad video samples</h2>
-<p class="sub reveal">Your product can look like this too. I will show you a sample with your own product first.</p>
-<div class="videos">
-<figure class="reveal"><video src="./ad-honey.mp4" poster="./poster-honey.jpg" controls preload="none" playsinline></video><figcaption>Honey ad — COD call-to-action</figcaption></figure>
-<figure class="reveal"><video src="./ad-clothing.mp4" poster="./poster-clothing.jpg" controls preload="none" playsinline></video><figcaption>Clothing ad</figcaption></figure>
-<figure class="reveal"><video src="./ad-restaurant.mp4" poster="./poster-restaurant.jpg" controls preload="none" playsinline></video><figcaption>Restaurant ad — combo offer</figcaption></figure>
-<figure class="reveal"><video src="./ad-skincare.mp4" poster="./poster-skincare.jpg" controls preload="none" playsinline></video><figcaption>Skincare ad — COD call-to-action</figcaption></figure>
-<figure class="reveal"><video src="./ad-coaching.mp4" poster="./poster-coaching.jpg" controls preload="none" playsinline></video><figcaption>Coaching ad — English voiceover</figcaption></figure>
-<figure class="reveal"><video src="./ad-realestate.mp4" poster="./poster-realestate.jpg" controls preload="none" playsinline></video><figcaption>Real estate ad — English voiceover</figcaption></figure>
-</div></section>
-
-<section id="orders"><h2 class="reveal">How orders reach you</h2>
-<p class="sub reveal">No database, no server, no monthly bill. Two free tools you already know.</p>
-<div class="note reveal"><h3>Orders go to WhatsApp + Google Sheet — no database needed</h3>
-<p><b>WhatsApp is where the order arrives.</b> When a customer checks out, the full order — products, quantity, delivery charge, total, name, phone, address — opens as a ready-made message to your number. They tap Send, and you can reply, confirm and arrange delivery in the same chat.</p>
-<p><b>Google Sheet is where the record stays.</b> The same order is added as one row in a spreadsheet: date, items, total, phone, status. You check it from your phone, mark orders confirmed or delivered, and see your sales at a glance.</p>
-<p>That is the whole system. If your shop grows, we can add more later — but most small businesses never need more than this.</p></div>
+<section><div class="wrap">
+<div class="kicker">How orders reach you</div><h2>No database. No monthly bill.</h2>
+<div class="flow">
+<div class="big-card rv"><h3>Orders go to WhatsApp + Google Sheet</h3>
+<p><b>WhatsApp is where the order arrives.</b> When a customer checks out, the full order — products, quantity, delivery charge, total, name, phone, address — opens as a ready-made message to your number. They tap Send; you reply, confirm and arrange delivery in the same chat.</p>
+<p><b>Google Sheet is where the record stays.</b> The same order is added as one row: date, items, total, phone, status. Check it from your phone, mark orders confirmed or delivered, see sales at a glance.</p>
+<p>That is the whole system. If your shop grows, we add more later — most small businesses never need more than this.</p></div>
 <div class="steps">
-<div class="step reveal"><i>STEP 1</i><b>Customer orders</b><p>They add to cart and fill in name, phone and address. The total, with delivery, is clear before they confirm.</p></div>
-<div class="step reveal"><i>STEP 2</i><b>You get a WhatsApp</b><p>The complete order arrives as a message. Call or chat to confirm — cash on delivery, as usual.</p></div>
-<div class="step reveal"><i>STEP 3</i><b>Sheet keeps the record</b><p>Every order is saved in Google Sheet, so nothing gets lost in a busy inbox.</p></div>
-</div></section>
+<div class="step rv"><div class="n">1</div><div><h3>Customer orders</h3><p>Adds to cart, fills name, phone and address. Total with delivery is clear before confirming.</p></div></div>
+<div class="step rv"><div class="n">2</div><div><h3>You get a WhatsApp</h3><p>The complete order arrives as a message. Call or chat to confirm — cash on delivery, as usual.</p></div></div>
+<div class="step rv"><div class="n">3</div><div><h3>Sheet keeps the record</h3><p>Every order saved in Google Sheet, so nothing gets lost in a busy inbox.</p></div></div>
+</div></div></div></section>
 
-<section id="pricing"><h2 class="reveal">Pricing</h2>
-<p class="sub reveal">No hidden costs. The scope is agreed in writing before we start.</p>
-<div class="price-grid">
-<div class="card featured reveal"><span class="kind" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#a1a1aa;font-weight:600">First month for a new business</span>
-<div class="amount">৳4,999 <small>≈ $41</small></div>
-<ul class="tick"><li>Free Facebook Page setup</li><li>8 Reels with cover + caption</li><li>Sample first — pay only if you love it</li><li>50% advance, the rest after delivery</li></ul>
-<a class="btn wa" href="https://wa.me/8801323579979?text=I%20want%20the%20first-month%20package" target="_blank" rel="noopener">I want this package</a></div>
-<div class="card reveal">
-<div class="mini"><span>Single Reel ad</span><b>৳500–1,000</b></div>
-<div class="mini"><span>Landing page (cart + WhatsApp order)</span><b>From ৳7,999</b></div>
-<div class="mini"><span>Facebook Page setup</span><b>৳1,999–2,999</b></div>
-<div class="mini"><span>Thumbnail pack (5 designs)</span><b>৳999</b></div>
-<p style="margin:18px 0 0;color:#71717a;font-size:14px">Prices in BDT. International clients welcome — message me for USD pricing.</p></div>
-</div></section>
+<section id="pricing"><div class="wrap">
+<div class="kicker">Pricing</div><h2>Clear prices, in BDT &amp; USD</h2>
+<p class="sub">No hidden costs. Scope is agreed in writing before we start. International clients welcome.</p>
+<div class="pricing">
+<div class="pack rv"><h3>First month for a new business</h3>
+<div class="price">৳4,999</div><div class="usd">≈ $41 USD · one-time</div>
+<ul><li>Free Facebook Page setup</li><li>8 Reels with cover + caption</li><li>Sample first — pay only if you love it</li><li>50% advance, the rest after delivery</li></ul>
+<a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20the%20first-month%20package%20(4%2C999%20BDT)." target="_blank" rel="noopener">I want this package →</a></div>
+<div class="plist">
+<div class="prow rv"><div><h3>Single Reel ad</h3><p>25–35s, hook + captions + CTA</p></div><div class="amt"><b>৳500–1,000</b><span>≈ $4–8</span></div></div>
+<div class="prow rv"><div><h3>Landing page</h3><p>Cart + COD checkout + WhatsApp order</p></div><div class="amt"><b>From ৳7,999</b><span>≈ $66</span></div></div>
+<div class="prow rv"><div><h3>Facebook Page setup</h3><p>Cover, bio, button, first posts</p></div><div class="amt"><b>৳1,999–2,999</b><span>≈ $16–25</span></div></div>
+<div class="prow rv"><div><h3>Thumbnail pack</h3><p>5 designs, click-ready</p></div><div class="amt"><b>৳999</b><span>≈ $8</span></div></div>
+</div></div></div></section>
 
-<section id="process"><h2 class="reveal">How we start</h2>
-<p class="sub reveal">Simple, step by step, no hassle.</p>
-<div class="steps">
-<div class="step reveal"><i>STEP 1</i><b>Chat on WhatsApp</b><p>Tell me about your business and product. Send 2–3 photos or a short video.</p></div>
-<div class="step reveal"><i>STEP 2</i><b>Sample first</b><p>I make a sample Reel or page with your own product. No payment if you do not like it.</p></div>
-<div class="step reveal"><i>STEP 3</i><b>Advance &amp; delivery</b><p>50% advance to start the full work, the rest after delivery. Revisions until it feels right.</p></div>
+<section id="process"><div class="wrap">
+<div class="kicker">How we start</div><h2>Simple, step by step</h2>
+<div class="steps" style="grid-template-columns:repeat(3,1fr);display:grid;margin-top:30px" id="proc">
+<div class="step rv"><div class="n">1</div><div><h3>Chat on WhatsApp</h3><p>Tell me about your business and product. Send 2–3 photos or a short video.</p></div></div>
+<div class="step rv"><div class="n">2</div><div><h3>Sample first</h3><p>I make a sample Reel or page with your own product. No payment if you do not like it.</p></div></div>
+<div class="step rv"><div class="n">3</div><div><h3>Advance &amp; delivery</h3><p>50% advance to start the full work, the rest after delivery. Revisions until it feels right.</p></div></div>
 </div>
-<p style="margin-top:44px"><a class="btn wa" href="https://wa.me/8801323579979?text=Hi%2C%20I%20want%20a%20free%20sample%20for%20my%20business" target="_blank" rel="noopener">Message me on WhatsApp</a></p>
-</section>
-</main>
-<footer><div class="wrap"><b style="color:#18181b">SHOHANUZZAMAN</b> — Web Developer &amp; Video Editor, Mirpur, Dhaka.
-<div class="links"><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp</a>
-<a href="https://www.youtube.com/@SHOHANUZZAMAN-YT" target="_blank" rel="noopener">YouTube</a>
-<a href="https://www.facebook.com/ShohanuzzamanYT" target="_blank" rel="noopener">Facebook</a>
-<a href="https://www.instagram.com/shohanuzzaman2026" target="_blank" rel="noopener">Instagram</a></div>
-Sample shops on this page are demos with sample prices. Your shop gets your own name, products and number.</div></footer>
+<div class="faq">
+<details class="rv"><summary>Do I need a database or monthly hosting?</summary><p>No. Orders go to your WhatsApp and a Google Sheet you own. The page itself can live on free static hosting, so there is no monthly software bill.</p></details>
+<details class="rv"><summary>Can you work with clients outside Bangladesh?</summary><p>Yes — USD pricing is listed above, and two of the ad samples use English voiceover. Message me on WhatsApp and we will agree scope in writing.</p></details>
+<details class="rv"><summary>What if I don't like the sample?</summary><p>Then you pay nothing. The first sample is made with your own product precisely so you can judge before spending.</p></details>
+</div>
+
+<div class="final rv"><h2>Send me your product photo.<br>See it selling within 24 hours.</h2>
+<p class="sub" style="margin:0 auto 26px">One message is enough to start — no forms, no waiting room.</p>
+<a class="btn coral" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20here%20is%20my%20product.%20Please%20make%20my%20free%20sample." target="_blank" rel="noopener">Message me on WhatsApp →</a></div>
+</div></section>
+
+<footer><div class="wrap">
+<div><b style="color:#fff">SHOHANUZZAMAN</b> — Web Developer &amp; Video Editor, Mirpur, Dhaka.<br>Sample shops are demos with sample prices; your shop gets your own name, products and number.</div>
+<div style="display:flex;gap:18px"><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.youtube.com/@SHOHANUZZAMAN-YT" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/ShohanuzzamanYT" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/shohanuzzaman2026" target="_blank" rel="noopener">Instagram</a></div>
+</div></footer>
+<div class="sticky"><a href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample." target="_blank" rel="noopener">💬 Free sample on WhatsApp</a></div>
+
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const WA='8801323579979';
+const words=['COD LANDING PAGES','REEL ADS','WHATSAPP ORDERS','GOOGLE SHEET RECORDS','PAGE SETUP','THUMBNAILS','FREE FIRST SAMPLE'];
+const seq=words.map(w=>'<span>'+w+'<i>✦</i></span>').join('');
+document.getElementById('mtrack').innerHTML=seq+seq;
+const sites=[
+ {tag:'E-commerce',name:'Honey shop',desc:'Cart, checkout, COD total, WhatsApp order — with search, filters and reviews.',href:'honey.html',img:'poster-honey.jpg'},
+ {tag:'Fashion',name:'Clothing shop',desc:'Category filter, size selector, size chart, exchange-friendly checkout.',href:'clothing.html',img:'poster-clothing.jpg'},
+ {tag:'Gadget',name:'Gadget shop',desc:'Product cards, warranty note, COD order straight to WhatsApp.',href:'gadget.html',emoji:'🎧'},
+ {tag:'Restaurant',name:'Restaurant menu',desc:'Menu, combos, COD / bKash, WhatsApp ordering.',href:'restaurant.html',img:'poster-restaurant.jpg'},
+ {tag:'Skincare',name:'Skincare shop',desc:'Skin-type filter, routine guide, COD order.',href:'skincare.html',img:'poster-skincare.jpg'},
+ {tag:'Education',name:'Coaching centre',desc:'Courses, batches and admission enquiry in English.',href:'coaching.html',img:'poster-coaching.jpg'},
+ {tag:'Real estate',name:'Property listings',desc:'Listings with viewing enquiry straight to WhatsApp.',href:'realestate.html',img:'poster-realestate.jpg'}
+];
+document.getElementById('sites').innerHTML=sites.map(s=>
+ '<a class="card rv" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+
+ (s.img?'<img src="'+s.img+'" alt="'+s.name+' sample" loading="lazy">':'<div class="gadget-thumb">'+s.emoji+'</div>')+
+ '</div><div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="open">Live sample →</span></div></a>').join('');
+const vids=[
+ {name:'Honey ad',note:'COD call-to-action',src:'ad-honey.mp4',poster:'poster-honey.jpg'},
+ {name:'Clothing ad',note:'New collection drop',src:'ad-clothing.mp4',poster:'poster-clothing.jpg'},
+ {name:'Restaurant ad',note:'Combo offer',src:'ad-restaurant.mp4',poster:'poster-restaurant.jpg'},
+ {name:'Skincare ad',note:'COD call-to-action',src:'ad-skincare.mp4',poster:'poster-skincare.jpg'},
+ {name:'Coaching ad',note:'English voiceover',src:'ad-coaching.mp4',poster:'poster-coaching.jpg'},
+ {name:'Real estate ad',note:'English voiceover',src:'ad-realestate.mp4',poster:'poster-realestate.jpg'}
+];
+document.getElementById('vids').innerHTML=vids.map(v=>
+ '<div class="vid rv"><video controls preload="none" playsinline poster="'+v.poster+'" src="'+v.src+'"></video><div class="body"><h3>'+v.name+'</h3><p>'+v.note+'</p></div></div>').join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+if(window.innerWidth<900)document.getElementById('proc').style.gridTemplateColumns='1fr';
 </script></body></html>
