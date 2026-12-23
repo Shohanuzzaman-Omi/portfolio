@@ -122,6 +122,34 @@ footer a{font-weight:700;color:#fff}
 .trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .trust span{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#d8dcff}
 @media(max-width:560px){.hero:after{width:320px;height:320px}}
+
+/* Desktop-only geometric hero art — hidden entirely on tablet/mobile */
+.geo{display:none}
+@media(min-width:1025px){
+.geo{display:block;position:absolute;right:6px;top:18px;width:400px;height:430px;pointer-events:none;z-index:1}
+.geo .ring{position:absolute;border:1.5px dashed #ffffff2e;border-radius:50%;animation:geoSpin 26s linear infinite}
+.geo .r1{inset:34px 44px}.geo .r2{inset:96px 106px;border-color:#43d9d244;animation-duration:18s;animation-direction:reverse}
+.geo .core{position:absolute;left:50%;top:50%;width:118px;height:118px;transform:translate(-50%,-50%) rotate(45deg);border-radius:28px;background:linear-gradient(145deg,#c6f24e,#43d9d2 55%,#8b7bff);box-shadow:0 30px 70px #43d9d233,inset 0 1px 0 #ffffffaa;animation:geoCore 6s ease-in-out infinite}
+.geo .core:after{content:"</>";position:absolute;inset:0;display:grid;place-items:center;transform:rotate(-45deg);font-family:Archivo;font-weight:900;font-size:34px;color:#0b0e1a}
+.geo .sq{position:absolute;border-radius:16px;border:1.5px solid;animation:geoFloat 5s ease-in-out infinite}
+.geo .s1{width:58px;height:58px;left:22px;top:54px;border-color:#ff6b4a88;transform:rotate(18deg)}
+.geo .s2{width:34px;height:34px;right:34px;bottom:64px;border-color:#c6f24e88;animation-delay:-2s}
+.geo .tri{position:absolute;right:58px;top:38px;width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-bottom:38px solid #ffb84a99;animation:geoFloat 6s ease-in-out infinite;animation-delay:-1s}
+.geo .plus{position:absolute;left:58px;bottom:52px;color:#43d9d2;font-family:Archivo;font-weight:900;font-size:34px;animation:geoFloat 5.5s ease-in-out infinite;animation-delay:-3s}
+.geo .orb{position:absolute;border-radius:50%;animation:geoFloat 4.5s ease-in-out infinite}
+.geo .o1{width:16px;height:16px;left:118px;top:18px;background:var(--coral);box-shadow:0 0 24px #ff6b4a}
+.geo .o2{width:11px;height:11px;right:96px;bottom:22px;background:var(--lime);box-shadow:0 0 20px #c6f24e;animation-delay:-2.4s}
+.geo .gcard{position:absolute;background:#141830d9;backdrop-filter:blur(10px);border:1px solid #ffffff24;border-radius:16px;padding:11px 14px;box-shadow:0 18px 40px #0008;animation:geoFloat 5s ease-in-out infinite}
+.geo .gcard b{display:block;font-family:Archivo;font-size:17px;line-height:1.1}
+.geo .gcard span{color:var(--mut);font-size:11.5px;font-weight:700}
+.geo .g1{left:0;top:168px}.geo .g1 b{color:var(--lime)}
+.geo .g2{right:0;top:150px;animation-delay:-1.6s}.geo .g2 b{color:var(--cyan)}
+.geo .g3{right:44px;bottom:8px;animation-delay:-3.1s}.geo .g3 b{color:#ffb84a}
+@keyframes geoSpin{to{transform:rotate(360deg)}}
+@keyframes geoFloat{50%{translate:0 -13px}}
+@keyframes geoCore{50%{transform:translate(-50%,-54%) rotate(50deg)}}
+}
+@media(prefers-reduced-motion:reduce){.geo *{animation:none!important}}
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#ads">Ad videos</a><a href="#pricing">Pricing</a><a href="#process">Process</a></div>
@@ -135,6 +163,7 @@ footer a{font-weight:700;color:#fff}
 <a class="btn ghost" href="#samples">See my work</a></div>
 <p class="note">Your first sample is made with your own product. You only pay if you love it.</p><div class="trust"><span>✓ Sample first</span><span>✓ COD-ready checkout</span><span>✓ WhatsApp + Google Sheet</span><span>✓ BDT &amp; USD pricing</span></div>
 
+<div class="geo" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="core"></div><div class="sq s1"></div><div class="sq s2"></div><div class="tri"></div><div class="plus">+</div><div class="orb o1"></div><div class="orb o2"></div><div class="gcard g1"><b>10</b><span>website samples</span></div><div class="gcard g2"><b>24h</b><span>first sample</span></div><div class="gcard g3"><b>COD</b><span>WhatsApp + Sheet</span></div></div>
 <div class="bento">
 <div class="tile photo wide rv"><img src="omi.jpg" alt="Shohanuzzaman"><div class="cap">Shohanuzzaman · Mirpur, Dhaka</div></div>
 <div class="tile rv"><div class="num" style="color:var(--lime)"><span data-count="10">0</span></div><p>website samples — open &amp; test the order flow yourself</p></div>
