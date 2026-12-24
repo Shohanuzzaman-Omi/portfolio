@@ -2,16 +2,6 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHOHANUZZAMAN — Web Developer & Video Editor | Dhaka</title>
 <meta name="description" content="Reels that stop the scroll. Websites that bring orders. COD landing pages, Facebook Reel ads and Page setup from Dhaka, Bangladesh.">
-<meta name="theme-color" content="#0b0e1a">
-<meta property="og:type" content="website">
-<meta property="og:title" content="SHOHANUZZAMAN — Web Developer & Video Editor | Dhaka">
-<meta property="og:description" content="Reels that stop the scroll. Websites that bring orders. COD landing pages, Facebook Reel ads and Page setup from Dhaka, Bangladesh.">
-<meta property="og:url" content="https://shohanuzzaman-omi.github.io/portfolio/">
-<meta property="og:image" content="https://shohanuzzaman-omi.github.io/portfolio/omi.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SHOHANUZZAMAN — Web Developer & Video Editor | Dhaka">
-<meta name="twitter:description" content="COD landing pages, Facebook Reel ads and Page setup from Dhaka, Bangladesh.">
-<meta name="twitter:image" content="https://shohanuzzaman-omi.github.io/portfolio/omi.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#0b0e1a;color:#eef0ff;overflow-x:hidden}
@@ -160,6 +150,36 @@ footer a{font-weight:700;color:#fff}
 @keyframes geoCore{50%{transform:translate(-50%,-54%) rotate(50deg)}}
 }
 @media(prefers-reduced-motion:reduce){.geo *{animation:none!important}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
+
+@media(max-width:640px){
+ .nav{gap:10px;padding:12px 16px}.logo{font-size:16px;letter-spacing:-.02em}
+ .nav .btn{padding:9px 14px!important;font-size:14px;margin-left:auto}
+ h1{font-size:clamp(34px,11vw,48px)}
+ .pill{flex-wrap:wrap;border-radius:18px;line-height:1.45}
+ .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
+ .bento,.svc,.grid7,.vids{grid-template-columns:1fr}
+ .tile{padding:20px}.tile .num{font-size:42px}
+ .flow .big-card,.pack{padding:24px 20px}
+ .prow{flex-direction:column;align-items:flex-start}.prow .amt{text-align:left}
+ .final{padding:38px 20px;border-radius:24px}
+ #proc{grid-template-columns:1fr!important}
+ .card .thumb{height:170px}
+ footer .wrap{flex-direction:column}
+}
+@media(max-width:900px){#proc{grid-template-columns:1fr!important}}
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#ads">Ad videos</a><a href="#pricing">Pricing</a><a href="#process">Process</a></div>
@@ -274,7 +294,11 @@ const sites=[
  {tag:'Real estate',name:'Property listings',desc:'Listings with viewing enquiry straight to WhatsApp.',href:'realestate.html',img:'img-apartment.jpg'},
  {tag:'NGO · English',name:'NGO corporate site',desc:'Programs, impact stats, stories and donation form to WhatsApp + Sheet.',href:'ngo-english.html',img:'img-ngo-children.jpg'},
  {tag:'NGO · বাংলা',name:'নারী জাগরণ NGO',desc:'কর্মসূচি, প্রভাবের সংখ্যা, গল্প ও অনুদান ফর্ম — পুরোপুরি বাংলায়।',href:'ngo-bangla.html',img:'img-ngo-women-portrait.jpg'},
- {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'}, {tag:'Salon',name:'Salon & spa',desc:'Services, stylists, price list and WhatsApp booking.',href:'salon.html',img:'img-salon.jpg'}, {tag:'Dental',name:'Dental clinic',desc:'Treatments, doctors, fees and appointment enquiry.',href:'dental.html',img:'img-dental.jpg'}, {tag:'Bakery',name:'Bakery & cakes',desc:'Menu, custom cake orders and COD delivery.',href:'bakery.html',img:'img-bakery.jpg'}, {tag:'Interior',name:'Interior design',desc:'Portfolio, packages and consultation booking.',href:'interior.html',img:'img-interior.jpg'}
+ {tag:'Salon & spa',name:'Salon booking',desc:'Service picker with price + time, WhatsApp booking with date and time.',href:'salon.html',img:'img-salon.jpg'},
+ {tag:'Dental clinic',name:'Dental clinic',desc:'Problem picker with treatment, cost idea and appointment booking.',href:'dental.html',img:'img-dental.jpg'},
+ {tag:'Bakery & cakes',name:'Bakery & custom cake',desc:'Cake builder — flavour, weight and delivery total, order on WhatsApp.',href:'bakery.html',img:'img-bakery.jpg'},
+ {tag:'Interior design',name:'Interior design',desc:'Square-foot cost calculator with packages and free site visit.',href:'interior.html',img:'img-interior.jpg'},
+ {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'}
 ];
 document.getElementById('sites').innerHTML=sites.map(s=>
  '<a class="card rv" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+

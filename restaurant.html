@@ -164,6 +164,19 @@ footer{border-top:1px solid var(--line);padding:52px 0 112px;color:var(--mut);fo
 @media(max-width:640px){section{padding:54px 0}.hero{padding:44px 0 54px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.plate{height:132px}.dbody{padding:15px}.dbody h3{font-size:16.5px}.desc{font-size:12.5px;min-height:60px}.price{font-size:20px}.old{font-size:13px}.serves{display:none}.add{padding:11px 6px;font-size:14px}.meta{font-size:12px;gap:8px}.stickybar{display:flex}.floatcard{padding:9px 13px;font-size:12.5px}.count div{min-width:62px}.radios{grid-template-columns:1fr}.hero-meta{gap:20px}}
 @media(max-width:400px){.desc{display:none}.gallery{grid-template-columns:1fr 1fr;gap:11px}.gtile{min-height:150px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
 </style></head><body>
 <div class="demo">ডেমো স্যাম্পল ওয়েবসাইট — আপনার রেস্টুরেন্টের নাম, মেনু ও দাম বসিয়ে এমনই সাইট বানানো যাবে</div>
 <header><div class="wrap nav">

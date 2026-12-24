@@ -176,6 +176,19 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}footer b{
 }
 @media(max-width:400px){.wrap{padding:0 14px}.why,.stats{gap:12px}.stat b{font-size:30px}.count div{width:64px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
 </style></head><body>
 <div class="demo">⚡ Demo sample — BrightPath Academy is fictional. Names, prices &amp; reviews are examples to replace with your own.</div>
 <header><div class="wrap nav">

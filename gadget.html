@@ -147,6 +147,19 @@ footer{border-top:1px solid var(--line);padding:48px 0 110px;color:var(--mut);fo
 @media(max-width:640px){section{padding:52px 0}.hero{padding:46px 0 44px}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.thumb{height:128px}.cbody{padding:14px}.cbody h3{font-size:15.5px}.spec{font-size:12.5px;min-height:58px}.price{font-size:19px}.old{font-size:13px}.stock{display:none}.add{padding:11px 6px;font-size:14px}.stats{gap:22px}.stickybar{display:flex}.chipcard{padding:8px 12px;font-size:12.5px}.c1{left:0}.count div{min-width:62px}.radios{grid-template-columns:1fr}}
 @media(max-width:400px){.cats,.why{grid-template-columns:1fr 1fr;gap:11px}.cat,.wcard{padding:18px}.grid{grid-template-columns:1fr 1fr}.spec{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
 </style></head><body>
 <div class="demo">ডেমো স্যাম্পল ওয়েবসাইট — আপনার শপের নাম, প্রোডাক্ট ও দাম বসিয়ে এমনই সাইট বানানো যাবে</div>
 <header><div class="wrap nav">

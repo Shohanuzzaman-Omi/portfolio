@@ -132,6 +132,19 @@ footer{margin-top:70px;padding:40px 0 110px;border-top:1px solid var(--line);col
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.feats{grid-template-columns:repeat(2,1fr)}.hero .wrap{grid-template-columns:1fr}.heroimg img{aspect-ratio:16/10}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.bento,.checkout,.revs{grid-template-columns:1fr}.nav .links{display:none}.sticky{display:block}.sumcard{position:static}section{padding-top:50px}.b1{left:8px}.b2{right:8px}}
 @media(max-width:460px){.grid{grid-template-columns:1fr 1fr;gap:11px}.pvis{height:130px;font-size:54px}.pbody{padding:13px}.price{font-size:18px}.feats{grid-template-columns:1fr}}
+
+/* Mobile responsiveness audit 2026-12-24 */
+html,body{overflow-x:clip;max-width:100%}
+img,video,iframe,canvas{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+@media(max-width:640px){
+ .wrap{padding-left:16px!important;padding-right:16px!important}
+ input,select,textarea{font-size:16px!important}
+ button,.btn{min-height:44px}
+ h1,h2{overflow-wrap:break-word}
+}
+@media(max-width:380px){.wrap{padding-left:14px!important;padding-right:14px!important}}
 </style></head><body>
 <div class="demo">ডেমো স্যাম্পল — এটি আসল দোকান নয়, এখানে আসল অর্ডার নেওয়া হয় না। নাম, দাম ও নম্বর বদলে নিজের ব্যবসায় ব্যবহার করা যাবে।</div>
 <nav><div class="nav"><a class="logo" href="#">মধু<b>ঘর</b>.</a>
