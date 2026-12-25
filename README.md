@@ -31,7 +31,7 @@ Every sample works end to end — add to cart, check out, send to WhatsApp. They
 - [NGO (English)](https://shohanuzzaman-omi.github.io/portfolio/ngo-english.html)
 - [NGO (Bangla)](https://shohanuzzaman-omi.github.io/portfolio/ngo-bangla.html)
 
-The portfolio homepage also carries 6 ad video samples (honey, clothing, restaurant, skincare, coaching, real estate).
+The portfolio homepage also carries 8 ad video samples (organic food, gadget, clothing, finance, skincare, restaurant, honey and coaching).
 
 ## How orders reach you
 
