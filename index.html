@@ -203,6 +203,27 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
  footer .wrap{flex-direction:column}
 }
 @media(max-width:900px){#proc{grid-template-columns:1fr!important}}
+
+/* Category filter + newest-first (2026-12-29) */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.fchip{appearance:none;border:1.5px solid #ffffff26;background:#ffffff0d;color:#d8dcff;font:700 14px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;min-height:44px;transition:.25s;white-space:nowrap}
+.fchip:hover{border-color:#c6f24e88;color:#fff;transform:translateY(-2px)}
+.fchip.active{background:var(--lime);color:#10140a;border-color:var(--lime);box-shadow:0 8px 24px #c6f24e33}
+.fchip .cnt{opacity:.65;font-weight:800;margin-left:5px}
+.card.hide{display:none}
+.newbadge{position:absolute;top:14px;right:14px;background:var(--coral);color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:.08em;z-index:2;box-shadow:0 8px 20px #ff6b4a55}
+@media(max-width:640px){
+ .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 10px;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+ .filters::-webkit-scrollbar{display:none}
+ .grid7{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+ .grid7 .card .thumb{height:104px}
+ .grid7 .card .body{padding:13px;gap:5px}
+ .grid7 .card h3{font-size:15px;line-height:1.25}
+ .grid7 .card p{font-size:12.5px;line-height:1.5}
+ .grid7 .open{font-size:12.5px}
+ .grid7 .tag{top:8px;left:8px;padding:4px 8px;font-size:10px}
+ .newbadge{top:8px;right:8px;padding:4px 8px;font-size:10px}
+}
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
@@ -241,6 +262,7 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 <section id="samples"><div class="wrap">
 <div class="kicker">Work samples · 16 websites</div><h2>Open one. Try ordering.</h2>
 <p class="sub">Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.</p>
+<div class="filters" id="filters" role="tablist" aria-label="Filter samples by category"></div>
 <div class="grid7" id="sites"></div>
 </div></section>
 
@@ -308,27 +330,41 @@ const words=['COD LANDING PAGES','REEL ADS','WHATSAPP ORDERS','GOOGLE SHEET RECO
 const seq=words.map(w=>'<span>'+w+'<i>✦</i></span>').join('');
 document.getElementById('mtrack').innerHTML=seq+seq;
 const sites=[
- {tag:'E-commerce',name:'Honey shop',desc:'Cart, checkout, COD total, WhatsApp order — with search, filters and reviews.',href:'honey.html',img:'img-honey.jpg'},
- {tag:'Fashion',name:'Clothing shop',desc:'Category filter, size selector, size chart, exchange-friendly checkout.',href:'clothing.html',img:'img-clothing.jpg'},
- {tag:'Gadget',name:'Gadget shop',desc:'Product cards, warranty note, COD order straight to WhatsApp.',href:'gadget.html',img:'img-earbuds.jpg'},
- {tag:'Restaurant',name:'Restaurant menu',desc:'Menu, combos, COD / bKash, WhatsApp ordering.',href:'restaurant.html',img:'img-biryani.jpg'},
- {tag:'Skincare',name:'Skincare shop',desc:'Skin-type filter, routine guide, COD order.',href:'skincare.html',img:'img-skincare.jpg'},
- {tag:'Education',name:'Coaching centre',desc:'Courses, batches and admission enquiry in English.',href:'coaching.html',img:'img-coaching.jpg'},
- {tag:'Real estate',name:'Property listings',desc:'Listings with viewing enquiry straight to WhatsApp.',href:'realestate.html',img:'img-apartment.jpg'},
- {tag:'NGO · English',name:'NGO corporate site',desc:'Programs, impact stats, stories and donation form to WhatsApp + Sheet.',href:'ngo-english.html',img:'img-ngo-children.jpg'},
- {tag:'NGO · বাংলা',name:'নারী জাগরণ NGO',desc:'কর্মসূচি, প্রভাবের সংখ্যা, গল্প ও অনুদান ফর্ম — পুরোপুরি বাংলায়।',href:'ngo-bangla.html',img:'img-ngo-women-portrait.jpg'},
- {tag:'Salon & spa',name:'Salon booking',desc:'Service picker with price + time, WhatsApp booking with date and time.',href:'salon.html',img:'img-salon.jpg'},
- {tag:'Dental clinic',name:'Dental clinic',desc:'Problem picker with treatment, cost idea and appointment booking.',href:'dental.html',img:'img-dental.jpg'},
- {tag:'Bakery & cakes',name:'Bakery & custom cake',desc:'Cake builder — flavour, weight and delivery total, order on WhatsApp.',href:'bakery.html',img:'img-bakery.jpg'},
- {tag:'Interior design',name:'Interior design',desc:'Square-foot cost calculator with packages and free site visit.',href:'interior.html',img:'img-interior.jpg'},
- {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'},
- {tag:'Food / Agro',name:'Zaman Agro — Pure Food Shop',desc:'Ghee, mustard oil, jaggery, honey and sattu — weight variants, cart, COD total and WhatsApp order.',href:'zaman-agro.html',img:'zaman-hero.jpg'},
- {tag:'Garments · English',name:'Buying house website',desc:'Apparel sourcing company profile — products with MOQ & lead time, compliance, process and buyer enquiry form.',href:'buying-house.html',img:'img-buying-house.jpg'}
+ {cat:'Corporation',tag:'Garments · English',name:'Buying house website',desc:'Apparel sourcing company profile — products with MOQ & lead time, compliance, process and buyer enquiry form.',href:'https://shohanuzzaman-omi.github.io/buying-house-website/',img:'img-buying-house.jpg'} ,
+ {cat:'E-commerce',tag:'Food / Agro',name:'Zaman Agro — Pure Food Shop',desc:'Ghee, mustard oil, jaggery, honey and sattu — weight variants, cart, COD total and WhatsApp order.',href:'zaman-agro.html',img:'zaman-hero.jpg'} ,
+ {cat:'Corporation',tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'} ,
+ {cat:'Service',tag:'Interior design',name:'Interior design',desc:'Square-foot cost calculator with packages and free site visit.',href:'interior.html',img:'img-interior.jpg'} ,
+ {cat:'Food & Restaurant',tag:'Bakery & cakes',name:'Bakery & custom cake',desc:'Cake builder — flavour, weight and delivery total, order on WhatsApp.',href:'bakery.html',img:'img-bakery.jpg'} ,
+ {cat:'Service',tag:'Dental clinic',name:'Dental clinic',desc:'Problem picker with treatment, cost idea and appointment booking.',href:'dental.html',img:'img-dental.jpg'} ,
+ {cat:'Service',tag:'Salon & spa',name:'Salon booking',desc:'Service picker with price + time, WhatsApp booking with date and time.',href:'salon.html',img:'img-salon.jpg'} ,
+ {cat:'Corporation',tag:'NGO · বাংলা',name:'নারী জাগরণ NGO',desc:'কর্মসূচি, প্রভাবের সংখ্যা, গল্প ও অনুদান ফর্ম — পুরোপুরি বাংলায়।',href:'ngo-bangla.html',img:'img-ngo-women-portrait.jpg'} ,
+ {cat:'Corporation',tag:'NGO · English',name:'NGO corporate site',desc:'Programs, impact stats, stories and donation form to WhatsApp + Sheet.',href:'ngo-english.html',img:'img-ngo-children.jpg'} ,
+ {cat:'Business',tag:'Real estate',name:'Property listings',desc:'Listings with viewing enquiry straight to WhatsApp.',href:'realestate.html',img:'img-apartment.jpg'} ,
+ {cat:'Education',tag:'Education',name:'Coaching centre',desc:'Courses, batches and admission enquiry in English.',href:'coaching.html',img:'img-coaching.jpg'} ,
+ {cat:'E-commerce',tag:'Skincare',name:'Skincare shop',desc:'Skin-type filter, routine guide, COD order.',href:'skincare.html',img:'img-skincare.jpg'} ,
+ {cat:'Food & Restaurant',tag:'Restaurant',name:'Restaurant menu',desc:'Menu, combos, COD / bKash, WhatsApp ordering.',href:'restaurant.html',img:'img-biryani.jpg'} ,
+ {cat:'E-commerce',tag:'Gadget',name:'Gadget shop',desc:'Product cards, warranty note, COD order straight to WhatsApp.',href:'gadget.html',img:'img-earbuds.jpg'} ,
+ {cat:'E-commerce',tag:'Fashion',name:'Clothing shop',desc:'Category filter, size selector, size chart, exchange-friendly checkout.',href:'clothing.html',img:'img-clothing.jpg'} ,
+ {cat:'E-commerce',tag:'E-commerce',name:'Honey shop',desc:'Cart, checkout, COD total, WhatsApp order — with search, filters and reviews.',href:'honey.html',img:'img-honey.jpg'}
 ];
-document.getElementById('sites').innerHTML=sites.map(s=>
- '<a class="card rv" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+
+document.getElementById('sites').innerHTML=sites.map((s,i)=>
+ '<a class="card rv" data-category="'+s.cat+'" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+(i===0?'<span class="newbadge">NEW</span>':'')+
  (s.img?'<img src="'+s.img+'" alt="'+s.name+' sample" loading="lazy">':'<div class="gadget-thumb">'+s.emoji+'</div>')+
- '</div><div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="open">Live sample →</span></div></a>').join('');
+ '</div><div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="open">Live sample \u2192</span></div></a>').join('');
+const catOrder=['All','Corporation','Business','E-commerce','Food & Restaurant','Education','Service'];
+const catCount=c=>c==='All'?sites.length:sites.filter(s=>s.cat===c).length;
+document.getElementById('filters').innerHTML=catOrder.filter(c=>catCount(c)>0).map((c,i)=>
+ '<button type="button" class="fchip'+(i===0?' active':'')+'" data-filter="'+c+'" role="tab" aria-selected="'+(i===0)+'">'+c+'<span class="cnt">('+catCount(c)+')</span></button>').join('');
+document.getElementById('filters').addEventListener('click',e=>{
+ const btn=e.target.closest('.fchip');if(!btn)return;
+ document.querySelectorAll('.fchip').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn)});
+ const f=btn.dataset.filter;
+ document.querySelectorAll('#sites .card').forEach(card=>{
+  const show=f==='All'||card.dataset.category===f;
+  card.classList.toggle('hide',!show);
+  if(show)card.classList.add('in');
+ });
+});
 const vids=[
  {name:'Organic food ad',note:'Light theme · COD offer',src:'ad2-food.mp4',poster:'poster2-food.jpg'},
  {name:'Gadget ad',note:'Dark theme · fast charging',src:'ad2-gadget.mp4',poster:'poster2-gadget.jpg'},
