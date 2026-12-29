@@ -224,7 +224,45 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
  .grid7 .tag{top:8px;left:8px;padding:4px 8px;font-size:10px}
  .newbadge{top:8px;right:8px;padding:4px 8px;font-size:10px}
 }
-</style></head><body>
+
+/* Mobile dynamic upgrade (2026-12-29) */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--coral));z-index:100;border-radius:0 3px 3px 0}
+nav{transition:box-shadow .3s}nav.scrolled{box-shadow:0 10px 34px #000a}
+nav.scrolled .nav{padding-top:10px;padding-bottom:10px}.nav{transition:padding .3s}
+.typed-line{margin-top:16px;font-family:Archivo;font-weight:800;font-size:17px;color:#d8dcff}
+.typed-line #typed{color:var(--lime)}
+.typed-line .caret{display:inline-block;width:2px;height:1em;background:var(--cyan);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.float-badges{display:none}
+@media(max-width:1024px){
+ .float-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+ .float-badges span{background:#141830d9;border:1px solid #ffffff24;border-radius:14px;padding:9px 13px;font-size:12.5px;font-weight:800;box-shadow:0 14px 30px #0007;animation:geoFloat 5s ease-in-out infinite}
+ .float-badges span:nth-child(2){animation-delay:-1.6s;color:var(--cyan)}
+ .float-badges span:nth-child(3){animation-delay:-3.1s;color:#ffb84a}
+ .float-badges b{color:var(--lime)}
+}
+@keyframes geoFloat{50%{translate:0 -9px}}
+.card,.vid,.tile,.btn,.fchip{-webkit-tap-highlight-color:transparent}
+.card:active,.vid:active{transform:scale(.975)}
+.btn:active,.fchip:active{transform:scale(.96)}
+@keyframes cardPop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.card.pop{animation:cardPop .45s cubic-bezier(.2,.8,.25,1) both}
+.kicker,.sub{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+section h2{transition:opacity .7s cubic-bezier(.2,.7,.2,1) .08s,transform .7s cubic-bezier(.2,.7,.2,1) .08s}
+.pre-rv{opacity:0;transform:translateY(22px)}
+#toTop{position:fixed;right:16px;bottom:92px;z-index:61;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff2a;background:#141830e6;color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:.3s;box-shadow:0 14px 30px #0009}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+@media(min-width:561px){#toTop{bottom:24px}}
+.sticky{bottom:calc(14px + env(safe-area-inset-bottom))}
+.sticky .row{display:flex;gap:10px}
+.sticky a{flex:1;white-space:nowrap;font-size:15px;padding:15px 10px;align-items:center}
+.sticky a.alt{background:#141830f2;color:#fff;border:1.5px solid #ffffff33;flex:0 0 34%}
+footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto}.rv,.pre-rv{opacity:1;transform:none}
+}
+</style></head><body><div id="progress"></div>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
 <a class="btn" style="padding:10px 18px" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></div></nav>
@@ -236,6 +274,8 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 <div class="cta"><a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">Start with a free sample →</a>
 <a class="btn ghost" href="#samples">See my work</a></div>
 <p class="note">Your first sample is made with your own product. You only pay if you love it.</p><div class="trust"><span>✓ Sample first</span><span>✓ COD-ready checkout</span><span>✓ WhatsApp + Google Sheet</span><span>✓ BDT &amp; USD pricing</span></div>
+<p class="typed-line">I build <span id="typed">COD landing pages</span><span class="caret"></span></p>
+<div class="float-badges" aria-hidden="true"><span><b>16</b> website samples</span><span><b>24h</b> first sample</span><span><b>COD</b> WhatsApp + Sheet</span></div>
 
 <div class="geo" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="core"></div><div class="sq s1"></div><div class="sq s2"></div><div class="tri"></div><div class="plus">+</div><div class="orb o1"></div><div class="orb o2"></div><div class="gcard g1"><b>16</b><span>website samples</span></div><div class="gcard g2"><b>24h</b><span>first sample</span></div><div class="gcard g3"><b>COD</b><span>WhatsApp + Sheet</span></div></div>
 <div class="bento">
@@ -322,7 +362,8 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 <div><b style="color:#fff">SHOHANUZZAMAN</b> — Web Developer &amp; Video Editor, Mirpur, Dhaka.<br>Sample shops are demos with sample prices; your shop gets your own name, products and number.</div>
 <div style="display:flex;gap:18px;flex-wrap:wrap"><a href="services.html">Services</a><a href="reel-ads.html">Reel Ads</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="about.html">About</a><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.youtube.com/@SHOHANUZZAMAN-YT" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/ShohanuzzamanYT" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/shohanuzzaman2026" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/imshohanuzzaman/" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></footer>
-<div class="sticky"><a href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample." target="_blank" rel="noopener">💬 Free sample on WhatsApp</a></div>
+<button id="toTop" aria-label="Back to top">↑</button>
+<div class="sticky"><div class="row"><a class="alt" href="#samples">Samples</a><a href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample." target="_blank" rel="noopener">💬 Free sample on WhatsApp</a></div></div>
 
 <script>
 const WA='8801323579979';
@@ -382,4 +423,40 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 if(window.innerWidth<900)document.getElementById('proc').style.gridTemplateColumns='1fr';
+
+/* Mobile dynamic upgrade (2026-12-29) */
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// typing rotator
+(function(){const el=document.getElementById('typed');if(!el||reduced)return;
+const words=['COD landing pages','Facebook Reel ads','WhatsApp order shops','company websites','thumbnails that earn clicks'];
+let wi=0,ci=words[0].length,del=false;
+(function step(){const w=words[wi];
+ if(!del){ci++;if(ci>=w.length){ci=w.length;del=true;el.textContent=w;return setTimeout(step,1700)}}
+ else{ci--;if(ci<=0){ci=0;del=false;wi=(wi+1)%words.length}}
+ el.textContent=words[wi].slice(0,ci);setTimeout(step,del?34:62)})();})();
+// heading reveal + stagger
+document.querySelectorAll('section .kicker,section h2,section .sub,.final h2').forEach(el=>el.classList.add('pre-rv'));
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre-rv');hio.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.pre-rv').forEach(el=>hio.observe(el));
+document.querySelectorAll('.bento,.svc,.grid7,.vids,.steps,.plist').forEach(g=>{
+ [...g.children].forEach((c,i)=>{if(c.classList.contains('rv'))c.style.transitionDelay=Math.min(i,7)*70+'ms'});});
+// filter pop animation + chip centering
+document.getElementById('filters').addEventListener('click',e=>{
+ const btn=e.target.closest('.fchip');if(!btn)return;
+ btn.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
+ let i=0;document.querySelectorAll('#sites .card:not(.hide)').forEach(c=>{
+  c.classList.remove('pop');void c.offsetWidth;c.style.animationDelay=(i++*55)+'ms';c.classList.add('pop');});
+});
+// scroll progress, nav shrink, back-to-top (rAF-throttled)
+const prog=document.getElementById('progress'),navEl=document.querySelector('nav'),toTop=document.getElementById('toTop');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ prog.style.width=(max>0?scrollY/max*100:0)+'%';
+ navEl.classList.toggle('scrolled',scrollY>40);
+ toTop.classList.toggle('show',scrollY>700);
+ ticking=false})},{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+// images: async decode
+document.querySelectorAll('img').forEach(im=>{im.decoding='async'});
 </script></body></html>
