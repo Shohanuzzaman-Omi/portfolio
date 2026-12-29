@@ -299,6 +299,25 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .softbtns .demo{background:var(--lime);color:#10140a}
 .softbtns .ghost2{border:1.5px solid #ffffff33;color:#fff;background:#ffffff0d}
 @media(max-width:760px){.softgrid{grid-template-columns:1fr}.softcard .shot img{height:210px}.maintab{font-size:15px;padding:14px 6px}}
+
+/* View More: 6 + 6 on homepage (2026-12-29) */
+#pane-websites .grid7,#ads .vids{grid-template-columns:repeat(2,1fr)}
+#pane-websites .grid7 .card .thumb{height:250px}
+#ads .vids{max-width:880px;margin-left:auto;margin-right:auto}
+.viewmore{display:flex;justify-content:center;margin-top:34px}
+.viewmore a{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(92deg,var(--lime),var(--cyan));color:#10140a;font-family:Archivo;font-weight:900;font-size:16.5px;padding:17px 34px;border-radius:999px;min-height:56px;box-shadow:0 14px 36px #c6f24e33;transition:.25s;-webkit-tap-highlight-color:transparent}
+.viewmore a:hover{transform:translateY(-3px);box-shadow:0 20px 44px #c6f24e55}
+.viewmore a:active{transform:scale(.96)}
+.viewmore a small{font:700 12.5px Inter,sans-serif;opacity:.72}
+@media(max-width:640px){
+ #pane-websites .grid7 .card .thumb{height:104px}
+ #ads .vids{grid-template-columns:repeat(2,1fr)!important;gap:12px}
+ #ads .vid .body{padding:12px}
+ #ads .vid h3{font-size:14.5px;line-height:1.3}
+ #ads .vid p{font-size:12px;line-height:1.45}
+ #ads .vid video{aspect-ratio:9/12}
+ .viewmore a{width:100%;justify-content:center;padding:16px 18px;font-size:15.5px}
+}
 </style></head><body><div id="progress"></div>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
@@ -344,8 +363,8 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <button type="button" class="maintab" data-pane="software" role="tab" aria-selected="false">🧾 Management Software<small>2 systems · live demo</small></button>
 </div>
 <div class="tabpane on" id="pane-websites">
-<div class="filters" id="filters" role="tablist" aria-label="Filter samples by category"></div>
 <div class="grid7" id="sites"></div>
+<div class="viewmore"><a href="samples.html">View More — all website samples <small>16 samples · filter by category</small> →</a></div>
 </div>
 <div class="tabpane" id="pane-software">
 <div class="softgrid">
@@ -371,6 +390,7 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <div class="kicker">Ad video samples · 8 videos</div><h2>Your product can look like this</h2>
 <p class="sub">Tap play. Each ad is built around one product, one price and one clear next step. I will show you a sample with your own product first.</p>
 <div class="vids" id="vids"></div>
+<div class="viewmore"><a href="reel-ads.html">View More — all reel ad samples <small>8 videos</small> →</a></div>
 </div></section>
 
 <section id="security"><div class="wrap">
@@ -460,24 +480,10 @@ const sites=[
  {cat:'E-commerce',tag:'Fashion',name:'Clothing shop',desc:'Category filter, size selector, size chart, exchange-friendly checkout.',href:'clothing.html',img:'img-clothing.jpg'} ,
  {cat:'E-commerce',tag:'E-commerce',name:'Honey shop',desc:'Cart, checkout, COD total, WhatsApp order — with search, filters and reviews.',href:'honey.html',img:'img-honey.jpg'}
 ];
-document.getElementById('sites').innerHTML=sites.map((s,i)=>
+document.getElementById('sites').innerHTML=sites.slice(0,6).map((s,i)=>
  '<a class="card rv" data-category="'+s.cat+'" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+(i===0?'<span class="newbadge">NEW</span>':'')+
  (s.img?'<img src="'+s.img+'" alt="'+s.name+' sample" loading="lazy">':'<div class="gadget-thumb">'+s.emoji+'</div>')+
  '</div><div class="body"><h3>'+s.name+'</h3><p>'+s.desc+'</p><span class="open">Live sample \u2192</span></div></a>').join('');
-const catOrder=['All','Corporation','Business','E-commerce','Food & Restaurant','Education','Service'];
-const catCount=c=>c==='All'?sites.length:sites.filter(s=>s.cat===c).length;
-document.getElementById('filters').innerHTML=catOrder.filter(c=>catCount(c)>0).map((c,i)=>
- '<button type="button" class="fchip'+(i===0?' active':'')+'" data-filter="'+c+'" role="tab" aria-selected="'+(i===0)+'">'+c+'<span class="cnt">('+catCount(c)+')</span></button>').join('');
-document.getElementById('filters').addEventListener('click',e=>{
- const btn=e.target.closest('.fchip');if(!btn)return;
- document.querySelectorAll('.fchip').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-selected',b===btn)});
- const f=btn.dataset.filter;
- document.querySelectorAll('#sites .card').forEach(card=>{
-  const show=f==='All'||card.dataset.category===f;
-  card.classList.toggle('hide',!show);
-  if(show)card.classList.add('in');
- });
-});
 const vids=[
  {name:'Organic food ad',note:'Light theme · COD offer',src:'ad2-food.mp4',poster:'poster2-food.jpg'},
  {name:'Gadget ad',note:'Dark theme · fast charging',src:'ad2-gadget.mp4',poster:'poster2-gadget.jpg'},
@@ -488,7 +494,7 @@ const vids=[
  {name:'Honey ad',note:'COD call-to-action',src:'ad-honey.mp4',poster:'poster-honey.jpg'},
  {name:'Coaching ad',note:'English voiceover',src:'ad-coaching.mp4',poster:'poster-coaching.jpg'}
 ];
-document.getElementById('vids').innerHTML=vids.map(v=>
+document.getElementById('vids').innerHTML=vids.slice(0,6).map(v=>
  '<div class="vid rv"><video controls preload="none" playsinline poster="'+v.poster+'" src="'+v.src+'"></video><div class="body"><h3>'+v.name+'</h3><p>'+v.note+'</p></div></div>').join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
@@ -512,13 +518,6 @@ const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.pre-rv').forEach(el=>hio.observe(el));
 document.querySelectorAll('.bento,.svc,.grid7,.vids,.steps,.plist,.secgrid').forEach(g=>{
  [...g.children].forEach((c,i)=>{if(c.classList.contains('rv'))c.style.transitionDelay=Math.min(i,7)*70+'ms'});});
-// filter pop animation + chip centering
-document.getElementById('filters').addEventListener('click',e=>{
- const btn=e.target.closest('.fchip');if(!btn)return;
- btn.scrollIntoView({behavior:reduced?'auto':'smooth',inline:'center',block:'nearest'});
- let i=0;document.querySelectorAll('#sites .card:not(.hide)').forEach(c=>{
-  c.classList.remove('pop');void c.offsetWidth;c.style.animationDelay=(i++*55)+'ms';c.classList.add('pop');});
-});
 // scroll progress, nav shrink, back-to-top (rAF-throttled)
 const prog=document.getElementById('progress'),navEl=document.querySelector('nav'),toTop=document.getElementById('toTop');
 let ticking=false;
