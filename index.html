@@ -128,7 +128,7 @@ footer a{font-weight:700;color:#fff}
 .sticky a{display:flex;justify-content:center;background:#25d366;color:#06280f;font-weight:900;padding:16px;border-radius:999px;box-shadow:0 14px 34px #000a;font-size:16px}
 .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){.bento,.svc{grid-template-columns:repeat(2,1fr)}.grid7,.vids{grid-template-columns:repeat(2,1fr)}.flow,.pricing{grid-template-columns:1fr}.nav .links{display:none}}
-@media(max-width:560px){.bento,.svc{grid-template-columns:1fr}.grid7,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 1}.sticky{display:block}.hero{padding-top:42px}section{padding-top:56px}.vid video{aspect-ratio:9/11}}
+@media(max-width:560px){.bento,.svc,.grid7,.vids{grid-template-columns:1fr}.tile.wide{grid-column:span 1}.sticky{display:block}.hero{padding-top:42px}section{padding-top:56px}.vid video{aspect-ratio:9/11}}
 
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(75% 70% at 50% 25%,#000 30%,transparent 100%);pointer-events:none}
 .hero:after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-220px;background:conic-gradient(from 120deg,#c6f24e55,#43d9d255,#8b7bff55,#ff6b4a55,#c6f24e55);filter:blur(70px);opacity:.55;animation:spinSlow 16s linear infinite;pointer-events:none}
@@ -193,19 +193,7 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
  h1{font-size:clamp(34px,11vw,48px)}
  .pill{flex-wrap:wrap;border-radius:18px;line-height:1.45}
  .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}
- .bento,.svc{grid-template-columns:1fr}
- .grid7,.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
- .grid7 .card,.vids .vid{min-width:0;border-radius:16px}
- .grid7 .card .thumb{height:96px}
- .grid7 .tag{top:8px;left:8px;padding:4px 8px;font-size:10.5px;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
- .grid7 .card .body{padding:12px;gap:6px}
- .grid7 .card h3{font-size:15.5px;line-height:1.25;overflow-wrap:break-word}
- .grid7 .card p{font-size:12.5px;line-height:1.45;overflow-wrap:break-word}
- .grid7 .open{font-size:13px}
- .grid7 .gadget-thumb{font-size:42px}
- .vids .vid .body{padding:11px 12px}
- .vids .vid h3{font-size:14.5px;line-height:1.3;overflow-wrap:break-word}
- .vids .vid p{font-size:12px;line-height:1.45;overflow-wrap:break-word}
+ .bento,.svc,.grid7,.vids{grid-template-columns:1fr}
  .tile{padding:20px}.tile .num{font-size:42px}
  .flow .big-card,.pack{padding:24px 20px}
  .prow{flex-direction:column;align-items:flex-start}.prow .amt{text-align:left}
@@ -215,25 +203,9 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
  footer .wrap{flex-direction:column}
 }
 @media(max-width:900px){#proc{grid-template-columns:1fr!important}}
-/* Super Shop POS first-visit popup */
-.pos-pop-backdrop{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,7,16,.72);backdrop-filter:blur(6px)}
-.pos-pop-backdrop.open{display:flex}
-.pos-pop{position:relative;width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(160deg,#181d3d,#11142a);border:1px solid #c6f24e55;border-radius:24px;padding:32px 28px 26px;box-shadow:0 30px 80px #000c;color:#fff;animation:posPopIn .35s ease}
-@keyframes posPopIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.pos-pop-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.pos-pop-close:hover{background:#ffffff26}
-.pos-pop-close:focus-visible,.pos-pop a:focus-visible{outline:3px solid var(--lime,#c6f24e);outline-offset:3px}
-.pos-pop .kicker{padding-right:44px}
-.pos-pop h2{font-size:clamp(26px,6vw,36px);line-height:1.12;margin:10px 0 12px}
-.pos-pop p{color:#cfd3e6;line-height:1.6;margin:0 0 14px}
-.pos-pop ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-weight:600}
-.pos-pop .cta{display:flex;flex-wrap:wrap;gap:12px}
-.pos-pop .more{display:inline-block;margin-top:16px;color:#eaffb0;font-weight:700}
-@media(max-width:640px){.pos-pop{padding:28px 20px 22px;border-radius:20px}.pos-pop .cta .btn{flex:1 1 100%;justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:reduce){.pos-pop{animation:none}}
 </style></head><body>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
-<div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="pos.html">Shop POS</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
+<div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
 <a class="btn" style="padding:10px 18px" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -267,7 +239,7 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 </div></div></section>
 
 <section id="samples"><div class="wrap">
-<div class="kicker">Work samples · 15 websites</div><h2>Open one. Try ordering.</h2>
+<div class="kicker">Work samples · 16 websites</div><h2>Open one. Try ordering.</h2>
 <p class="sub">Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.</p>
 <div class="grid7" id="sites"></div>
 </div></section>
@@ -290,12 +262,6 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 <div class="step rv"><div class="n">2</div><div><h3>You get a WhatsApp</h3><p>The complete order arrives as a message. Call or chat to confirm — cash on delivery, as usual.</p></div></div>
 <div class="step rv"><div class="n">3</div><div><h3>Sheet keeps the record</h3><p>Every order saved in Google Sheet, so nothing gets lost in a busy inbox.</p></div></div>
 </div></div></div></section>
-
-<section id="pos"><div class="wrap">
-<div class="kicker">Super Shop POS · ৳199/month for first 2 months, then ৳699/month</div><h2>Shop billing, stock &amp; baki — in one place</h2>
-<p class="sub">My own POS software for Bangladeshi shops: fast billing, barcode scanning (scanner or phone camera), stock &amp; expiry alerts, customer baki ledger, daily reports — Bangla &amp; English, phone or computer. Setup, product entry and staff training included. Pricing: ৳199/month for the first 2 months, then ৳699/month.</p>
-<div class="cta" style="margin-top:24px"><a class="btn" href="pos.html">See Super Shop POS →</a><a class="btn ghost" href="https://shohanuzzaman-omi.github.io/supershop-pos/" target="_blank" rel="noopener">Try the live demo</a></div>
-</div></section>
 
 <section id="pricing"><div class="wrap">
 <div class="kicker">Pricing</div><h2>Clear prices, in BDT &amp; USD</h2>
@@ -356,7 +322,8 @@ const sites=[
  {tag:'Bakery & cakes',name:'Bakery & custom cake',desc:'Cake builder — flavour, weight and delivery total, order on WhatsApp.',href:'bakery.html',img:'img-bakery.jpg'},
  {tag:'Interior design',name:'Interior design',desc:'Square-foot cost calculator with packages and free site visit.',href:'interior.html',img:'img-interior.jpg'},
  {tag:'Corporate software',name:'SaaS dashboard',desc:'HR, payroll, tasks and reports — dashboard mockup with pricing and demo booking.',href:'corporate-software.html',img:'img-corporate-dashboard.jpg'},
- {tag:'Food / Agro',name:'Zaman Agro — Pure Food Shop',desc:'Ghee, mustard oil, jaggery, honey and sattu — weight variants, cart, COD total and WhatsApp order.',href:'zaman-agro.html',img:'zaman-hero.jpg'}
+ {tag:'Food / Agro',name:'Zaman Agro — Pure Food Shop',desc:'Ghee, mustard oil, jaggery, honey and sattu — weight variants, cart, COD total and WhatsApp order.',href:'zaman-agro.html',img:'zaman-hero.jpg'},
+ {tag:'Garments · English',name:'Buying house website',desc:'Apparel sourcing company profile — products with MOQ & lead time, compliance, process and buyer enquiry form.',href:'buying-house.html',img:'img-buying-house.jpg'}
 ];
 document.getElementById('sites').innerHTML=sites.map(s=>
  '<a class="card rv" target="_blank" rel="noopener" href="'+s.href+'"><div class="thumb"><span class="tag">'+s.tag+'</span>'+
@@ -379,57 +346,4 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const end=+e.target.dataset.count,t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 if(window.innerWidth<900)document.getElementById('proc').style.gridTemplateColumns='1fr';
-</script>
-<div class="pos-pop-backdrop" id="posPopBackdrop" hidden>
-  <div class="pos-pop" role="dialog" aria-modal="true" aria-labelledby="posPopTitle" aria-describedby="posPopDesc">
-    <button class="pos-pop-close" id="posPopClose" type="button" aria-label="Close popup">&times;</button>
-    <div class="kicker">Super Shop POS · ৳199/month for first 2 months, then ৳699/month</div>
-    <h2 id="posPopTitle">Your shop billing, stock &amp; baki — in one place</h2>
-    <p id="posPopDesc">Try my POS software for Bangladeshi shops — ৳199/month for the first 2 months, then ৳699/month. Setup, product &amp; baki entry and staff training included.</p>
-    <ul>
-      <li>✓ Fast billing &amp; memo (58mm / 80mm / A4)</li>
-      <li>✓ Barcode scanner or phone camera</li>
-      <li>✓ Stock, expiry alerts &amp; customer baki ledger</li>
-      <li>✓ Bangla &amp; English — phone or computer</li>
-    </ul>
-    <div class="cta">
-      <a class="btn" href="https://shohanuzzaman-omi.github.io/supershop-pos/" target="_blank" rel="noopener">Try the live demo</a>
-      <a class="btn ghost" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20the%20Super%20Shop%20POS%20pilot%20(first%202%20months%20199%20taka%20per%20month%2C%20then%20699%20taka%20per%20month)%20for%20my%20shop." target="_blank" rel="noopener">WhatsApp: 01323-579979</a>
-    </div>
-    <a class="more" href="pos.html">See full POS details →</a>
-  </div>
-</div>
-<script>
-(function(){
-  var KEY='superShopPosPopupSeen_v1';
-  var backdrop=document.getElementById('posPopBackdrop');
-  var closeBtn=document.getElementById('posPopClose');
-  var lastFocus=null;
-  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
-  function close(){
-    backdrop.classList.remove('open'); backdrop.hidden=true;
-    document.body.style.overflow='';
-    document.removeEventListener('keydown',onKey);
-    if(lastFocus&&lastFocus.focus) lastFocus.focus();
-  }
-  function onKey(e){
-    if(e.key==='Escape'){ close(); return; }
-    if(e.key!=='Tab') return;
-    var f=backdrop.querySelectorAll('button,a[href]');
-    if(!f.length) return;
-    var first=f[0], last=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
-  }
-  closeBtn.addEventListener('click',close);
-  backdrop.addEventListener('click',function(e){ if(e.target===backdrop) close(); });
-  setTimeout(function(){
-    try{ localStorage.setItem(KEY,'1'); }catch(e){}
-    lastFocus=document.activeElement;
-    backdrop.hidden=false; backdrop.classList.add('open');
-    document.body.style.overflow='hidden';
-    document.addEventListener('keydown',onKey);
-    closeBtn.focus();
-  },1200);
-})();
 </script></body></html>
