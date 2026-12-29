@@ -262,6 +262,35 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  html{scroll-behavior:auto}.rv,.pre-rv{opacity:1;transform:none}
 }
+
+/* Websites / Management Software tabs (2026-12-29) */
+.maintabs{display:flex;gap:12px;margin-top:30px;background:#ffffff0d;border:1.5px solid #ffffff1f;padding:8px;border-radius:20px;max-width:640px}
+.maintab{flex:1;appearance:none;border:0;background:transparent;color:#d8dcff;font:800 17px Archivo,Inter,sans-serif;padding:16px 12px;border-radius:14px;cursor:pointer;min-height:56px;transition:.3s;-webkit-tap-highlight-color:transparent}
+.maintab small{display:block;font:700 12px Inter,sans-serif;opacity:.7;margin-top:3px}
+.maintab:hover{color:#fff}
+.maintab.active{background:var(--lime);color:#10140a;box-shadow:0 10px 28px #c6f24e33}
+.maintab:active{transform:scale(.97)}
+.tabpane{display:none}
+.tabpane.on{display:block;animation:paneIn .45s cubic-bezier(.2,.8,.25,1) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.softgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:30px}
+.softcard{background:linear-gradient(160deg,#1a1f3d,#12162c);border:1.5px solid #ffffff1f;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.softcard:hover{transform:translateY(-5px);border-color:#c6f24e66;box-shadow:0 24px 50px #000a}
+.softcard .shot{position:relative}
+.softcard .shot img{width:100%;height:250px;object-fit:cover;object-position:top;display:block}
+.softcard .sbody{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.softcard h3{font-size:24px}
+.softcard p{color:#c6cbf5;line-height:1.65;font-size:15px}
+.softfeats{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.softfeats span{background:#ffffff0f;border:1px solid #ffffff1f;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#e6e9ff}
+.softprice{font-family:Archivo;font-weight:900;font-size:19px;color:var(--lime)}
+.softprice small{display:block;font:700 12.5px Inter,sans-serif;color:#aab1e8;margin-top:2px}
+.softbtns{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.softbtns a{flex:1;text-align:center;padding:14px 10px;border-radius:14px;font-weight:800;font-size:15px;min-height:50px;display:flex;align-items:center;justify-content:center;transition:.25s;-webkit-tap-highlight-color:transparent}
+.softbtns a:active{transform:scale(.96)}
+.softbtns .demo{background:var(--lime);color:#10140a}
+.softbtns .ghost2{border:1.5px solid #ffffff33;color:#fff;background:#ffffff0d}
+@media(max-width:760px){.softgrid{grid-template-columns:1fr}.softcard .shot img{height:210px}.maintab{font-size:15px;padding:14px 6px}}
 </style></head><body><div id="progress"></div>
 <nav><div class="nav"><a class="logo" href="#">SHOHAN<b>UZZAMAN</b></a>
 <div class="links"><a href="about.html">About Md Shohanuzzaman</a><a href="services.html">Services</a><a href="#samples">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div>
@@ -300,10 +329,34 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 </div></div></section>
 
 <section id="samples"><div class="wrap">
-<div class="kicker">Work samples · 16 websites</div><h2>Open one. Try ordering.</h2>
-<p class="sub">Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.</p>
+<div class="kicker">Work samples · 16 websites + 2 software</div><h2 id="samplesH">Open one. Try ordering.</h2>
+<p class="sub" id="samplesSub">Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.</p>
+<div class="maintabs" role="tablist" aria-label="Websites or management software">
+<button type="button" class="maintab active" data-pane="websites" role="tab" aria-selected="true">🌐 Websites<small>16 live samples</small></button>
+<button type="button" class="maintab" data-pane="software" role="tab" aria-selected="false">🧾 Management Software<small>2 systems · live demo</small></button>
+</div>
+<div class="tabpane on" id="pane-websites">
 <div class="filters" id="filters" role="tablist" aria-label="Filter samples by category"></div>
 <div class="grid7" id="sites"></div>
+</div>
+<div class="tabpane" id="pane-software">
+<div class="softgrid">
+<article class="softcard"><div class="shot"><span class="tag">Shop &amp; company POS</span><img src="img-pos-software.jpg" alt="Super Shop POS sell screen"></div>
+<div class="sbody"><h3>Super Shop POS</h3>
+<p>দোকান থেকে বড় কোম্পানি — বিক্রি, বাকি (Due), stock, quotation আর report, সব এক জায়গায়। AI Assistant-কে জিজ্ঞেস করলেই হিসাবের উত্তর। ফোন আর computer, দুটোতেই চলে।</p>
+<div class="softfeats"><span>বিক্রি / Billing</span><span>বাকি (Due)</span><span>Stock</span><span>Quotation</span><span>Report</span><span>AI Assistant</span></div>
+<div class="softprice">প্রথম ২ মাস ৳199/মাস<small>এরপর ৳699/মাস · hardware আলাদা</small></div>
+<div class="softbtns"><a class="demo" href="https://shohanuzzaman-omi.github.io/supershop-pos/" target="_blank" rel="noopener">▶ Live Demo</a><a class="ghost2" href="pos.html">Details →</a></div>
+</div></article>
+<article class="softcard"><div class="shot"><span class="tag">Restaurant management</span><img src="img-restaurant-pos.jpg" alt="Restaurant Management POS table screen"></div>
+<div class="sbody"><h3>Restaurant Management POS</h3>
+<p>Table ধরে order, kitchen-এ সরাসরি পাঠানো, billing — Owner, Kitchen আর Billing-এর আলাদা account। Quarter / half / full menu, প্রতিদিন আর মাসের report।</p>
+<div class="softfeats"><span>Table order</span><span>Kitchen screen</span><span>Billing</span><span>Quarter/Half/Full</span><span>Daily report</span><span>Monthly report</span></div>
+<div class="softprice">দাম জানতে জিজ্ঞেস করুন<small>আপনার restaurant অনুযায়ী setup</small></div>
+<div class="softbtns"><a class="demo" href="https://shohanuzzaman-omi.github.io/restaurant-pos/" target="_blank" rel="noopener">▶ Demo দেখুন</a><a class="ghost2" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20to%20know%20about%20the%20Restaurant%20Management%20POS." target="_blank" rel="noopener">💬 জিজ্ঞেস করুন</a></div>
+</div></article>
+</div>
+</div>
 </div></section>
 
 <section id="ads"><div class="wrap">
@@ -459,4 +512,16 @@ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFr
 toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
 // images: async decode
 document.querySelectorAll('img').forEach(im=>{im.decoding='async'});
+/* Websites / Software main tabs */
+(function(){const tabs=document.querySelectorAll('.maintab');
+const H=document.getElementById('samplesH'),SUB=document.getElementById('samplesSub');
+const copy={websites:['Open one. Try ordering.','Add to cart, check out, send to WhatsApp — every sample works end to end. They are demos, so no real order is placed.'],
+software:['Software that runs the shop.','দুটি management software — live demo খুলে নিজে চালিয়ে দেখুন। Demo data, আসল হিসাব নয়।']};
+tabs.forEach(t=>t.addEventListener('click',()=>{
+ tabs.forEach(b=>{b.classList.toggle('active',b===t);b.setAttribute('aria-selected',b===t)});
+ const k=t.dataset.pane;
+ document.querySelectorAll('.tabpane').forEach(pn=>pn.classList.toggle('on',pn.id==='pane-'+k));
+ H.textContent=copy[k][0];SUB.textContent=copy[k][1];
+}));})();
+
 </script></body></html>
