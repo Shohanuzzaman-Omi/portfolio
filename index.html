@@ -63,6 +63,14 @@ h1 .hl2{background:linear-gradient(92deg,var(--coral),#ffb84a);-webkit-backgroun
 .mtrack{display:flex;gap:44px;white-space:nowrap;font-family:Archivo;font-weight:800;font-size:17px;animation:scroll 26s linear infinite;width:max-content}
 .mtrack span i{color:var(--lime);font-style:normal;margin-right:44px}
 @keyframes scroll{to{transform:translateX(-50%)}}
+.secgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.secgrid .tile h3{font-size:18px;margin-bottom:8px}.secgrid .tile p{margin-top:0}
+.workwith{margin-top:44px}
+.wwtrack{display:flex;gap:14px;white-space:nowrap;width:max-content;animation:scroll 34s linear infinite;padding:6px 0}
+.wwtrack.rev{animation-direction:reverse}
+.wwchip{border:1px solid #ffffff22;background:linear-gradient(150deg,#1a2048,#11142a);border-radius:999px;padding:12px 22px;font-family:Archivo;font-weight:800;font-size:16px;color:#fff}
+.wwchip i{font-style:normal;margin-right:8px}
+.wwrow{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 section{padding:76px 0 10px}
 .kicker{color:var(--lime);font-weight:800;letter-spacing:.16em;font-size:12.5px;text-transform:uppercase}
 h2{font-size:clamp(30px,4.6vw,48px);font-weight:900;margin:10px 0 12px;line-height:1.05}
@@ -127,7 +135,7 @@ footer a{font-weight:700;color:#fff}
 .sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
 .sticky a{display:flex;justify-content:center;background:#25d366;color:#06280f;font-weight:900;padding:16px;border-radius:999px;box-shadow:0 14px 34px #000a;font-size:16px}
 .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
-@media(max-width:900px){.bento,.svc{grid-template-columns:repeat(2,1fr)}.grid7,.vids{grid-template-columns:repeat(2,1fr)}.flow,.pricing{grid-template-columns:1fr}.nav .links{display:none}}
+@media(max-width:900px){.bento,.svc,.secgrid{grid-template-columns:repeat(2,1fr)}.grid7,.vids{grid-template-columns:repeat(2,1fr)}.flow,.pricing{grid-template-columns:1fr}.nav .links{display:none}}
 @media(max-width:560px){.bento,.svc,.grid7,.vids{grid-template-columns:1fr}.tile.wide{grid-column:span 1}.sticky{display:block}.hero{padding-top:42px}section{padding-top:56px}.vid video{aspect-ratio:9/11}}
 
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(75% 70% at 50% 25%,#000 30%,transparent 100%);pointer-events:none}
@@ -299,7 +307,7 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <header class="hero"><div class="wrap">
 <span class="pill"><span class="dot"></span> Web Developer &amp; Video Editor · Dhaka, Bangladesh</span>
 <h1>Reels that stop<br>the <span class="hl">scroll.</span><br>Websites that<br>bring <span class="hl2">orders.</span></h1>
-<p class="lead">I am Md Shohanuzzaman, also known as Shohanuzzaman Omi. I am Shohanuzzaman, I make short product ads for Facebook, and fast websites where customers order straight to your WhatsApp — no complicated dashboard, no monthly software bill.</p>
+<p class="lead">I am Md Shohanuzzaman, also known as Shohanuzzaman Omi. I am Shohanuzzaman, I make short product ads for Facebook, and fast websites where customers order straight to your WhatsApp — easy to run from your phone.</p>
 <div class="cta"><a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">Start with a free sample →</a>
 <a class="btn ghost" href="#samples">See my work</a></div>
 <p class="note">Your first sample is made with your own product. You only pay if you love it.</p><div class="trust"><span>✓ Sample first</span><span>✓ COD-ready checkout</span><span>✓ WhatsApp + Google Sheet</span><span>✓ BDT &amp; USD pricing</span></div>
@@ -312,7 +320,7 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <div class="tile rv"><div class="num" style="color:var(--lime)"><span data-count="16">0</span></div><p>website samples — open &amp; test the order flow yourself</p></div>
 <div class="tile rv"><div class="num" style="color:var(--coral)"><span data-count="8">0</span></div><p>ad video samples for Facebook &amp; Reels</p></div>
 <div class="tile rv"><div class="num" style="color:var(--cyan)"><span data-count="24">0</span>h</div><p>first sample within 24 hours</p></div>
-<div class="tile wide rv" style="background:linear-gradient(140deg,#25d36633,#141830)"><div class="num" style="font-size:30px">WhatsApp + Google Sheet</div><p>Every order lands in your WhatsApp and is saved as one row in a Sheet. No database, no server, no monthly bill.</p></div>
+<div class="tile wide rv" style="background:linear-gradient(140deg,#25d36633,#141830)"><div class="num" style="font-size:30px">Orders on WhatsApp</div><p>Every order lands in your WhatsApp with a saved record — nothing gets lost, everything visible from your phone.</p></div>
 <div class="tile rv"><div class="num" style="color:var(--violet)">COD</div><p>cash-on-delivery ready checkout, delivery charge shown upfront</p></div>
 </div></div>
 <div class="marquee"><div class="mtrack" id="mtrack"></div></div>
@@ -365,18 +373,24 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <div class="vids" id="vids"></div>
 </div></section>
 
-<section><div class="wrap">
-<div class="kicker">How orders reach you</div><h2>No database. No monthly bill.</h2>
-<div class="flow">
-<div class="big-card rv"><h3>Orders go to WhatsApp + Google Sheet</h3>
-<p><b>WhatsApp is where the order arrives.</b> When a customer checks out, the full order — products, quantity, delivery charge, total, name, phone, address — opens as a ready-made message to your number. They tap Send; you reply, confirm and arrange delivery in the same chat.</p>
-<p><b>Google Sheet is where the record stays.</b> The same order is added as one row: date, items, total, phone, status. Check it from your phone, mark orders confirmed or delivered, see sales at a glance.</p>
-<p>That is the whole system. If your shop grows, we add more later — most small businesses never need more than this.</p></div>
-<div class="steps">
-<div class="step rv"><div class="n">1</div><div><h3>Customer orders</h3><p>Adds to cart, fills name, phone and address. Total with delivery is clear before confirming.</p></div></div>
-<div class="step rv"><div class="n">2</div><div><h3>You get a WhatsApp</h3><p>The complete order arrives as a message. Call or chat to confirm — cash on delivery, as usual.</p></div></div>
-<div class="step rv"><div class="n">3</div><div><h3>Sheet keeps the record</h3><p>Every order saved in Google Sheet, so nothing gets lost in a busy inbox.</p></div></div>
-</div></div></div></section>
+<section id="security"><div class="wrap">
+<div class="kicker">Security &amp; trust</div><h2>Your business data stays safe.</h2>
+<p class="sub">Orders reach you on WhatsApp and every order is saved as a record, so nothing gets lost in a busy inbox — and you can see it all from your phone. Behind that, every setup I deliver follows the same security practice.</p>
+<div class="secgrid">
+<div class="tile rv"><div class="ico">🔒</div><h3>SSL / HTTPS included</h3><p>Every setup runs on a secure connection, so customer details travel encrypted — and browsers show the padlock your buyers trust.</p></div>
+<div class="tile rv"><div class="ico">🛡️</div><h3>Firewall &amp; malware protection</h3><p>Hosting setups are configured with firewall rules and malware scanning, so attacks are blocked before they reach your shop.</p></div>
+<div class="tile rv"><div class="ico">💾</div><h3>Regular backups</h3><p>Backups are scheduled from day one. If anything ever goes wrong, your site and records can be restored instead of rebuilt.</p></div>
+<div class="tile rv"><div class="ico">👥</div><h3>Access control</h3><p>Owner, manager and staff get separate access with strong passwords — each person sees only what their job needs. Two-step verification is set up where available.</p></div>
+<div class="tile rv"><div class="ico">🔄</div><h3>Updates &amp; patching</h3><p>Software is kept updated and patched, because most break-ins use old, unpatched versions — not clever hacking.</p></div>
+<div class="tile rv"><div class="ico">📤</div><h3>Your data, your hands</h3><p>Your orders and records can be exported anytime. You own your data and your accounts — nothing is locked away with me.</p></div>
+</div>
+<div class="workwith rv">
+<div class="kicker">We work with</div>
+<p class="sub" style="margin:8px 0 18px">Tools &amp; technology we build with — a professional stack, chosen to fit your business.</p>
+<div class="wwrow"><div class="wwtrack" id="ww1"></div></div>
+<div class="wwrow"><div class="wwtrack rev" id="ww2"></div></div>
+</div>
+</div></section>
 
 <section id="pricing"><div class="wrap">
 <div class="kicker">Pricing</div><h2>Clear prices, in BDT &amp; USD</h2>
@@ -401,7 +415,7 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 <div class="step rv"><div class="n">3</div><div><h3>Advance &amp; delivery</h3><p>50% advance to start the full work, the rest after delivery. Revisions until it feels right.</p></div></div>
 </div>
 <div class="faq">
-<details class="rv"><summary>Do I need a database or monthly hosting?</summary><p>No. Orders go to your WhatsApp and a Google Sheet you own. The page itself can live on free static hosting, so there is no monthly software bill.</p></details>
+<details class="rv"><summary>Is my business data secure?</summary><p>Yes — every setup includes SSL, scheduled backups, separate access for owner/manager/staff and regular updates. Your records stay exportable and under your control.</p></details>
 <details class="rv"><summary>Can you work with clients outside Bangladesh?</summary><p>Yes — USD pricing is listed above, and two of the ad samples use English voiceover. Message me on WhatsApp and we will agree scope in writing.</p></details>
 <details class="rv"><summary>What if I don't like the sample?</summary><p>Then you pay nothing. The first sample is made with your own product precisely so you can judge before spending.</p></details>
 </div>
@@ -423,6 +437,11 @@ const WA='8801323579979';
 const words=['COD LANDING PAGES','REEL ADS','WHATSAPP ORDERS','GOOGLE SHEET RECORDS','PAGE SETUP','THUMBNAILS','FREE FIRST SAMPLE'];
 const seq=words.map(w=>'<span>'+w+'<i>✦</i></span>').join('');
 document.getElementById('mtrack').innerHTML=seq+seq;
+const wwA=['🐘 PHP','🗄️ MySQL','🍃 MongoDB','⚡ JavaScript','📝 WordPress','🛒 WooCommerce'];
+const wwB=['💳 bKash','💳 Nagad','🏦 SSLCommerz','☁️ Cloudflare','📊 Google Sheets','💬 WhatsApp Business'];
+const chip=t=>{const[a,...b]=t.split(' ');return '<span class="wwchip"><i>'+a+'</i>'+b.join(' ')+'</span>'};
+document.getElementById('ww1').innerHTML=(wwA.map(chip).join('')).repeat(3);
+document.getElementById('ww2').innerHTML=(wwB.map(chip).join('')).repeat(3);
 const sites=[
  {cat:'Corporation',tag:'Garments · English',name:'Buying house website',desc:'Apparel sourcing company profile — products with MOQ & lead time, compliance, process and buyer enquiry form.',href:'https://shohanuzzaman-omi.github.io/buying-house-website/',img:'img-buying-house.jpg'} ,
  {cat:'E-commerce',tag:'Food / Agro',name:'Zaman Agro — Pure Food Shop',desc:'Ghee, mustard oil, jaggery, honey and sattu — weight variants, cart, COD total and WhatsApp order.',href:'zaman-agro.html',img:'zaman-hero.jpg'} ,
@@ -491,7 +510,7 @@ let wi=0,ci=words[0].length,del=false;
 document.querySelectorAll('section .kicker,section h2,section .sub,.final h2').forEach(el=>el.classList.add('pre-rv'));
 const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre-rv');hio.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.pre-rv').forEach(el=>hio.observe(el));
-document.querySelectorAll('.bento,.svc,.grid7,.vids,.steps,.plist').forEach(g=>{
+document.querySelectorAll('.bento,.svc,.grid7,.vids,.steps,.plist,.secgrid').forEach(g=>{
  [...g.children].forEach((c,i)=>{if(c.classList.contains('rv'))c.style.transitionDelay=Math.min(i,7)*70+'ms'});});
 // filter pop animation + chip centering
 document.getElementById('filters').addEventListener('click',e=>{
