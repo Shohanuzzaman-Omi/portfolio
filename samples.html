@@ -314,9 +314,42 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .backlink{display:inline-flex;gap:8px;align-items:center;font-weight:800;color:var(--lime);margin-top:22px;min-height:44px}
 .backlink:hover{text-decoration:underline}
 @media(max-width:640px){.grid7 .card .thumb{height:104px}}
+
+/* simple Musemind-style menu */
+.mz-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(180deg,rgba(5,5,5,.82),rgba(5,5,5,0));backdrop-filter:blur(6px)}
+.mz-logo{color:#fff;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+.mz-logo b{background:linear-gradient(90deg,#2447e0,#7a5cff,#e88bb0,#ffb37a,#7fe3b1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mz-navbtns{display:flex;gap:10px}
+.mz-contact{background:linear-gradient(90deg,#2447e0,#7a5cff,#e88bb0,#ffb37a);color:#fff;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none}
+.mz-menu-btn{background:#1a1a1a;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
+.mz-overlay{position:fixed;inset:0;background:#050505;z-index:70;display:none;flex-direction:column;justify-content:center;padding:90px 8vw 50px}
+.mz-overlay.open{display:flex}
+.mz-overlay a.big{color:#fff;text-decoration:none;font-size:clamp(2rem,5.5vw,3.6rem);font-weight:500;letter-spacing:-.025em;padding:10px 0;border-bottom:1px solid #ffffff1c;display:flex;justify-content:space-between;align-items:baseline}
+.mz-overlay a.big span{font-size:14px;color:#888;letter-spacing:.15em}
+.mz-overlay a.big:hover{background:linear-gradient(90deg,#7a5cff,#e88bb0,#ffb37a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mz-close{position:absolute;top:22px;right:5vw;background:#1a1a1a;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:inherit;font-weight:600}
+.mz-overlay .foot{margin-top:36px;color:#999;font-size:14px;display:flex;gap:26px;flex-wrap:wrap}
+.mz-overlay .foot a{color:#fff;text-decoration:none}
+@media(max-width:560px){.mz-contact{display:none}}
+@media(max-width:700px){.mz-overlay{padding:76px 7vw 34px;overflow-y:auto;justify-content:flex-start}.mz-overlay a.big{font-size:1.65rem;padding:13px 0}.mz-menu-btn{padding:12px 20px}}
+
 </style></head>
 <body><div id="progress"></div>
-<nav><div class="nav"><a class="logo" href="./">SHOHAN<b>UZZAMAN</b></a><div class="links"><a href="./">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="samples.html" aria-current="page">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="./#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div><a class="btn" style="padding:10px 18px" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></div></nav>
+<nav class="mz-nav"><a class="mz-logo" href="./">SHOHAN<b>UZZAMAN</b></a>
+<div class="mz-navbtns"><a class="mz-contact" href="https://wa.me/8801323579979" target="_blank" rel="noopener">&gt;&gt;&gt; Contact us</a>
+<button class="mz-menu-btn" id="mzMenuOpen" aria-label="Open menu">MENU ••</button></div></nav>
+<div class="mz-overlay" id="mzOverlay" aria-hidden="true">
+<button class="mz-close" id="mzMenuClose">Close ✕</button>
+<a class="big" href="./">Home <span>01</span></a>
+<a class="big" href="about.html">About <span>02</span></a>
+<a class="big" href="services.html">Services <span>03</span></a>
+<a class="big" href="samples.html">Samples <span>04</span></a>
+<a class="big" href="reel-ads.html">Reel Ads <span>05</span></a>
+<a class="big" href="./#pricing">Pricing <span>06</span></a>
+<a class="big" href="faq.html">FAQ <span>07</span></a>
+<a class="big" href="contact.html">Contact <span>08</span></a>
+<div class="foot"><span>Mirpur 10, Dhaka</span><span>Websites · POS Software · Reel Ads</span><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp →</a></div>
+</div>
 <header class="hero"><div class="wrap">
 <span class="pill"><span class="dot"></span> Website samples · 16 live samples</span>
 <h1>Open one.<br>Try <span class="hl">ordering.</span></h1>
@@ -387,4 +420,9 @@ addEventListener('scroll',()=>{if(ticking)return;ticking=true;requestAnimationFr
  toTop.classList.toggle('show',scrollY>700);
  ticking=false})},{passive:true});
 toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
-</script></body></html>
+</script><script>(function(){var o=document.getElementById('mzOverlay');if(!o)return;
+document.getElementById('mzMenuOpen').onclick=function(){o.classList.add('open');o.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.getElementById('mzMenuClose').onclick=close;
+o.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
+addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();</script></body></html>
