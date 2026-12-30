@@ -2,6 +2,10 @@
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>স্বাদঘর — ঢাকায় গরম খাবার হোম ডেলিভারি | ক্যাশ অন ডেলিভারি</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <meta name="description" content="স্বাদঘর ডেমো রেস্টুরেন্ট ওয়েবসাইট — কাচ্চি, কাবাব, মাছ ও ডেজার্ট। মেনু, কার্ট, COD ও WhatsApp অর্ডারসহ।">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
@@ -346,7 +350,7 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 <script>
 const WA="8801323579979", FREE_OVER=800, FEES={inside:40,outside:80};
 const CATS=[["all","সব পদ"],["biryani","বিরিয়ানি ও ভাত"],["grill","কাবাব ও গ্রিল"],["fish","মাছ ও কারি"],["sweet","ডেজার্ট ও পানীয়"]];
-const DISHES=[
+let DISHES=[
 {id:1,name:"স্পেশাল কাচ্চি বিরিয়ানি",cat:"biryani",price:380,old:450,rate:4.9,rev:842,icon:"pot",hue:["#f6c453","#c2410c"],spice:2,time:"৪০ মিনিট",serves:"১ জন",desc:"খাসির মাংস, বাসমতি চাল আর জাফরান — দমে রান্না, আলুসহ।",feats:["খাসির রানের মাংস ২ পিস","বাসমতি চাল, খাঁটি ঘি ও জাফরান","সাথে সালাদ ও বোরহানি (ছোট)","ঝাল মাঝারি — কম চাইলে নোটে লিখুন"]},
 {id:2,name:"চিকেন তেহারি",cat:"biryani",price:260,old:300,rate:4.8,rev:631,icon:"rice",hue:["#f2c14e","#e8930c"],spice:2,time:"৩৫ মিনিট",serves:"১ জন",desc:"পুরান ঢাকার স্টাইলে সরিষার তেলে রান্না, লেবু আর কাঁচা মরিচসহ।",feats:["দেশি মুরগির মাংস","সরিষার তেলের আসল ঘ্রাণ","সাথে সালাদ ও লেবু"]},
 {id:3,name:"বিফ শিক কাবাব (৪ পিস)",cat:"grill",price:340,old:400,rate:4.9,rev:518,icon:"skewer",hue:["#c2410c","#7c2d12"],spice:3,time:"৩০ মিনিট",serves:"১–২ জন",desc:"কয়লার আগুনে সেঁকা, ধোঁয়ার গন্ধসহ। সাথে পেঁয়াজ ও পুদিনা চাটনি।",feats:["গরুর কিমা, নিজস্ব মশলা","কয়লায় সরাসরি সেঁকা","পুদিনা-ধনেপাতার চাটনি ফ্রি"]},
@@ -401,12 +405,12 @@ function render(){
  $("#grid").innerHTML=list.length?list.map(p=>{const off=Math.round((1-p.price/p.old)*100);return `
  <article class="dish">
   <div class="plate" style="background:radial-gradient(250px 180px at 50% 0%,${p.hue[0]}55,transparent),linear-gradient(165deg,#fdf0d5,#f7e3ba)">
-   <span class="badge2">-${off}% ছাড়</span>
+   ${off>0?`<span class="badge2">-${off}% ছাড়</span>`:""}
    <button class="fav${fav.has(p.id)?" on":""}" data-fav="${p.id}" aria-label="পছন্দের তালিকায় রাখুন">${fav.has(p.id)?"♥":"♡"}</button>
-   ${dishSVG(p,132)}</div>
+   ${p.photo?`<img src="${p.photo}" alt="${p.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:dishSVG(p,132)}</div>
   <div class="dbody"><span class="tag">${catName(p.cat)}</span><h3>${p.name}</h3><p class="desc">${p.desc}</p>
    <div class="meta"><span class="rate">★ ${p.rate} (${p.rev})</span><span>⏱ ${p.time}</span>${p.spice?`<span class="spice" title="ঝালের মাত্রা">${"●".repeat(p.spice)}<span style="opacity:.3">${"●".repeat(3-p.spice)}</span></span>`:'<span style="color:var(--green);font-weight:700">মিষ্টি</span>'}</div>
-   <div class="pricerow"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span><span class="serves">${p.serves}</span></div>
+   <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:""}<span class="serves">${p.serves}</span></div>
    <button class="add" data-add="${p.id}">কার্টে যোগ করুন</button>
    <button class="quick" data-quick="${p.id}">কী কী আছে দেখুন →</button>
   </div></article>`}).join("")
@@ -424,7 +428,7 @@ function quick(id){const p=DISHES.find(x=>x.id===id);
  <button class="x" onclick="closeModal()" aria-label="বন্ধ করুন">✕</button></div>
  <div style="text-align:center;padding:12px 0 2px;background:radial-gradient(300px 190px at 50% 0%,${p.hue[0]}44,transparent);border-radius:20px">${dishSVG(p,158)}</div>
  <p style="color:var(--mut)">${p.desc}</p><ul>${p.feats.map(f=>`<li>${f}</li>`).join("")}</ul>
- <div class="pricerow"><span class="price">${fmt(p.price)}</span><span class="old">${fmt(p.old)}</span></div>
+ <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old>p.price?`<span class="old">${fmt(p.old)}</span>`:""}</div>
  <button class="btn btn-p" style="width:100%;justify-content:center" onclick="add(${p.id});closeModal()">কার্টে যোগ করুন — ${fmt(p.price)}</button>
  <p class="codnote">COD উপলব্ধ • গরম ডেলিভারি • ঝাল কম-বেশি নোটে লিখুন</p>`;
  $("#modal").classList.add("on");$("#overlay").classList.add("on")}
@@ -486,6 +490,7 @@ $("#orderForm").addEventListener("submit",e=>{e.preventDefault();const t=totals(
  const msg=`আসসালামু আলাইকুম! স্বাদঘর থেকে খাবার অর্ডার করতে চাই।\nঅর্ডার নং: ${oid}\nখাবার: ${items}\nসাবটোটাল: ${fmt(t.sub)}${t.disc?`\nছাড়: -${fmt(t.disc)}`:""}\nডেলিভারি (${areaTxt}): ${t.fee?fmt(t.fee):"ফ্রি"}\nসর্বমোট (COD): ${fmt(t.total)}\nনাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${addr}${note?`\nনোট: ${note}`:""}`;
  const now=new Date().toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
  const s=$("#success");s.classList.add("on");
+ if(window.POSSync&&POSSync.api){POSSync.placeOrder({customer:name,phone,address:addr,note:note+(areaTxt?" | "+areaTxt:""),items:Object.entries(cart).map(([id,q])=>{const p=DISHES.find(x=>x.id==id);return{id:p.posId||p.id,name:p.name,portion:p.portion||"full",qty:q}})}).then(()=>{const h=s.querySelector("h3, b");if(h)h.textContent="✅ অর্ডার POS-এ পৌঁছেছে — রেস্টুরেন্ট confirm করবে";}).catch(()=>{const h=s.querySelector("h3, b");if(h)h.textContent="POS-এ পৌঁছায়নি — নিচের WhatsApp বাটনে পাঠান";});}
  s.innerHTML=`<h4>✓ অর্ডার তৈরি হয়েছে — ${oid}</h4>
  <p>এটি ডেমো: লাইভ সাইটে এই অর্ডারটি সরাসরি আপনার <b>Google Sheet</b>-এ এক সারি হয়ে জমা হবে, আর নিচের বাটনে একই অর্ডার WhatsApp-এ আপনার নম্বরে চলে যাবে — রান্নাঘর সঙ্গে সঙ্গে কাজ শুরু করতে পারবে।</p>
  <div class="sheet"><table><tr><th>সময়</th><th>অর্ডার নং</th><th>নাম</th><th>মোবাইল</th><th>খাবার</th><th>মোট (COD)</th><th>স্ট্যাটাস</th></tr>
@@ -519,4 +524,75 @@ document.querySelectorAll("[data-count]").forEach(el=>{const target=+el.dataset.
  const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}el.textContent=Math.floor(cur).toLocaleString("en-IN")+"+"},28)});
 let toastTimer;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2600)}
 render();syncCart();
+</script><script>
+/* ===== POS automated system sync (2026-12-30) =====
+   Existing website connected to Restaurant POS / server.
+   API link format (Apps Script today, server later — config-only):
+   <base>?action=menu&code=<shop>&key=<key>  (server: /restaurant/website?...)
+   Menu: GET base?action=menu&code&key -> {ok,menu:{restaurant,deliveryCharge,freeDeliveryAbove,whatsapp,items:[{id,name,cat,time,photo,portions}]}}
+   Order: POST base {action:'placeOrder',code,key,order:{clientOrderId,customer,phone,address,note,items:[{id,name,portion,qty}]}} — server reprices.
+   Polling refresh, NOT real-time push. No link/offline = built-in demo menu. */
+window.POSSync=(function(){
+ const KEY='pos_api_link_'+location.pathname.split('/').pop();
+ function parse(link){try{const u=new URL(link);const code=u.searchParams.get('code'),key=u.searchParams.get('key');
+  if(!code||!key)return null;return{base:u.origin+u.pathname,code,key,raw:link}}catch(e){return null}}
+ function getLink(){const q=new URLSearchParams(location.search).get('api');
+  if(q&&parse(q)){try{localStorage.setItem(KEY,q)}catch(e){}return q}
+  try{return localStorage.getItem(KEY)||''}catch(e){return ''}}
+ let api=parse(getLink()),statusEl=null,timer=null,onMenu=null;
+ function setStatus(t){if(statusEl)statusEl.textContent=t;
+  document.querySelectorAll('[data-pos-status]').forEach(e=>e.textContent=t)}
+ async function fetchMenu(){
+  if(!api){setStatus('Demo menu — POS connect করলে live menu আসবে');return null}
+  const r=await fetch(api.base+'?action=menu&code='+encodeURIComponent(api.code)+'&key='+encodeURIComponent(api.key));
+  const d=await r.json();if(!d.ok)throw new Error(d.error||'menu_failed');
+  setStatus('● Live menu — POS থেকে sync হয়েছে '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
+  return d.menu}
+ async function refresh(){try{const m=await fetchMenu();if(m&&onMenu)onMenu(m);return m}
+  catch(e){setStatus('POS sync হয়নি — demo menu দেখাচ্ছে');return null}}
+ async function placeOrder(order){
+  if(!api)throw new Error('no_api');
+  order.clientOrderId=order.clientOrderId||('web-'+Date.now()+'-'+Math.random().toString(36).slice(2,8));
+  const r=await fetch(api.base,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify({action:'placeOrder',code:api.code,key:api.key,order})});
+  const d=await r.json();if(!d.ok)throw new Error(d.error||'order_failed');return d}
+ function mountAdmin(anchor){
+  const box=document.createElement('section');box.id='pos-connect';
+  box.style.cssText='padding:26px 0;background:#171717;color:#eee';
+  box.innerHTML='<div style="width:min(1160px,92%);margin:auto"><b>🔗 POS Connect</b> '+
+   '<span data-pos-status style="opacity:.8;font-size:13px"></span>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+
+   '<input id="posLink" placeholder="POS API link বসান (…?action=menu&code=…&key=…)" style="flex:1;min-width:240px;padding:12px;border-radius:12px;border:1px solid #444;background:#fff;color:#222">'+
+   '<button id="posSave" style="padding:12px 20px;border-radius:999px;border:0;font-weight:800;cursor:pointer">Connect & test</button>'+
+   '<button id="posClear" style="padding:12px 16px;border-radius:999px;border:1px solid #555;background:none;color:#eee;cursor:pointer">Disconnect</button></div>'+
+   '<p style="opacity:.7;font-size:13px;margin:8px 0 0">Restaurant POS-এর Website API থেকে link copy করে বসান। Menu/দাম POS থেকে আসবে, order সরাসরি POS-এ যাবে। Sync polling-এ হয়, real-time push নয়।</p></div>';
+  (anchor||document.body).appendChild(box);
+  const inp=box.querySelector('#posLink');inp.value=getLink();
+  box.querySelector('#posSave').onclick=async()=>{const p=parse(inp.value.trim());
+   if(!p){setStatus('Link ঠিক নেই — POS থেকে আবার copy করুন');return}
+   api=p;try{localStorage.setItem(KEY,inp.value.trim())}catch(e){}
+   setStatus('Connect হচ্ছে…');const m=await refresh();
+   if(m)setStatus('✅ Connected — live menu চলছে');};
+  box.querySelector('#posClear').onclick=()=>{api=null;inp.value='';
+   try{localStorage.removeItem(KEY)}catch(e){}setStatus('Demo menu — POS connect করা নেই');
+   if(onMenu)onMenu(null)};
+  setStatus(api?'POS connected — menu sync হচ্ছে…':'Demo menu — POS connect করলে live menu আসবে');
+  return box}
+ return{get api(){return api},parse,getLink,fetchMenu,refresh,placeOrder,mountAdmin,setStatus,
+  start(cb){onMenu=cb;refresh();clearInterval(timer);timer=setInterval(refresh,60000)}};
+})();
+
+(function(){const DEMO=DISHES.slice();
+ const catMap={'বিরিয়ানি ও ভাত':'biryani','কাবাব ও গ্রিল':'grill','মাছ ও কারি':'fish','ডেজার্ট ও পানীয়':'sweet'};
+ POSSync.mountAdmin(document.querySelector('footer')?document.body:null);
+ POSSync.start(menu=>{
+  if(!menu){DISHES=DEMO.slice();render();return}
+  if(menu.deliveryCharge!=null){FEES.inside=menu.deliveryCharge;FEES.outside=menu.deliveryCharge}
+  DISHES=menu.items.map((i,x)=>{const pr=i.portions||{};const portion=pr.full>0?'full':(pr.half>0?'half':'quarter');
+   return{id:1000+x,posId:i.id,portion,name:i.name,cat:catMap[i.cat]||'biryani',price:pr[portion]||i.price||0,old:pr[portion]||i.price||0,
+   rate:5,rev:0,icon:'pot',hue:['#f6c453','#c2410c'],spice:1,time:(i.time||30)+' মিনিট',serves:portion==='full'?'১ জন':portion,photo:i.photo||'',
+   desc:i.desc||'POS থেকে live menu — দাম ও availability রেস্টুরেন্ট থেকেই update হয়।',feats:[i.cat||'Live menu']}});
+  render();syncCart();
+ });
+})();
 </script></body></html>
