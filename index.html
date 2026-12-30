@@ -322,79 +322,29 @@ footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
  #ads .vid video{aspect-ratio:9/12}
  .viewmore a{width:100%;justify-content:center;padding:16px 18px;font-size:15.5px}
 }
-
-/* === Musemind-style hero + light redesign (2026-12-30) === */
-:root{--mz-grad:linear-gradient(90deg,#2447e0,#7a5cff,#e88bb0,#ffb37a,#7fe3b1)}
-.mz-hero{min-height:100svh;background:#050505;color:#fff;position:relative;overflow:hidden;display:flex;align-items:center}
-#mz-wave{position:absolute;inset:0;width:100%;height:100%}
-.mz-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.15) 60%,transparent)}
-.mz-inner{position:relative;z-index:2;width:100%;max-width:1920px;margin:auto;padding:150px 5vw 110px}
-.mz-eyebrow{display:inline-flex;gap:10px;align-items:center;border:1px solid #ffffff44;border-radius:999px;padding:10px 18px;font-size:14px}
-.mz-dot{width:8px;height:8px;border-radius:50%;background:#2e7cf6;box-shadow:0 0 14px #2e7cf6}
-.mz-hero h1{font-size:clamp(3rem,6vw,7rem);font-weight:500;line-height:1.02;letter-spacing:-.025em;max-width:13ch;margin:34px 0 26px;color:#fff}
-.mz-grad-text{background:var(--mz-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mz-sub{font-size:20px;color:#ffffffd9;max-width:56ch;line-height:1.55}
-.mz-cta{display:flex;gap:24px;align-items:center;margin-top:38px;flex-wrap:wrap}
-.mz-pill{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:16px 30px;font-size:15px;font-weight:600;background:#fff;color:#000;transition:.3s}
-.mz-pill:hover{transform:translateY(-2px)}
-.mz-proof{display:flex;gap:12px;align-items:center;font-size:14px;color:#ccc}
-.mz-proof b{color:#fff;display:block;font-size:15px}
-.mz-badge{background:var(--mz-grad);color:#fff;font-weight:700;border-radius:999px;padding:9px 14px}
-.mz-foot{position:absolute;left:5vw;right:5vw;bottom:26px;z-index:2;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#999}
-@media(max-width:700px){.mz-inner{padding-top:120px;padding-bottom:170px}.mz-sub{font-size:17px}.mz-foot .mid{display:none}}
-/* light redesign below hero: keep old design language, follow new style */
-section{padding-top:110px;padding-bottom:110px}
-section h2{font-size:clamp(2.2rem,4vw,4.2rem);letter-spacing:-.025em;line-height:1.06}
-.kicker{letter-spacing:.16em;text-transform:uppercase}
-.btn{border-radius:999px!important}
-.tile,.card{border-radius:20px!important}
-.rv{animation:mzRvFallback .1s 2.5s forwards}@keyframes mzRvFallback{to{opacity:1;transform:none}}
-
-/* simple Musemind-style menu */
-.mz-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(180deg,rgba(5,5,5,.82),rgba(5,5,5,0));backdrop-filter:blur(6px)}
-.mz-logo{color:#fff;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none}
-.mz-logo b{background:linear-gradient(90deg,#2447e0,#7a5cff,#e88bb0,#ffb37a,#7fe3b1);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mz-navbtns{display:flex;gap:10px}
-.mz-contact{background:linear-gradient(90deg,#2447e0,#7a5cff,#e88bb0,#ffb37a);color:#fff;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;text-decoration:none}
-.mz-menu-btn{background:#1a1a1a;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15px;cursor:pointer;font-family:inherit}
-.mz-overlay{position:fixed;inset:0;background:#050505;z-index:70;display:none;flex-direction:column;justify-content:center;padding:90px 8vw 50px}
-.mz-overlay.open{display:flex}
-.mz-overlay a.big{color:#fff;text-decoration:none;font-size:clamp(2rem,5.5vw,3.6rem);font-weight:500;letter-spacing:-.025em;padding:10px 0;border-bottom:1px solid #ffffff1c;display:flex;justify-content:space-between;align-items:baseline}
-.mz-overlay a.big span{font-size:14px;color:#888;letter-spacing:.15em}
-.mz-overlay a.big:hover{background:linear-gradient(90deg,#7a5cff,#e88bb0,#ffb37a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.mz-close{position:absolute;top:22px;right:5vw;background:#1a1a1a;color:#fff;border:1px solid #ffffff33;border-radius:999px;padding:12px 22px;cursor:pointer;font-family:inherit;font-weight:600}
-.mz-overlay .foot{margin-top:36px;color:#999;font-size:14px;display:flex;gap:26px;flex-wrap:wrap}
-.mz-overlay .foot a{color:#fff;text-decoration:none}
-@media(max-width:560px){.mz-contact{display:none}}
-@media(max-width:700px){.mz-overlay{padding:76px 7vw 34px;overflow-y:auto;justify-content:flex-start}.mz-overlay a.big{font-size:1.65rem;padding:13px 0}.mz-menu-btn{padding:12px 20px}}
-
 </style></head><body><div id="progress"></div>
-<nav class="mz-nav"><a class="mz-logo" href="./">SHOHAN<b>UZZAMAN</b></a>
-<div class="mz-navbtns"><a class="mz-contact" href="https://wa.me/8801323579979" target="_blank" rel="noopener">&gt;&gt;&gt; Contact us</a>
-<button class="mz-menu-btn" id="mzMenuOpen" aria-label="Open menu">MENU ••</button></div></nav>
-<div class="mz-overlay" id="mzOverlay" aria-hidden="true">
-<button class="mz-close" id="mzMenuClose">Close ✕</button>
-<a class="big" href="./">Home <span>01</span></a>
-<a class="big" href="about.html">About <span>02</span></a>
-<a class="big" href="services.html">Services <span>03</span></a>
-<a class="big" href="samples.html">Samples <span>04</span></a>
-<a class="big" href="reel-ads.html">Reel Ads <span>05</span></a>
-<a class="big" href="./#pricing">Pricing <span>06</span></a>
-<a class="big" href="faq.html">FAQ <span>07</span></a>
-<a class="big" href="contact.html">Contact <span>08</span></a>
-<div class="foot"><span>Mirpur 10, Dhaka</span><span>Websites · POS Software · Reel Ads</span><a href="https://wa.me/8801323579979" target="_blank" rel="noopener">WhatsApp →</a></div>
-</div>
+<nav><div class="nav"><a class="logo" href="./">SHOHAN<b>UZZAMAN</b></a><div class="links"><a href="./" aria-current="page">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="samples.html">Samples</a><a href="reel-ads.html">Reel Ads</a><a href="./#pricing">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></div><a class="btn" style="padding:10px 18px" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20for%20my%20business." target="_blank" rel="noopener">WhatsApp</a></div></nav>
 
-<header class="mz-hero" id="top">
-<canvas id="mz-wave" aria-hidden="true"></canvas><div class="mz-shade"></div>
-<div class="mz-inner">
-<div class="mz-eyebrow"><span class="mz-dot"></span> Web Developer &amp; Video Editor · Dhaka, Bangladesh</div>
-<h1>Reels that stop the <span class="mz-grad-text">scroll.</span> Websites that bring <span class="mz-grad-text">orders.</span></h1>
-<p class="mz-sub">I am Md Shohanuzzaman, also known as Shohanuzzaman Omi — a web developer and video editor from Dhaka. I create scroll-stopping Reel ads that bring customers in, and fast, mobile-friendly websites where they order in a few taps, straight to your WhatsApp. From product display to cash-on-delivery checkout, everything is built around how Bangladeshi customers actually buy — simple for them, easy for you to run from your phone.</p>
-<div class="mz-cta"><a class="mz-pill" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">&gt;&gt;&gt; Start with a free sample</a>
-<div class="mz-proof"><span class="mz-badge">16+</span><span><b>Your first sample, your own product</b>You only pay if you love it</span></div></div>
-</div>
-<div class="mz-foot"><span>Scroll — Down</span><span class="mid">Mirpur 10, Dhaka</span><span>[ <span id="mz-clock">-- : -- : --</span> ]</span></div>
+<header class="hero"><div class="wrap">
+<span class="pill"><span class="dot"></span> Web Developer &amp; Video Editor · Dhaka, Bangladesh</span>
+<h1>Reels that stop<br>the <span class="hl">scroll.</span><br>Websites that<br>bring <span class="hl2">orders.</span></h1>
+<p class="lead">I am Md Shohanuzzaman, also known as Shohanuzzaman Omi. I am Shohanuzzaman, I make short product ads for Facebook, and fast websites where customers order straight to your WhatsApp — easy to run from your phone.</p>
+<div class="cta"><a class="btn" href="https://wa.me/8801323579979?text=Hi%20Shohanuzzaman%2C%20I%20want%20a%20free%20sample%20with%20my%20own%20product." target="_blank" rel="noopener">Start with a free sample →</a>
+<a class="btn ghost" href="#samples">See my work</a></div>
+<p class="note">Your first sample is made with your own product. You only pay if you love it.</p><div class="trust"><span>✓ Sample first</span><span>✓ COD-ready checkout</span><span>✓ WhatsApp + Google Sheet</span><span>✓ BDT &amp; USD pricing</span></div>
+<p class="typed-line">I build <span id="typed">COD landing pages</span><span class="caret"></span></p>
+<div class="float-badges" aria-hidden="true"><span><b>16</b> website samples</span><span><b>24h</b> first sample</span><span><b>COD</b> WhatsApp + Sheet</span></div>
+
+<div class="geo" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="core"></div><div class="sq s1"></div><div class="sq s2"></div><div class="tri"></div><div class="plus">+</div><div class="orb o1"></div><div class="orb o2"></div><div class="gcard g1"><b>16</b><span>website samples</span></div><div class="gcard g2"><b>24h</b><span>first sample</span></div><div class="gcard g3"><b>COD</b><span>WhatsApp + Sheet</span></div></div>
+<div class="bento">
+<div class="tile photo wide rv"><img src="omi.jpg" alt="Md Shohanuzzaman (Shohanuzzaman Omi), web developer and video editor in Dhaka"><div class="cap">Shohanuzzaman · Mirpur, Dhaka</div></div>
+<div class="tile rv"><div class="num" style="color:var(--lime)"><span data-count="16">0</span></div><p>website samples — open &amp; test the order flow yourself</p></div>
+<div class="tile rv"><div class="num" style="color:var(--coral)"><span data-count="8">0</span></div><p>ad video samples for Facebook &amp; Reels</p></div>
+<div class="tile rv"><div class="num" style="color:var(--cyan)"><span data-count="24">0</span>h</div><p>first sample within 24 hours</p></div>
+<div class="tile wide rv" style="background:linear-gradient(140deg,#25d36633,#141830)"><div class="num" style="font-size:30px">Orders on WhatsApp</div><p>Every order lands in your WhatsApp with a saved record — nothing gets lost, everything visible from your phone.</p></div>
+<div class="tile rv"><div class="num" style="color:var(--violet)">COD</div><p>cash-on-delivery ready checkout, delivery charge shown upfront</p></div>
+</div></div>
+<div class="marquee"><div class="mtrack" id="mtrack"></div></div>
 </header>
 
 <section id="services"><div class="wrap">
@@ -594,23 +544,4 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
  H.textContent=copy[k][0];SUB.textContent=copy[k][1];
 }));})();
 
-</script><script>
-(function(){var c=document.getElementById('mz-wave');if(!c)return;var x=c.getContext('2d'),W,H,t=0;
-function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}rs();addEventListener('resize',rs);
-var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(){t+=.008;x.clearRect(0,0,W,H);
-for(var i=0;i<130;i++)for(var j=0;j<26;j++){
-var px=W*.34+i*(W*.0052),base=H*.52+Math.sin(i*.09+t*2)*H*.10+Math.cos(j*.35+t)*14;
-var py=base+(j-13)*9+Math.sin(i*.16+j*.4+t*3)*10;
-var fade=Math.max(0,1-Math.abs(j-13)/14)*Math.min(1,i/45);
-x.fillStyle='rgba('+(40+fade*40)+','+(110+fade*80)+',255,'+(fade*.75)+')';
-x.beginPath();x.arc(px,py,1.15,0,7);x.fill();}
-if(!reduced)requestAnimationFrame(draw)}draw();
-setInterval(function(){var el=document.getElementById('mz-clock');if(el)el.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Dhaka'})},1000);
-})();
-</script><script>(function(){var o=document.getElementById('mzOverlay');if(!o)return;
-document.getElementById('mzMenuOpen').onclick=function(){o.classList.add('open');o.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
-function close(){o.classList.remove('open');o.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-document.getElementById('mzMenuClose').onclick=close;
-o.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
-addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();</script></body></html>
+</script></body></html>
